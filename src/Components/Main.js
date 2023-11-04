@@ -3,6 +3,7 @@ import {Route, Routes, BrowserRouter} from "react-router-dom"
 import {MDBContainer} from 'mdb-react-ui-kit';
 import Usermanagment from "./UserManagment/User/DataTable";
 import Contentmanagement from "./ContentManagment/Components/Pages/ManagerContent"
+import FinancialManagment from "./FinancialManagment/Pages/ManagerFinancial"
 import PageFirstContent from "./ContentManagment/Components/Pages/PageFirstContent"
 import PageContentCategory from "./ContentManagment/Components/Pages/PageContentCategory"
 import ListContent from "./ContentManagment/Components/Pages/ListContent"
@@ -32,11 +33,12 @@ const Main = () => {
                 <div className={"page__admin"}>
                     <MDBContainer fluid>
                         <Routes>
-                            <Route path="/" element={<Contentmanagement/>}/>
+                            <Route path="/" element={<FinancialManagment/>}/>
                             <Route path="/test" element={<Modale/>}/>
-                            <Route path="/admin/user/user-management" element={<Usermanagment/>}/>
-                            <Route path="/admin/content/content-management" element={<Contentmanagement/>}/>
-                            <Route path="/admin/content/first-content" element={<PageFirstContent/>}/>
+                            <Route path="/admin/financial/financial-management" element={<FinancialManagment/>}/>
+                            {/* <Route path="/admin/user/user-management" element={<Usermanagment/>}/> */}
+                            {/* <Route path="/admin/content/content-management" element={<Contentmanagement/>}/> */}
+                            {/* <Route path="/admin/content/first-content" element={<PageFirstContent/>}/>
                             <Route path="/admin/content/content-category" element={<PageContentCategory/>}/>
                             <Route path="/admin/content/comment/:id" element={<ManagerComment/>}/>
                             <Route path="/admin/content/list-content" element={<ListContent/>}/>
@@ -50,7 +52,7 @@ const Main = () => {
                             <Route path="/admin/survey/manage-User/:id" element={<ManageUserSurvey/>}/>
                             <Route path="/admin/professor" element={<ProfessorList/>}/>
                             <Route path="/admin/professor/invitations-managment/:id" element={<ManagmentInvitations/>}/>
-                            <Route path="/admin/portal/portal-management" element={<Portalmanagment/>}/>
+                            <Route path="/admin/portal/portal-management" element={<Portalmanagment/>}/> */}
                             <Route path="/user/profile" element={<Profile/>}/>
                             {/*<Route path="/admin/portal/chain-transmission" element={<ChainTransmission/>}/>*/}
                             <Route path="/Login" element={<Login/>}/>
