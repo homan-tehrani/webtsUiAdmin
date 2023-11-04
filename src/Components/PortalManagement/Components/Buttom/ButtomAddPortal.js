@@ -118,7 +118,7 @@ const ButtomAddPortal = () => {
                             value={mobileInput}
                             label="شماره موبایل"
                             id="mobile"
-                            type="text"
+                            type="number"
                         />
                         <small className={"error_message"}>{messageError.mobile ? messageError.mobile : ''}</small>
                     </div>

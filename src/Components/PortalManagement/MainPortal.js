@@ -61,8 +61,8 @@ const Portalmanagment = () => {
                 setStatusActive(true)
                 setLoaderStatus(true)
                 toast.error(error.response?.data?.message)
-                if (error.response?.status === 403)
-                    navigate('/Login')
+                // if (error.response?.status === 403)
+                //     navigate('/Login')
             });
     }, [showPage]);
 

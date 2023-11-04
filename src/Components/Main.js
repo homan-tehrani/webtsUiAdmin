@@ -26,6 +26,13 @@ import ManagmentInvitations from "./InvitationsManagment/ListInvitations";
 import ManageUserSurvey from "./ManageUserSurvey";
 import Chat from "./Ticketing/Components/Chat/Chat";
 // import ChainTransmission from "./ChainTransmission/ChainTransmission";
+import Groupprojectmanagement from './GroupProjectManagement';
+import Financialmanagement from './GroupProjectManagement/FinancialManagement';
+import ShowProject from './GroupProjectManagement/Showprojects';
+import Flowmanagement from './GroupProjectManagement/Showprojects/FlowManagement'
+
+
+
 const Main = () => {
     return (
         <CountProvider>
@@ -34,8 +41,14 @@ const Main = () => {
                     <MDBContainer fluid>
                         <Routes>
                             <Route path="/" element={<FinancialManagment/>}/>
+                            <Route path="/groupprojectmanagement" element={<Groupprojectmanagement/>}/>
+                            <Route path="/groupprojectmanagement/financialmanagement" element={<Financialmanagement/>}/>
+                            <Route path="/groupprojectmanagement/showproject" element={<ShowProject/>}/>
+                            <Route path="/groupprojectmanagement/showproject/flowmanagement" element={<Flowmanagement/>}/>
                             <Route path="/test" element={<Modale/>}/>
                             <Route path="/admin/financial/financial-management" element={<FinancialManagment/>}/>
+                            <Route path="/admin/portal/portal-management" element={<Portalmanagment/>}/>
+
                             {/* <Route path="/admin/user/user-management" element={<Usermanagment/>}/> */}
                             {/* <Route path="/admin/content/content-management" element={<Contentmanagement/>}/> */}
                             {/* <Route path="/admin/content/first-content" element={<PageFirstContent/>}/>
@@ -51,8 +64,8 @@ const Main = () => {
                             <Route path="/admin/survey/manage-questions/:id" element={<ManageQuestions/>}/>
                             <Route path="/admin/survey/manage-User/:id" element={<ManageUserSurvey/>}/>
                             <Route path="/admin/professor" element={<ProfessorList/>}/>
-                            <Route path="/admin/professor/invitations-managment/:id" element={<ManagmentInvitations/>}/>
-                            <Route path="/admin/portal/portal-management" element={<Portalmanagment/>}/> */}
+                            <Route path="/admin/professor/invitations-managment/:id" element={<ManagmentInvitations/>}/> */}
+                            
                             <Route path="/user/profile" element={<Profile/>}/>
                             {/*<Route path="/admin/portal/chain-transmission" element={<ChainTransmission/>}/>*/}
                             <Route path="/Login" element={<Login/>}/>

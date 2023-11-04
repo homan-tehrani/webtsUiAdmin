@@ -7,7 +7,7 @@ import exit from "../../Assets/image/exit.png";
 import profile from "../../Assets/image/profile.png";
 import logoSid from "../../Assets/image/LogoSid.png";
 import { useCountState } from "../../providers/CountProvider";
-import { TbCoins } from "react-icons/tb";
+import { TbCoins , TbColumns3} from "react-icons/tb";
 
 const Sidebar = () => {
   const location = useLocation();
@@ -44,6 +44,18 @@ const Sidebar = () => {
           <div className=" d-flex  align-items-center px-2 text-white">
             <TbCoins />
             <span>مدیریت مالی</span>
+          </div>
+        </Link>
+        <Link to={"/groupprojectmanagement"}>
+          <div className=" d-flex  align-items-center px-2 text-white">
+            <TbColumns3 />
+            <span>مدیریت گروه پروژه ها</span>
+          </div>
+        </Link>
+        <Link to={"/admin/portal/portal-management"}>
+          <div className=" d-flex  align-items-center px-2 text-white">
+            <TbColumns3 />
+            <span> مدیریت پورتال </span>
           </div>
         </Link>
         {/* <Link
