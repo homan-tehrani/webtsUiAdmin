@@ -52,12 +52,12 @@ const Sidebar = () => {
             <span>مدیریت گروه پروژه ها</span>
           </div>
         </Link>
-        <Link to={"/admin/portal/portal-management"}>
+        {/* <Link to={"/admin/portal/portal-management"}>
           <div className=" d-flex  align-items-center px-2 text-white">
             <TbColumns3 />
             <span> مدیریت پورتال </span>
           </div>
-        </Link>
+        </Link> */}
         {/* <Link
           className={`p-2 
                         ${
