@@ -29,10 +29,6 @@ const Table = (props) => {
 
 
 
-
-
-
-
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -44,18 +40,13 @@ const Table = (props) => {
               <th scope="col">تاریخ ایجاد </th>
               <th scope="col">نام تیم </th>
               <th scope="col">عملیات</th>
-              <th scope="col"></th>
-              <th scope="col"></th>
-              <th scope="col"></th>
-              <th scope="col"></th>
-              <th scope="col"></th>
             </tr>
           </MDBTableHead>
           <MDBTableBody>
             {props.data && props.data !== "" && props.data.length !== 0 ? (
               props.data.map((item, index) => (
                 <tr className={"wrapper__tbody-body"} key={index}>
-                  <td
+                  {/* <td
                     className={`status__command status_${
                       item.status === 0 ? "pending" : ""
                     }${item.status === 1 ? "accept" : ""}${
@@ -69,10 +60,10 @@ const Table = (props) => {
                         ? "تایید شده"
                         : "رد شده"}
                     </span>
-                  </td>
-                  <td>{item.comment}</td>
+                  </td> */}
                   <td>{item.name}</td>
-                  <td>{item.createdAt.date}</td>
+                  <td>{item.name}</td>
+                  <td>{item.name}</td>
                   <td>
                     <MDBBtn
                       id={"accept"}
@@ -89,6 +80,36 @@ const Table = (props) => {
                       <MDBIcon far icon="times-circle" /> رد کردن
                     </MDBBtn>
                   </td>
+                  <td>
+                  
+                  <MDBBtn
+                    className="border border-warning border-2 text-black bg-warning mx-2 "
+                    onClick={function (event) {
+                      setToggleModalContent(!toggleModalContent);
+                      setItemLiset(["Team-assignment"]);
+                    }}
+                  >
+                    مدیریت تیم
+                  </MDBBtn>
+                  {/* <MDBBtn
+                    className="border border-warning border-2 text-black bg-warning mx-3 "
+                    onClick={function (event) {
+                      setToggleModalContent(!toggleModalContent);
+                      setItemLiset(["show"]);
+                    }}
+                  >
+                    مشاهده
+                  </MDBBtn> */}
+                  <MDBBtn
+                    className="border border-warning border-2 text-black bg-warning "
+                    onClick={function (event) {
+                      setToggleModalContent(!toggleModalContent);
+                      setItemLiset(["delete"]);
+                    }}
+                  >
+                    حذف
+                  </MDBBtn>
+                </td>
                 </tr>
               ))
             ) : (

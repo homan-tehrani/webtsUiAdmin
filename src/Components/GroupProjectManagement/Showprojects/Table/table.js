@@ -38,18 +38,20 @@ const Table = (props) => {
               <th scope="col">تاریخ ایجاد </th>
               <th scope="col">عملیات</th>
               <th scope="col"></th>
-              <th scope="col"></th>
-              <th scope="col"></th>
-              <th scope="col"></th>
-              <th scope="col"></th>
-              <th scope="col"></th>
+             
+             
             </tr>
           </MDBTableHead>
           <MDBTableBody>
             {props.data && props.data !== "" && props.data.length !== 0 ? (
               props.data.map((item, index) => (
                 <tr className={"wrapper__tbody-body"} key={index}>
-                  <td
+                  
+                  <td>{item.name}</td>
+                  <td>{item.modifiedAt}</td>
+                  <td>{item.status}</td>
+                  <td>{item.modifiedAt}</td>
+                  {/* <td
                     className={`status__command status_${
                       item.status === 0 ? "pending" : ""
                     }${item.status === 1 ? "accept" : ""}${
@@ -63,10 +65,25 @@ const Table = (props) => {
                         ? "تایید شده"
                         : "رد شده"}
                     </span>
-                  </td>
-                  <td>{item.comment}</td>
-                  <td>{item.name}</td>
-                  <td>{item.createdAt.date}</td>
+                  </td> */}
+                  <td>
+                  <MDBBtn className="border border-warning border-2 text-black bg-warning mx-2">
+                    <Link to={"/groupprojectmanagement/showproject/flowmanagement/70"}>
+                      <div className="text-black">
+                        <span> مدیریت جریان</span>
+                      </div>
+                    </Link>
+                  </MDBBtn>
+                  <MDBBtn
+                    className="border border-warning border-2 text-black bg-warning "
+                    onClick={function (event) {
+                      setToggleModalContent(!toggleModalContent);
+                      setItemLiset(["show"]);
+                    }}
+                  >
+                    مشاهده
+                  </MDBBtn>
+                </td>
                   <td>
                     <MDBBtn
                       id={"accept"}

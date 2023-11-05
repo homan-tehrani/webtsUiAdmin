@@ -29,13 +29,13 @@ const Flowmanagement = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-
+  const [data , setData] = useState('');
   useEffect(() => {
     
     const token = localStorage.getItem('TOKEN')
     var config = {
         method: 'get',
-        url: `${workflow}v1/WorkFlow/workFlow/WorkFlowApi/showProjectWorkFlow/?project_id=3`,
+        url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/showProjectWorkFlow/?project_id=70`,
         headers: {
             'Authorization': `Bearer ${token}`
         }
@@ -43,6 +43,7 @@ const Flowmanagement = () => {
     axios(config)
         .then(function (res) {
             console.log(res.data)
+            setData(res.data.data)
         })
         .catch(function (error) {
           console.log(error)
@@ -78,7 +79,7 @@ const Flowmanagement = () => {
               +  افزودن جریان
             </MDBBtn>
             <div className="pt-4">
-              <Table />
+              <Table data={data}/>
             </div>
           </div>
         </div>

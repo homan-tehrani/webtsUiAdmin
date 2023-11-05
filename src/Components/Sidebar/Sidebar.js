@@ -37,7 +37,7 @@ const Sidebar = () => {
       }
     >
       <div className={"wrapper__logo_side mb-4"}>
-        <img src={logoSid} alt="Logo" />
+        {/* <img src={logoSid} alt="Logo" /> */}
       </div>
       <ul className={"d-flex flex-column warpper__link_side w-100 pr-0"}>
         <Link to={"/admin/financial/financial-management"}>
