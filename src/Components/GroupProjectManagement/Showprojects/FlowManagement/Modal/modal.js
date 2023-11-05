@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
 import {
   MDBBtn,
   MDBModal,
@@ -13,8 +15,12 @@ import {
   MDBTextArea,
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../../providers/CountProvider";
-
+import { workflow } from "../../../../Api/Api";
+import { useParams } from "react-router-dom";
+import Table from "./Table/table";
 const Modal = () => {
+  let { id } = useParams();
+  console.log(id);
   const token = localStorage.getItem("TOKEN");
   const {
     stateDataForm,
@@ -25,39 +31,101 @@ const Modal = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [sizeModal, setSizeModal] = useState("");
+  const [optionFlow, setOptionFlow] = useState("");
+  const [selectFilter, setSelectFilter] = useState("DEFAULT");
+  const [whight, setWhight] = useState("");
 
+  useEffect(() => {
+    const token = localStorage.getItem("TOKEN");
+    var config = {
+      method: "get",
+      url: `${workflow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=2&isStart=0`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config)
+      .then(function (res) {
+        toast.success(res.data.message);
+        setOptionFlow(res.data.data);
+      })
+      .catch(function (error) {
+        console.log(error);
+        // toast.error(error.response?.data?.message)
+        // if (error.response?.status === 403)
+        //     navigate('/Login')
+      });
+  }, []);
+
+  const SelectFil = (e) => {
+    setSelectFilter(e.target.value);
+  };
+  const sendData = () => {
+    var config = {};
+    const token = localStorage.getItem("TOKEN");
+    if (itemLiset[0] === "add-flow") {
+      config = {
+        method: "post",
+        url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/addProjectWorkFlow`,
+        data: {
+          project_id: id,
+          workFlow_id: selectFilter,
+          whight: whight,
+        },
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+    } else if (itemLiset[0] === "ttttttttttttttttt") {
+      config = {
+        method: "delete",
+        url: `${workflow}page/api/deleteAttach/${[2]}/`,
+        headers: {},
+      };
+    }
+    axios(config)
+      .then(function (res) {
+        toast.success(res.data.message);
+        console.log(res.data.data);
+      })
+      .catch(function (error) {
+        console.log(error);
+        // toast.error(error.response?.data?.message)
+        // if (error.response?.status === 403)
+        //     navigate('/Login')
+      });
+  };
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
-        <MDBModalDialog scrollable size="md">
+        <MDBModalDialog scrollable size="lg">
           <MDBModalContent>
             <MDBModalHeader className="d-flex justify-content-between">
               <MDBModalTitle>
                 <div>
                   {itemLiset[0] === "Team-assignment" && (
-                    <span className="text-white">اختصاص تیم </span>
+                    <span className="text-white">مدیریت تیم </span>
                   )}
                   {itemLiset[0] === "add-flow" && (
                     <span className="text-white"> افزودن جریان </span>
                   )}
-                  {itemLiset[0] === "show" && (
+                  {/* {itemLiset[0] === "show" && (
                     <span className="text-white">مشاهده جریان</span>
-                  )}
+                  )} */}
                 </div>
               </MDBModalTitle>
               <MDBModalTitle>
                 <div className="d-flex">
-                  {itemLiset[0] === "show" && (
+                  {/* {itemLiset[0] === "show" && (
                     <div className="mx-3 px-2 bg-warning rounded">
                       <span
-                        className="text-white "
+                        className="text-black "
                         style={{ fontSize: "13px" }}
                       >
-                        ویرایش ++
+                        ویرایش <i class="fas fa-pencil"></i>
                       </span>
                     </div>
-                  )}
+                  )} */}
                   <div>
                     <MDBBtn
                       className="bg-black border border-white"
@@ -80,37 +148,54 @@ const Modal = () => {
                     id="name"
                     type="text"
                   />
-                  <MDBInput
+                  <MDBBtn className="mb-3">
+                    افزودن 
+                  </MDBBtn>
+
+                  <Table />
+                  {/* <MDBInput
                     className="p-3 mb-3"
                     // onChange={(e) => setMobileInput(e.target.value)}
                     // value={mobileInput}
                     label="وزن"
                     id="name"
                     type="number"
-                  />
+                  /> */}
                 </div>
               )}
               {itemLiset[0] === "add-flow" && (
                 <div className="pt-3">
+                  <select
+                    onChange={(e) => SelectFil(e)}
+                    // id={id}
+                    className="form-select mb-3 p-3"
+                    aria-label="Default select example"
+                    defaultValue={selectFilter}
+                    value={selectFilter}
+                  >
+                    {console.log("oioio", selectFilter)}
+                    <option value={"DEFAULT"} disabled="disabled">
+                      جریان
+                    </option>
+                    {optionFlow?.map((item, index) => (
+                      <option key={index} value={item.id}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                  {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
+
                   <MDBInput
                     className="p-3 mb-3"
-                    // onChange={(e) => setMobileInput(e.target.value)}
-                    // value={mobileInput}
-                    label="جریان"
-                    id="name"
-                    type="text"
-                  />
-                  <MDBInput
-                    className="p-3 mb-3"
-                    // onChange={(e) => setMobileInput(e.target.value)}
-                    // value={mobileInput}
+                    onChange={(e) => setWhight(e.target.value)}
+                    value={whight}
                     label="وزن"
                     id="name"
                     type="number"
                   />
                 </div>
               )}
-              {itemLiset[0] === "show" && (
+              {/* {itemLiset[0] === "show" && (
                 <div className="pt-3">
                   <MDBInput
                     className="p-3 mb-3"
@@ -129,7 +214,7 @@ const Modal = () => {
                     type="number"
                   />
                 </div>
-              )}
+              )} */}
               {itemLiset[0] === "delete" && (
                 <div className=" m-4">
                   <span>آیا از حذف کردن درخواست مطمعن هستید ؟</span>
@@ -138,15 +223,12 @@ const Modal = () => {
             </MDBModalBody>
             <MDBModalFooter className="d-flex justify-content-around">
               <>
-                {itemLiset[0] === "Team-assignment" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
-                )}
-                {itemLiset[0] === "show" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
-                )}
-                {itemLiset[0] === "add-flow" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
-                )}
+                <MDBBtn className="bg-info" onClick={() => sendData()}>
+                  {itemLiset[0] === "Team-assignment" && <> ثبت</>}
+                  {/* {itemLiset[0] === "show" && <>ثبت</>} */}
+                  {itemLiset[0] === "add-flow" && <>ثبت</>}
+                </MDBBtn>
+
                 {itemLiset[0] === "delete" && (
                   <MDBBtn className="bg-danger">بله حذف کن </MDBBtn>
                 )}

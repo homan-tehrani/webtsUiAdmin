@@ -48,10 +48,10 @@ const Modal = () => {
                   {itemLiset[0] === "show" && (
                     <div className="mx-3 px-2 bg-warning rounded">
                       <span
-                        className="text-white "
+                        className="text-black  "
                         style={{ fontSize: "13px" }}
                       >
-                        مشاهده پروژه ++
+                        ویرایش  <i class="fas fa-pencil"></i>
                       </span>
                     </div>
                   )}
@@ -141,26 +141,50 @@ const Modal = () => {
                   </div>
                   {/*  ---------------     fore     ---------------  */}
                   <div className="d-flex w-100 my-3">
-                    <div className="w-100 me-1">
-                      <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
-                        label="نام گروه "
-                        id="name"
-                        type="text"
-                      />
-                    </div>
-                    <div className="w-100 ms-1">
-                      <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
-                        label="وضعیت"
-                        id="name"
-                        type="text"
-                      />
-                    </div>
+                    <select
+                      // onChange={(e) => SelectFil(e)}
+                      id={"select__filter"}
+                      className="form-select me-1 p-3"
+                      aria-label="Default select example"
+                      // defaultValue={selectFilter}
+                      // value={selectFilter}
+                    >
+                      <option value={"DEFAULT"} disabled="disabled">
+                        نام گروه
+                      </option>
+                      <option value={"DEFAULT"}> گروه ۱</option>
+                      <option value={"DEFAULT"}> گروه ۲</option>
+                      <option value={"DEFAULT"}> گروه ۳</option>
+                      {/* {props.optionFilter.map((item, index) => (
+                          <option disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
+                              {item[1]}
+                          </option>
+                      ))} */}
+                    </select>
+                    {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
+
+                    <select
+                      // onChange={(e) => SelectFil(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1 p-3 "
+                      aria-label="Default select example"
+                      // defaultValue={selectFilter}
+                      // value={selectFilter}
+                    >
+                      <option className="p-2" value={"DEFAULT"} disabled="disabled">
+                        وضعیت
+                      </option>
+                      <option className="p-2" value={"DEFAULT"}> غیر فعال   </option>
+                      <option className="p-2" value={"DEFAULT"}> رد شده     </option>
+                      <option className="p-2" value={"DEFAULT"}> انجام شده  </option>
+                      {/* {props.optionFilter.map((item, index) => (
+                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
+                              {item[1]}
+                          </option>
+                      ))} */}
+                    </select>
+                    {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
+
                   </div>
 
                   <MDBInput
@@ -256,26 +280,50 @@ const Modal = () => {
                   </div>
                   {/*  ---------------     fore     ---------------  */}
                   <div className="d-flex w-100 my-3">
-                    <div className="w-100 me-1">
-                      <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
-                        label="نام گروه "
-                        id="name"
-                        type="text"
-                      />
-                    </div>
-                    <div className="w-100 ms-1">
-                      <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
-                        label="وضعیت"
-                        id="name"
-                        type="text"
-                      />
-                    </div>
+                    <select
+                      // onChange={(e) => SelectFil(e)}
+                      id={"select__filter"}
+                      className="form-select me-1 p-3"
+                      aria-label="Default select example"
+                      // defaultValue={selectFilter}
+                      // value={selectFilter}
+                    >
+                      <option value={"DEFAULT"} disabled="disabled">
+                        نام گروه
+                      </option>
+                      <option value={"DEFAULT"}> گروه ۱</option>
+                      <option value={"DEFAULT"}> گروه ۲</option>
+                      <option value={"DEFAULT"}> گروه ۳</option>
+                      {/* {props.optionFilter.map((item, index) => (
+                          <option disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
+                              {item[1]}
+                          </option>
+                      ))} */}
+                    </select>
+                    {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
+
+                    <select
+                      // onChange={(e) => SelectFil(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1 p-3 "
+                      aria-label="Default select example"
+                      // defaultValue={selectFilter}
+                      // value={selectFilter}
+                    >
+                      <option className="p-2" value={"DEFAULT"} disabled="disabled">
+                        وضعیت
+                      </option>
+                      <option className="p-2" value={"DEFAULT"}> غیر فعال   </option>
+                      <option className="p-2" value={"DEFAULT"}> رد شده     </option>
+                      <option className="p-2" value={"DEFAULT"}> انجام شده  </option>
+                      {/* {props.optionFilter.map((item, index) => (
+                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
+                              {item[1]}
+                          </option>
+                      ))} */}
+                    </select>
+                    {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
+
                   </div>
 
                   <MDBInput

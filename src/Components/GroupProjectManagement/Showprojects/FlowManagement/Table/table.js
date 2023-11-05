@@ -21,11 +21,18 @@ const Table = (props) => {
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [toggleModalUser, setToggleModalUser] = stateModalUser;
-
   const Operation = (id, status) => {
     setItemLiset([id, status]);
     setToggleModalUser(!toggleModalUser);
   };
+
+
+
+
+
+
+
+
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -93,15 +100,15 @@ const Table = (props) => {
                 <td>
                   
                   <MDBBtn
-                    className="border border-warning border-2 text-black bg-warning "
+                    className="border border-warning border-2 text-black bg-warning mx-2 "
                     onClick={function (event) {
                       setToggleModalContent(!toggleModalContent);
                       setItemLiset(["Team-assignment"]);
                     }}
                   >
-                    اختصاص تیم
+                    مدیریت تیم
                   </MDBBtn>
-                  <MDBBtn
+                  {/* <MDBBtn
                     className="border border-warning border-2 text-black bg-warning mx-3 "
                     onClick={function (event) {
                       setToggleModalContent(!toggleModalContent);
@@ -109,7 +116,7 @@ const Table = (props) => {
                     }}
                   >
                     مشاهده
-                  </MDBBtn>
+                  </MDBBtn> */}
                   <MDBBtn
                     className="border border-warning border-2 text-black bg-warning "
                     onClick={function (event) {

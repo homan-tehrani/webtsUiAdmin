@@ -8,6 +8,9 @@ export const ApiNativeTeacher = 'https://teacher.masafiranian.ir/'
 export const ApiNativeTicket = 'https://ticket.masafiranian.ir/'
 
 
+export const workflow = 'https://workflow.sirafgroup.com/'
+
+
 // export const ApiNativeauth = 'https://nativeauth.sirafgroup.com/'
 // export const ApiContentnative = 'https://nativecontent.sirafgroup.com/'
 // export const ApiPortalnativ = 'https://nativeportal.sirafgroup.com/'
