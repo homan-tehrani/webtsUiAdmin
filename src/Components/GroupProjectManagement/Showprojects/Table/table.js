@@ -102,7 +102,8 @@ const Table = (props) => {
                   </td>
                 </tr>
               ))
-            ) : (
+            ) 
+            : (
               <tr>
                 <td>ایتیمی یافت نشد</td>
                 <td>ایتیمی یافت نشد</td>
@@ -110,7 +111,7 @@ const Table = (props) => {
                 <td>ایتیمی یافت نشد</td>
                 <td>
                   <MDBBtn className="border border-warning border-2 text-black bg-warning mx-2">
-                    <Link to={"/groupprojectmanagement/showproject/flowmanagement"}>
+                    <Link to={"/groupprojectmanagement/showproject/flowmanagement/70"}>
                       <div className="text-black">
                         <span> مدیریت جریان</span>
                       </div>
@@ -127,13 +128,11 @@ const Table = (props) => {
                   </MDBBtn>
                 </td>
                 <td> </td>
-                <td> </td>
-                <td> </td>
-                <td> </td>
-                <td> </td>
-                <td> </td>
+                
+              
               </tr>
-            )}
+            )
+            }
           </MDBTableBody>
         </MDBTable>
       </div>

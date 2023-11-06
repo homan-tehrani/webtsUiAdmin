@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import {toast} from "react-toastify";
+import { useParams } from "react-router-dom";
 import Sidebar from "../../Sidebar/Sidebar";
 import Table from "./Table/table";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
@@ -28,30 +29,7 @@ const ShowProject = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [data , setData] = useState('');
 
-  useEffect(() => {
-    const token = localStorage.getItem('TOKEN')
-
-    var config2 = {
-      method: "get",
-      url: `https://projectts.sirafgroup.com/v1/projectGroup/projectGroupApi/projectGroups/`,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    axios(config2)
-      .then(function (res) {
-        console.log("2", res.data);
-        setData(res.data.data);
-      })
-      .catch(function (error) {
-        console.log(error);
-        // toast.error(error.response?.data?.message)
-        // if (error.response?.status === 403)
-        //     navigate('/Login')
-      });
-  }, []);
 
   return (
     <>
@@ -63,7 +41,7 @@ const ShowProject = () => {
           <div className=" bg-white h-full w-full rounded p-3">
             <Breadcrumbs
               Breadcrumb={[
-                ["نمایش پروژه ها", "/groupprojectmanagement/showproject"],
+                ["نمایش پروژه ها", "/groupprojectmanagement/showproject/?id=1"],
               ]}
             />
 
@@ -78,7 +56,7 @@ const ShowProject = () => {
               + افزودن پروژه
             </MDBBtn>
             <div className="pt-4">
-              <Table  data={data}/>
+              <Table  />
             </div>
           </div>
         </div>

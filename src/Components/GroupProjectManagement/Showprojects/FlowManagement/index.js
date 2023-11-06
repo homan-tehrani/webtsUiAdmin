@@ -53,7 +53,7 @@ const Flowmanagement = () => {
         });
 }, []);
 
-
+console.log(data)
 
 
   return (
