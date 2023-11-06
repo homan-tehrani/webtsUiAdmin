@@ -43,7 +43,7 @@ const Main = () => {
                             <Route path="/" element={<FinancialManagment/>}/>
                             <Route path="/groupprojectmanagement" element={<Groupprojectmanagement/>}/>
                             <Route path="/groupprojectmanagement/financialmanagement" element={<Financialmanagement/>}/>
-                            <Route path="/groupprojectmanagement/showproject" element={<ShowProject/>}/>
+                            <Route path="/groupprojectmanagement/showproject/:id" element={<ShowProject/>}/>
                             <Route path="/groupprojectmanagement/showproject/flowmanagement/:id" element={<Flowmanagement/>}/>
                             <Route path="/admin/financial/financial-management" element={<FinancialManagment/>}/>
                             <Route path="/test" element={<Modale/>}/>
