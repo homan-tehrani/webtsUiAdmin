@@ -48,7 +48,16 @@ const Table = (props) => {
                   <td>{item.workFlow_id.weight}</td>
                   <td>
                     {item.teams.map((itemm, indexx) => (
-                      <p className="badge badge-danger ">{itemm.name}</p>
+                      <div className="d-flex">
+                        <p className="badge badge-danger p-2 ">
+                          {itemm.name}
+                        </p>
+                        <p>
+                          {itemm.members.map((itemN, indexN) => (
+                            <span className="badge badge-success mx-1 p-2">{itemN.name}</span>
+                          ))}
+                        </p>
+                      </div>
                     ))}
                   </td>
                   <td>
@@ -65,7 +74,7 @@ const Table = (props) => {
                       className="border border-warning border-2 text-black bg-warning "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
-                        setItemLiset(["delete"]);
+                        setItemLiset(["delete" , item.id , item.workFlow_id.id]);
                       }}
                     >
                       حذف
@@ -89,15 +98,6 @@ const Table = (props) => {
                   >
                     مدیریت تیم
                   </MDBBtn>
-                  {/* <MDBBtn
-                    className="border border-warning border-2 text-black bg-warning mx-3 "
-                    onClick={function (event) {
-                      setToggleModalContent(!toggleModalContent);
-                      setItemLiset(["show"]);
-                    }}
-                  >
-                    مشاهده
-                  </MDBBtn> */}
                   <MDBBtn
                     className="border border-warning border-2 text-black bg-warning "
                     onClick={function (event) {
@@ -108,11 +108,6 @@ const Table = (props) => {
                     حذف
                   </MDBBtn>
                 </td>
-                <td> </td>
-                <td> </td>
-                <td> </td>
-                <td> </td>
-                <td> </td>
               </tr>
             )}
           </MDBTableBody>

@@ -46,7 +46,7 @@ const Modal = () => {
     };
     axios(config)
       .then(function (res) {
-        toast.success(res.data.message);
+        // toast.success(res.data.message);
         setOptionFlow(res.data.data);
       })
       .catch(function (error) {
@@ -112,11 +112,11 @@ const Modal = () => {
       };
     } else if (itemLiset[0] === "delete") {
       config = {
-        method: "post",
-        url: `${workflow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
+        method: "put",
+        url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/disableProjectWorkFlow/`,
         data: {
-          PworkFlow_id :itemLiset[1],
-          team_id  : selectFilter
+          project_id :itemLiset[1],
+          workFlow_id  : itemLiset[2]
           ,
           
         },
@@ -127,7 +127,7 @@ const Modal = () => {
     }
     axios(config)
       .then(function (res) {
-        toast.success(res.data.message);
+        // toast.success(res.data.message);
         console.log(res.data.data);
       })
       .catch(function (error) {

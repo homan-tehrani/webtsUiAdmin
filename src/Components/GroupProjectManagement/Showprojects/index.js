@@ -7,6 +7,7 @@ import Table from "./Table/table";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import Modal from "./Modal/modal.js";
 import { useCountState } from "../../../providers/CountProvider";
+import { projectts } from "../../Api/Api";
 import {
   MDBBtn,
   MDBModal,
@@ -29,7 +30,32 @@ const ShowProject = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
+  const [data , setData] = useState('');
+  let {id} = useParams();
 
+
+  useEffect(() => {
+    const token = localStorage.getItem('TOKEN')
+
+    var config2 = {
+      method: "get",
+      url: `${projectts}v1/project/projectAdminApi/getProjectsAdmin/?projectGroup_id=${id}`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config2)
+      .then(function (res) {
+        console.log("2", res.data);
+        setData(res.data.data);
+      })
+      .catch(function (error) {
+        console.log(error);
+        // toast.error(error.response?.data?.message)
+        // if (error.response?.status === 403)
+        //     navigate('/Login')
+      });
+  }, []);
 
   return (
     <>
@@ -56,7 +82,7 @@ const ShowProject = () => {
               + افزودن پروژه
             </MDBBtn>
             <div className="pt-4">
-              <Table  />
+              <Table data={data} />
             </div>
           </div>
         </div>
