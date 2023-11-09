@@ -18,43 +18,41 @@ import { toast } from "react-toastify";
 
 const AddFlowModal = ({ toggleShow, showModal, setShowModal }) => {
   const token = localStorage.getItem("TOKEN");
-  const [data, setData] = useState({
-    flowGroupName: "",
-    type: "",
-    refName: "",
-  });
+  const [data, setData] = useState({ name: "", weight: "", logo: "" });
 
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
 
-  useEffect(() => {
-    var config = {
-      method: "get",
-      url: `${workflow}`,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    axios(config)
-      .then(function (res) {
-        // setFlowOptions(res.data.data);
-      })
-      .catch(function (error) {
-        console.log(error);
-      });
-  }, []);
+  // useEffect(() => {
+  //   var config = {
+  //     method: "get",
+  //     url: `${workflow}`,
+  //     headers: {
+  //       Authorization: `Bearer ${token}`,
+  //     },
+  //   };
+  //   axios(config)
+  //     .then(function (res) {
+  //       // setFlowOptions(res.data.data);
+  //     })
+  //     .catch(function (error) {
+  //       console.log(error);
+  //     });
+  // }, []);
 
   const submitHandler = () => {
-    setData({ flowGroupName: "", type: "", refName: "" });
+    setData({ name: "", weight: "", logo: "" });
+    console.log(data);
     var config = {
-      method: "post",
-      url: `${workflow}v1/team/teamAdminApi/addTeamAdmin/`,
-      // data: {
-      //   name: data.name,
-      //   description: data.description,
-      //   workFlow_id: parseInt(data.workflow_id),
-      // },
+      method: "put",
+      url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/editWorkFlow/`,
+      // url:"https://workflow.sirafgroup.com/v1/WorkFlow/Project_workFlow/Project_workFlowApi/editWorkFlow/",
+      data: {
+        name: data.name,
+        weight: data.weight,
+        logo: data.logo,
+      },
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -63,11 +61,10 @@ const AddFlowModal = ({ toggleShow, showModal, setShowModal }) => {
     axios(config)
       .then((res) => {
         res.code == 200
-          ? toast.success("گروه جریانی با موفقیت اضافه شد")
-          : toast.error("خطا در افزودن گروه جریانی");
-          
+          ? toast.success(" جریان با موفقیت اضافه شد")
+          : toast.error("خطا در افزودن  جریان");
       })
-      .catch((error) => toast.error("خطا در افزودن گروه جریانی"));
+      .catch((error) => toast.error("خطا در افزودن  جریان"));
     toggleShow();
   };
 
@@ -84,20 +81,24 @@ const AddFlowModal = ({ toggleShow, showModal, setShowModal }) => {
             ></MDBBtn>
           </MDBModalHeader>
           <MDBModalBody>
-            <MDBFile label="لوگو گروه جریانی" className="mb-2 rounded-5" />
+            <MDBFile
+              label="لوگو"
+              className="mb-2 rounded-5"
+              onChange={(e) => setData({ ...data, logo: e.target.value })}
+            />
             <MDBInput
               className="mb-2"
               value={data.name}
               onChange={changeHandler}
               label="نام گروه جریان"
-              name="flowGroupName"
+              name="name"
               type="text"
             />
             <MDBInput
               className="mb-2"
               value={data.weight}
               onChange={changeHandler}
-              label="نوع"
+              label="وزن"
               name="weight"
               type="number"
             />

@@ -10,30 +10,34 @@ import {
   MDBSpinner,
 } from "mdb-react-ui-kit";
 import RemoveFlowModal from "../Modal/RemoveFlowModal";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import EditFlowModal from "../Modal/EditFlowModal";
 
 const FlowList = () => {
   const token = localStorage.getItem("TOKEN");
   const [list, setList] = useState("");
   const { id } = useParams();
-  console.log(id);
   const [flow, setFlow] = useState("");
+  const [edited, setEdited] = useState(false);
 
-  const [showRemoveModal, setShowRemoveModal] = useState(false);
-  const removeToggleShow = () => setShowRemoveModal(!showRemoveModal);
+  const [showFlowModal, setShowFlowModal] = useState(false);
+  const flowToggleShow = () => setShowFlowModal(!showFlowModal);
 
   useEffect(() => {
+    const param = `workFlowCategory_id=${id}`;
     var config = {
       method: "get",
-      url: `${workflow}/v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows?type=2&isStart=0`,
+      url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/workFlowByGroup/?${param}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
 
-    axios(config).then((res) => {setList(res.data.data)
-    setList(list.filter((p)=> p.id === id))});
-  }, []);
+    axios(config).then((res) => {
+      setList(res.data.data);
+    });
+    console.log("edit", edited);
+  }, [edited]);
 
   if (!list) {
     return (
@@ -48,7 +52,7 @@ const FlowList = () => {
     <>
       <div className="wrapper__table-operation mt-4">
         <div className="d-flex justify-content-center flex-column">
-          <MDBTable responsive striped>
+          <MDBTable responsive align="middle">
             <MDBTableHead className="wrapper__thead">
               <tr>
                 <th>#</th>
@@ -64,21 +68,29 @@ const FlowList = () => {
                   return (
                     <tr key={item.id} className="border-bottom">
                       <th scope="row">{index + 1}</th>
-                      <td>{item.flowName}</td>
+                      <td>{item.name}</td>
                       <td>{item.weight}</td>
-                      <td>{item.logo}</td>
+                      <td className="d-flex justify-content-center">
+                        <img
+                          style={{ width: "45px", height: "45px" }}
+                          className="rounded-circle p-1 border"
+                          src={item.logoImage}
+                        />
+                      </td>
                       <td>
-                        <MDBBtn className="text-black bg-warning">
-                          <Link
-                            className="text-black"
-                            to={`/admin/flow-group-management/flow-management/${item.id}`}
-                          >
-                            مشاهده
-                          </Link>
+                        <MDBBtn
+                          className="text-black bg-warning"
+                          onClick={function (e) {
+                            setFlow(item);
+                            setEdited(false);
+                            flowToggleShow();
+                          }}
+                        >
+                          مشاهده
                         </MDBBtn>
                         <MDBBtn
                           className="text-black bg-warning "
-                          onClick={removeToggleShow}
+                          // onClick={removeToggleShow}
                         >
                           حذف
                         </MDBBtn>
@@ -95,12 +107,15 @@ const FlowList = () => {
           </MDBTable>
         </div>
       </div>
-      <RemoveFlowModal
-        showModal={showRemoveModal}
-        setShowModal={setShowRemoveModal}
-        toggleShow={removeToggleShow}
-        flow={flow}
-      />
+      {showFlowModal && (
+        <EditFlowModal
+          showModal={showFlowModal}
+          setShowModal={setShowFlowModal}
+          toggleShow={flowToggleShow}
+          flow={flow}
+          setEdited={setEdited}
+        />
+      )}
     </>
   );
 };

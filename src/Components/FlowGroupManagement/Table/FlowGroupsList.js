@@ -31,7 +31,7 @@ const FlowGroupsList = () => {
     };
 
     axios(config).then((res) => setList(res.data.data));
-  }, [list]);
+  }, []);
 
   if (!list) {
     return (
@@ -46,7 +46,7 @@ const FlowGroupsList = () => {
     <>
       <div className="wrapper__table-operation mt-4">
         <div className="d-flex justify-content-center flex-column">
-          <MDBTable responsive striped>
+          <MDBTable responsive align="middle">
             <MDBTableHead className="wrapper__thead">
               <tr>
                 <th>#</th>
@@ -54,6 +54,7 @@ const FlowGroupsList = () => {
                 <th scope="col">نوع</th>
                 <th scope="col">نام ارجاع</th>
                 <th scope="col">لوگو</th>
+                <th scope="col">وضعیت</th>
                 <th scope="col">عملیات</th>
               </tr>
             </MDBTableHead>
@@ -66,12 +67,28 @@ const FlowGroupsList = () => {
                       <td>{item.name}</td>
                       <td>{item.type}</td>
                       <td>{item.refrenceFlow}</td>
+
                       <td className="d-flex justify-content-center">
                         <img
                           style={{ width: "45px", height: "45px" }}
                           className="rounded-circle p-1 border"
                           src={item.logoImage}
                         />
+                      </td>
+                      <td>
+                        {item.status == 0 ? (
+                          <div className="badge badge-danger rounded-pill p-2">
+                            غیرفعال
+                          </div>
+                        ) : item.status == 1 ? (
+                          <div className="badge badge-success rounded-pill p-2">
+                            فعال
+                          </div>
+                        ) : (
+                          <div className="badge badge-secondary  rounded-pill p-2">
+                            نامشخص 
+                          </div>
+                        )}
                       </td>
                       <td>
                         <MDBBtn className="text-black bg-warning">
@@ -91,12 +108,6 @@ const FlowGroupsList = () => {
                         >
                           ویرایش
                         </MDBBtn>
-                        <MDBBtn
-                          className="text-black bg-warning "
-                          onClick={removeToggleShow}
-                        >
-                          حذف
-                        </MDBBtn>
                       </td>
                     </tr>
                   );
@@ -110,12 +121,6 @@ const FlowGroupsList = () => {
           </MDBTable>
         </div>
       </div>
-      <RemoveFlowGroupModal
-        showModal={showRemoveModal}
-        setShowModal={setShowRemoveModal}
-        toggleShow={removeToggleShow}
-        flowGroup={flowGroup}
-      />
     </>
   );
 };

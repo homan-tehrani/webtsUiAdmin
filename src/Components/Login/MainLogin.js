@@ -77,7 +77,7 @@ const Login = () => {
       }}
     >
       <div
-        className={"wrapper__form-user wrapper__form-login d-flex  flex-column"}
+        className={"wrapper__form-user wrapper__form-login d-flex  flex-column my-auto"}
       >
         <div className={"part__logo"}>
           <img src={logo} alt="logo" />

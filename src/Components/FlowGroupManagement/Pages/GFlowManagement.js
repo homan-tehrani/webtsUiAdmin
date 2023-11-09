@@ -20,6 +20,7 @@ const FlowGroupManager = () => {
         <div className=" bg-white h-full w-full rounded p-3">
           <Breadcrumbs
             Breadcrumb={[
+              ["مدیریت گروه جریانی", "/admin/flow-group-management"],
               ["مدیریت  جریان", "/admin/flow-group-management"],
             ]}
           />
@@ -32,11 +33,11 @@ const FlowGroupManager = () => {
           <FlowGroupsList />
         </div>
       </div>
-      <AddFlowModal
+      {showAddTeamModal && <AddFlowModal
         showModal={showAddTeamModal}
         setShowModal={setShowAddTeamModal}
         toggleShow={addTeamToggleShow}
-      />
+      />}
     </div>
   );
 };

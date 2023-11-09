@@ -27,7 +27,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
               ></MDBBtn>
             </MDBModalHeader>
             <MDBModalBody className="d-flex justify-content-center mt-1"></MDBModalBody>
-
+              
             <MDBModalFooter>
               <MDBBtn className="ml-2">ذخیره کردن</MDBBtn>
               <MDBBtn color="secondary" onClick={toggleShow}>

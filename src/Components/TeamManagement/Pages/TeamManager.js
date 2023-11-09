@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import axios from "axios";
 import Sidebar from "../../Sidebar/Sidebar";
-import TeamsList from "../Form/TeamsList";
+import TeamsList from "../Table/TeamsList";
 import { MDBBtn } from "mdb-react-ui-kit";
 import { workflow } from "../../Api/Api";
 import AddTeamModal from "../Modal/AddTeamModal";

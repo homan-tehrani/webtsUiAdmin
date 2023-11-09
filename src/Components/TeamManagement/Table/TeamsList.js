@@ -46,7 +46,7 @@ const TeamsList = () => {
   return (
     <div className="wrapper__table-operation mt-4">
       <div className="d-flex justify-content-center flex-column">
-        <MDBTable responsive striped>
+        <MDBTable responsive align="middle">
           <MDBTableHead className="wrapper__thead">
             <tr>
               <th>#</th>

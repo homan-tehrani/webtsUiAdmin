@@ -1,9 +1,15 @@
 import React, { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import exit from "../../Assets/image/exit.png";
-import profile from "../../Assets/image/profile.png";
+import logo from "../../Assets/image/LogoSid.png";
 import { useCountState } from "../../providers/CountProvider";
-import { TbCoins, TbColumns3, TbUsersGroup,TbUserCode } from "react-icons/tb";
+import {
+  TbCoins,
+  TbColumns3,
+  TbUsersGroup,
+  TbUserCode,
+  TbUserCircle,
+  TbArrowBarRight,
+} from "react-icons/tb";
 
 const Sidebar = () => {
   const location = useLocation();
@@ -32,29 +38,29 @@ const Sidebar = () => {
         "part__sidebar_items d-flex align-items-start flex-column px-2"
       }
     >
-      <div className={"wrapper__logo_side mb-4"}>
-        {/* <img src={logoSid} alt="Logo" /> */}
+      <div className={"wrapper__logo_side mb-4 d-flex mx-auto mt-4"} >
+        <img src={logo} alt="Logo" style={{width:"150px"}}/>
       </div>
       <ul className={"d-flex flex-column warpper__link_side w-100 pr-0"}>
-        <Link to={"/admin/financial-management"}>
+        <Link to={"/admin/financial-management"} className="rounded">
           <div className="d-flex align-items-center px-2 text-white">
             <TbCoins />
             <span>مدیریت مالی</span>
           </div>
         </Link>
-        <Link to={"/groupprojectmanagement"}>
+        <Link to={"/groupprojectmanagement"} className="rounded">
           <div className="d-flex align-items-center px-2 text-white">
             <TbColumns3 />
             <span>مدیریت گروه پروژه ها</span>
           </div>
         </Link>
-        <Link to={"/admin/team-management"}>
+        <Link to={"/admin/team-management"} className="rounded">
           <div className="d-flex align-items-center px-2 text-white">
             <TbUsersGroup />
             <span>مدیریت تیم ها</span>
           </div>
         </Link>
-        <Link to={"/admin/flow-group-management"}>
+        <Link to={"/admin/flow-group-management"} className="rounded">
           <div className="d-flex align-items-center px-2 text-white">
             <TbUserCode />
             <span>مدیریت گروه جریانی</span>
@@ -207,25 +213,25 @@ const Sidebar = () => {
         className={"d-flex flex-column warpper__link_side mt-auto w-100 pr-0"}
       >
         <Link
-          className={`p-2  ${
+          className={`p-2 rounded  ${
             location.pathname === "/user/profile" && "action"
           }`}
           to={"/user/profile"}
         >
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={profile} alt="" />
+          <div className={" d-flex align-items-center text-white"}>
+            <TbUserCircle />
             <span>پروفایل</span>
           </div>
         </Link>
-        <div className="p-2 warning__exit">
+        <Link className="p-2 mt-1 bg-danger rounded" to={"#"}>
           <div
             onClick={() => Exit()}
-            className={" d-flex  align-items-center cursor-pointer"}
+            className={" d-flex  align-items-center cursor-pointer text-white"}
           >
-            <img className={"icon__link_sid"} src={exit} alt="" />
+            <TbArrowBarRight />
             <span>خروج</span>
           </div>
-        </div>
+        </Link>
       </ul>
     </div>
   );
