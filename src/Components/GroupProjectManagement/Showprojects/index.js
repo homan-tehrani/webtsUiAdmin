@@ -71,7 +71,7 @@ const ShowProject = () => {
               ]}
             />
 
-            <Modal />
+            <Modal  />
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {

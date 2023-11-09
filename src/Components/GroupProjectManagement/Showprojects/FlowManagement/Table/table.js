@@ -65,7 +65,7 @@ const Table = (props) => {
                       className="border border-warning border-2 text-black bg-warning mx-2 "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
-                        setItemLiset(["Team-assignment", item.id]);
+                        setItemLiset(["Team-assignment", item.id , item.teams]);
                       }}
                     >
                       مدیریت تیم
@@ -77,6 +77,7 @@ const Table = (props) => {
                         setItemLiset(["delete" , item.id , item.workFlow_id.id]);
                       }}
                     >
+                      {console.log(item.teams ,'iiii')}
                       حذف
                     </MDBBtn>
                   </td>
