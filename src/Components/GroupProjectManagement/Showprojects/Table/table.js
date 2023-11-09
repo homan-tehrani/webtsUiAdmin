@@ -5,6 +5,7 @@ import {
   MDBTable,
   MDBTableBody,
   MDBTableHead,
+  MDBSpinner,
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../providers/CountProvider";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -27,14 +28,22 @@ const Table = (props) => {
     setToggleModalUser(!toggleModalUser);
   };
 
+  if (!props.data) {
+    return (
+      <MDBBtn disabled className="d-flex  bg-info text-black">
+        <MDBSpinner size="sm" role="status" tag="span" className="me-2" />
+        در حال بارگذاری لیست پروژه ها
+      </MDBBtn>
+    );
+  }
 
-  
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
-        <MDBTable striped>
+        <MDBTable align="middle">
           <MDBTableHead className={"wrapper__thead"}>
             <tr>
+              <th>#</th>
               <th scope="col"> نام پروژه</th>
               <th scope="col">نام مدیر </th>
               <th scope="col">نوع</th>
@@ -45,7 +54,8 @@ const Table = (props) => {
           <MDBTableBody>
             {props.data && props.data !== "" && props.data.length !== 0 ? (
               props.data.map((item, index) => (
-                <tr className={"wrapper__tbody-body"} key={index}>
+                <tr className={"wrapper__tbody-body border-bottom"} key={index}>
+                  <td>{index + 1}</td>
                   <td>{item.name}</td>
                   <td>{item.manageUser_id}</td>
                   <td>{item.status}</td>
@@ -64,7 +74,7 @@ const Table = (props) => {
                       className="border border-warning border-2 text-black bg-warning "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
-                        setItemLiset(["show" , item]);
+                        setItemLiset(["show", item]);
                       }}
                     >
                       {/* {console.log(item)} */}

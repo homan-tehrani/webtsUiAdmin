@@ -9,6 +9,8 @@ import {
   MDBModalFooter,
   MDBInput,
   MDBFile,
+  MDBRow,
+  MDBCol,
 } from "mdb-react-ui-kit";
 import { workflow } from "../../Api/Api";
 import axios from "axios";
@@ -21,13 +23,13 @@ const EditFlowModal = ({
   flow,
   setEdited,
 }) => {
-
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
   const [data, setData] = useState({
     name: flow.name,
     weight: flow.weight,
     logo: flow.logo,
+    status: flow.status,
   });
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
@@ -41,7 +43,7 @@ const EditFlowModal = ({
         name: data.name,
         weight: parseInt(data.weight),
         logo: data.logo,
-        status: flow.status,
+        status: data.status,
       },
       headers: {
         "Content-Type": "application/json",
@@ -53,7 +55,7 @@ const EditFlowModal = ({
     axios(config).then((res) => {
       console.log(config.body);
       setEdited(true);
-      toggleShow()
+      toggleShow();
     });
   };
 
@@ -64,13 +66,16 @@ const EditFlowModal = ({
           <MDBModalContent>
             <MDBModalHeader>
               <MDBModalTitle>مشاهده اطلاعات تیم </MDBModalTitle>
-              <MDBBtn
-                color="warning"
-                className="mx-4"
-                onClick={() => setEditClicked(!editClicked)}
-              >
-                ویرایش
-              </MDBBtn>
+              {editClicked && (
+                <MDBBtn
+                  color="warning"
+                  className="mx-4"
+                  size="sm"
+                  onClick={() => setEditClicked(!editClicked)}
+                >
+                  ویرایش
+                </MDBBtn>
+              )}
               <MDBBtn
                 className="btn-close btn-close-white"
                 color="none"
@@ -85,29 +90,81 @@ const EditFlowModal = ({
                 type="text"
                 name="name"
                 onChange={changeHandler}
+                className="mb-3"
               />
-              <MDBInput
-                disabled={editClicked}
-                label="وزن"
-                value={data.weight}
-                type="number"
-                name="weight"
-                onChange={changeHandler}
-                className="mt-2 mb-2"
-              />
-              <MDBFile
-                disabled={editClicked}
-                label="لوگو گروه جریان"
-                value={data.logo}
-                name="logo"
-                onChange={changeHandler}
-              />
+              <MDBRow className="mb-3">
+                <MDBCol>
+                  <MDBInput
+                    disabled={editClicked}
+                    label="وزن"
+                    value={data.weight}
+                    type="number"
+                    name="weight"
+                    onChange={changeHandler}
+                    className="mt-2 mb-2"
+                  />
+                </MDBCol>
+                <MDBCol className="my-auto">
+                  <label className="text-sm">وضعیت:</label>
+                  <MDBBtn
+                    size="sm"
+                    disabled={editClicked}
+                    className={`mx-1 ${
+                      data.status == 1 ? "bg-success" : "bg-secondary"
+                    }`}
+                    onClick={() =>
+                      setData({
+                        ...data,
+                        status: 1,
+                      })
+                    }
+                  >
+                    فعال
+                  </MDBBtn>
+                  <MDBBtn
+                    size="sm"
+                    disabled={editClicked}
+                    className={`${
+                      data.status == 0 ? "bg-danger" : "bg-secondary"
+                    }`}
+                    onClick={() =>
+                      setData({
+                        ...data,
+                        status: 0,
+                      })
+                    }
+                  >
+                    غیر فعال
+                  </MDBBtn>
+                </MDBCol>
+              </MDBRow>
+              <MDBRow>
+                <MDBCol className="col-1 my-auto">
+                  <label className="text-sm">لوگو</label>
+                </MDBCol>
+                <MDBCol className="col-11">
+                  <MDBFile
+                    disabled={editClicked}
+                    value={data.logo}
+                    name="logo"
+                    onChange={changeHandler}
+                  />
+                </MDBCol>
+              </MDBRow>
             </MDBModalBody>
             <MDBModalFooter>
-              <MDBBtn className="ml-2" onClick={submitEdit}>
+              <MDBBtn
+                className="ml-2"
+                onClick={submitEdit}
+                disabled={editClicked}
+              >
                 ذخیره کردن
               </MDBBtn>
-              <MDBBtn color="secondary" onClick={toggleShow}>
+              <MDBBtn
+                color="secondary"
+                onClick={toggleShow}
+                disabled={editClicked}
+              >
                 انصراف
               </MDBBtn>
             </MDBModalFooter>

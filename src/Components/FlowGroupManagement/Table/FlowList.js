@@ -59,6 +59,7 @@ const FlowList = () => {
                 <th scope="col">نام گروه جریان</th>
                 <th scope="col">وزن</th>
                 <th scope="col">لوگو</th>
+                <th scope="col">وضعیت</th>
                 <th scope="col">عملیات</th>
               </tr>
             </MDBTableHead>
@@ -78,6 +79,21 @@ const FlowList = () => {
                         />
                       </td>
                       <td>
+                        {item.status == 0 ? (
+                          <div className="badge badge-danger rounded-pill p-2">
+                            غیرفعال
+                          </div>
+                        ) : item.status == 1 ? (
+                          <div className="badge badge-success rounded-pill p-2">
+                            فعال
+                          </div>
+                        ) : (
+                          <div className="badge badge-secondary  rounded-pill p-2">
+                            نامشخص 
+                          </div>
+                        )}
+                      </td>
+                      <td>
                         <MDBBtn
                           className="text-black bg-warning"
                           onClick={function (e) {
@@ -86,13 +102,7 @@ const FlowList = () => {
                             flowToggleShow();
                           }}
                         >
-                          مشاهده
-                        </MDBBtn>
-                        <MDBBtn
-                          className="text-black bg-warning "
-                          // onClick={removeToggleShow}
-                        >
-                          حذف
+                           مشاهده
                         </MDBBtn>
                       </td>
                     </tr>

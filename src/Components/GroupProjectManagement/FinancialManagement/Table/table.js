@@ -29,9 +29,10 @@ const Table = (props) => {
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
-        <MDBTable striped>
+        <MDBTable align="middle">
           <MDBTableHead className={"wrapper__thead"}>
             <tr>
+              <th>#</th>
               <th scope="col"> نام</th>
               <th scope="col">تعداد سکه</th>
               <th scope="col">مبلغ</th>
@@ -47,7 +48,8 @@ const Table = (props) => {
           <MDBTableBody>
             {props.data && props.data !== "" && props.data.length !== 0 ? (
               props.data.map((item, index) => (
-                <tr className={"wrapper__tbody-body"} key={index}>
+                <tr className={"wrapper__tbody-body border-bottom"} key={index}>
+                  <td>{index+1}</td>
                   <td
                     className={`status__command status_${
                       item.status === 0 ? "pending" : ""
@@ -86,16 +88,7 @@ const Table = (props) => {
               ))
             ) : (
               <tr>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>  </td>
-                <td>  </td>
-                <td>  </td>
-                <td>  </td>
-                <td>  </td>
-                <td>  </td>
+                <td colSpan={10}>ایتیمی یافت نشد</td>
               </tr>
             )}
           </MDBTableBody>
