@@ -26,6 +26,9 @@ const Table = (props) => {
     setItemLiset([id, status]);
     setToggleModalUser(!toggleModalUser);
   };
+
+
+  
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -61,9 +64,10 @@ const Table = (props) => {
                       className="border border-warning border-2 text-black bg-warning "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
-                        setItemLiset(["show"]);
+                        setItemLiset(["show" , item]);
                       }}
                     >
+                      {/* {console.log(item)} */}
                       مشاهده
                     </MDBBtn>
                   </td>

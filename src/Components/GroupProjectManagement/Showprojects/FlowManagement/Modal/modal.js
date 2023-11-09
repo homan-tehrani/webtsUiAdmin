@@ -121,12 +121,10 @@ const Modal = () => {
     }
     axios(config)
       .then(function (res) {
-        // toast.success(res.data.message);
         console.log(res.data.data);
       })
       .catch(function (error) {
         console.log(error);
-        // toast.error(error.response?.data?.message)
       });
   };
   return (
@@ -185,7 +183,7 @@ const Modal = () => {
                     افزودن
                   </MDBBtn>
 
-                  <Table data={data} />
+                  <Table data={itemLiset[2]} />
                 </div>
               )}
               {itemLiset[0] === "add-flow" && (
