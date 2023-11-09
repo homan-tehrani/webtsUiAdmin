@@ -1,0 +1,116 @@
+import { useState } from "react";
+import MemberModal from "../Modal/MemberModal";
+import axios from "axios";
+import { useEffect } from "react";
+import { workflow } from "../../Api/Api";
+import {
+  MDBTable,
+  MDBTableHead,
+  MDBTableBody,
+  MDBBtn,
+  MDBSpinner,
+} from "mdb-react-ui-kit";
+import EditTeamModal from "../Modal/EditTeamModal";
+
+const TeamsList = () => {
+  const token = localStorage.getItem("TOKEN");
+  const [teamList, setTeamList] = useState("");
+  const [team, setTeam] = useState("");
+
+  const [showMemberModal, setShowMemberModal] = useState(false);
+  const [showEditTeamModal, setShowEditTeamModal] = useState(false);
+  const memberToggleShow = () => setShowMemberModal(!showMemberModal);
+  const editTeamToggleShow = () => setShowEditTeamModal(!showEditTeamModal);
+
+  useEffect(() => {
+    var config = {
+      method: "get",
+      url: `${workflow}/v1/team/teamAdminApi/getTeamsAdmin?workFlow_id=3`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    axios(config).then((res) => setTeamList(res.data.data));
+  }, []);
+
+  if (!teamList) {
+    return (
+      <MDBBtn disabled className="d-flex mt-4 bg-info text-black">
+        <MDBSpinner size="sm" role="status" tag="span" className="me-2" />
+        در حال بارگذاری لیست تیم ها
+      </MDBBtn>
+    );
+  }
+
+  return (
+    <div className="wrapper__table-operation mt-4">
+      <div className="d-flex justify-content-center flex-column">
+        <MDBTable responsive striped>
+          <MDBTableHead className="wrapper__thead">
+            <tr>
+              <th>#</th>
+              <th scope="col">نام</th>
+              <th scope="col">تاریخ ایجاد</th>
+              <th scope="col">توضیخات</th>
+              <th scope="col">عملیات</th>
+            </tr>
+          </MDBTableHead>
+          <MDBTableBody className="wrapper__tbody-body">
+            {teamList ? (
+              teamList.map((item, index) => {
+                return (
+                  <tr key={item.id} className="border-bottom">
+                    <th scope="row">{index + 1}</th>
+                    <td>{item.name}</td>
+                    <td>{item.createAt}</td>
+                    <td>{item.description}</td>
+                    <td>
+                      <MDBBtn
+                        className="text-black bg-warning ml-2"
+                        onClick={memberToggleShow}
+                      >
+                        اعضای تیم
+                      </MDBBtn>
+                      <MDBBtn
+                        className="text-black bg-warning "
+                        onClick={function (e) {
+                          setTeam(item);
+                          editTeamToggleShow();
+                        }}
+                      >
+                        مشاهده
+                      </MDBBtn>
+                    </td>
+                  </tr>
+                );
+              })
+            ) : (
+              <tr>
+                <td colSpan={5}>تیمی یافت نشد</td>
+              </tr>
+            )}
+          </MDBTableBody>
+        </MDBTable>
+      </div>
+
+      {showMemberModal && (
+        <MemberModal
+          showModal={showMemberModal}
+          setShowModal={setShowMemberModal}
+          toggleShow={memberToggleShow}
+        />
+      )}
+      {showEditTeamModal && (
+        <EditTeamModal
+          showModal={showEditTeamModal}
+          setShowModal={setShowEditTeamModal}
+          toggleShow={editTeamToggleShow}
+          team={team}
+        />
+      )}
+    </div>
+  );
+};
+
+export default TeamsList;

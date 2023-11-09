@@ -50,7 +50,7 @@ const Login = () => {
           if (res.data.code == 200) {
             localStorage.setItem("TOKEN", res.data.data.data.access);
             localStorage.setItem("refreshToken", res.data.data.data.refresh);
-            navigate("/admin/financial/financial-management"); // ?page=1
+            navigate("/admin/financial-management"); // ?page=1
             toast.success("با موفقیت وارد شدید");
             setStatusLoaderinPage(["checkLogin", false]);
           } else {

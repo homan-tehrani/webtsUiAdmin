@@ -34,7 +34,7 @@ const Modal = () => {
   const [optionFlow, setOptionFlow] = useState("");
   const [selectFilter, setSelectFilter] = useState("DEFAULT");
   const [whight, setWhight] = useState("");
-  const [data , setData] = useState('')
+  const [data, setData] = useState("");
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
     var config = {
@@ -73,8 +73,6 @@ const Modal = () => {
         // if (error.response?.status === 403)
         //     navigate('/Login')
       });
-
-
   }, []);
 
   const SelectFil = (e) => {
@@ -101,10 +99,8 @@ const Modal = () => {
         method: "post",
         url: `${workflow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
         data: {
-          PworkFlow_id :itemLiset[1],
-          team_id  : selectFilter
-          ,
-          
+          PworkFlow_id: itemLiset[1],
+          team_id: selectFilter,
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -115,10 +111,8 @@ const Modal = () => {
         method: "put",
         url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/disableProjectWorkFlow/`,
         data: {
-          project_id :itemLiset[1],
-          workFlow_id  : itemLiset[2]
-          ,
-          
+          project_id: itemLiset[1],
+          workFlow_id: itemLiset[2],
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -133,7 +127,6 @@ const Modal = () => {
       .catch(function (error) {
         console.log(error);
         // toast.error(error.response?.data?.message)
-       
       });
   };
   return (
@@ -182,18 +175,17 @@ const Modal = () => {
                     </option>
                     {data?.map((item, index) => (
                       <>
-                        <option key={index} value={item.id} >
+                        <option key={index} value={item.id}>
                           {item.name}
                         </option>
-                        
-                         
-                        
                       </>
                     ))}
                   </select>
-                  <MDBBtn className="mb-3" onClick={() => sendData()}>افزودن</MDBBtn>
+                  <MDBBtn className="mb-3" onClick={() => sendData()}>
+                    افزودن
+                  </MDBBtn>
 
-                  <Table data={data}/>
+                  <Table data={data} />
                 </div>
               )}
               {itemLiset[0] === "add-flow" && (
@@ -214,13 +206,14 @@ const Modal = () => {
                         <option key={index} value={item.id} disabled="disabled">
                           {item.name}
                         </option>
-                        
-                          {item.items.map((itemm, indexx) => (
-                            <>
-                              <option  key={indexx} value={itemm.id}>{itemm.name}</option>
-                            </>
-                          ))}
-                        
+
+                        {item.items.map((itemm, indexx) => (
+                          <>
+                            <option key={indexx} value={itemm.id}>
+                              {itemm.name}
+                            </option>
+                          </>
+                        ))}
                       </>
                     ))}
                   </select>
@@ -251,13 +244,21 @@ const Modal = () => {
                 </MDBBtn> */}
 
                 {itemLiset[0] === "Team-assignment" && (
-                  <MDBBtn className="bg-info" onClick={() => sendData()}>  ثبت </MDBBtn>
+                  <MDBBtn className="bg-info" onClick={() => sendData()}>
+                    {" "}
+                    ثبت{" "}
+                  </MDBBtn>
                 )}
                 {itemLiset[0] === "add-flow" && (
-                  <MDBBtn className="bg-info" onClick={() => sendData()}> ثبت </MDBBtn>
+                  <MDBBtn className="bg-info" onClick={() => sendData()}>
+                    {" "}
+                    ثبت{" "}
+                  </MDBBtn>
                 )}
                 {itemLiset[0] === "delete" && (
-                  <MDBBtn className="bg-danger" onClick={() => sendData()}>بله حذف کن </MDBBtn>
+                  <MDBBtn className="bg-danger" onClick={() => sendData()}>
+                    بله حذف کن{" "}
+                  </MDBBtn>
                 )}
               </>
 

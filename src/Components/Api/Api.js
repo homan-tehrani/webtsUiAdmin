@@ -18,7 +18,5 @@ export const projectts = 'https://projectts.sirafgroup.com/'
 // export const ApiSurvey = 'https://nativsurvey.sirafgroup.com/'
 // export const ApiNativeTeacher = 'https://nativeteacher.sirafgroup.com/'
 // export const ApiNativeTicket = 'https://nativeticket.sirafgroup.com/'
-//
-
 
 export const ApiFinancial = "https://financial.sirafgroup.com/"

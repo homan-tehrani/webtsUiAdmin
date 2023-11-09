@@ -55,7 +55,7 @@ const RequestsLsit = ({ list }) => {
   return (
     <div className="p-4">
       <MDBTable responsive align="middle" className="flex-fill">
-        <MDBTableHead className=" bg-primary text-white ">
+        <MDBTableHead className=" bg-primary text-white">
           <tr>
             <th>#</th>
             <th scope="col">نام</th>
