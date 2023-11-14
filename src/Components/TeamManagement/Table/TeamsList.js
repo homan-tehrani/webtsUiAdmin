@@ -25,7 +25,7 @@ const TeamsList = () => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${workflow}/v1/team/teamAdminApi/getTeamsAdmin?workFlow_id=3`,
+      url: `${workflow}/v1/team/teamAdminApi/getAllTeamsAdmin`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
