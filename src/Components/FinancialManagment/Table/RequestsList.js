@@ -42,7 +42,7 @@ const RequestsLsit = () => {
 
   const removeReqHandler = () => {
     setShowRemoveReqModal(false);
-    // api remove
+    // no api remove
     // toast.success("درخواست با موفقیت رد شد"); // if 200
   };
 
@@ -58,6 +58,7 @@ const RequestsLsit = () => {
     };
 
     axios(config).then((res) => {
+      console.log(res)
       res.status == 200
         ? toast.success("ثبت واریز با موفقیت انجام شد")
         : toast.error("ثبت واریز با موفقیت انجام نشد");

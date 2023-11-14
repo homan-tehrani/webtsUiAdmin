@@ -441,36 +441,49 @@ const Modal = (props) => {
                     </select>
                   </div>
 
-
-
-
-
                   <div className="d-flex w-100 my-3">
                     <select
-                      // onChange={(e) => SelectFil(e)}
+                      onChange={(e) => handleChange(e)}
                       id={"select__filter"}
-                      className="form-select me-1 p-3"
+                      className="form-select ms-1 p-3 "
                       aria-label="Default select example"
+                      name="type"
                       // defaultValue={selectFilter}
                       // value={selectFilter}
                     >
-                      <option value={"DEFAULT"} disabled="disabled">
-                      نوع استک
+                      <option
+                        className="p-2"
+                        value={"DEFAULT"}
+                        disabled="disabled"
+                      >
+                        نوع استک
                       </option>
-                      <option value={updata?.group?.name}>
-                        {updata?.group?.name}
+                      <option
+                        className="p-2"
+                        value={1}
+                        selected={itemLiset[1].categoryType == 1}
+                      >
+                        backend
                       </option>
-                      {/* {itemLiset[1].group.map((item, index) => (
-                          <option disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
+                      <option
+                        className="p-2"
+                        value={2}
+                        selected={itemLiset[1].categoryType == 2}
+                      >
+                        frontend
+                      </option>
+                      {/* {props.optionFilter.map((item, index) => (
+                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
                               {item[1]}
                           </option>
                       ))} */}
                     </select>
                     <select
-                      // onChange={(e) => SelectFil(e)}
+                      onChange={(e) => handleChange(e)}
                       id={"select__filter"}
                       className="form-select ms-1 p-3 "
                       aria-label="Default select example"
+                      name="categoryType"
                       // defaultValue={selectFilter}
                       // value={selectFilter}
                     >
@@ -485,11 +498,37 @@ const Modal = (props) => {
                         className="p-2"
                         value={0}
                         selected={itemLiset[1].categoryType == 0}
-                        onClick={""}
-                        >
+                      >
                         django
                       </option>
-
+                      <option
+                        className="p-2"
+                        value={1}
+                        selected={itemLiset[1].categoryType == 1}
+                      >
+                        fast api
+                      </option>
+                      <option
+                        className="p-2"
+                        value={2}
+                        selected={itemLiset[1].categoryType == 2}
+                      >
+                        laravel
+                      </option>
+                      <option
+                        className="p-2"
+                        value={3}
+                        selected={itemLiset[1].categoryType == 3}
+                      >
+                        react
+                      </option>
+                      <option
+                        className="p-2"
+                        value={4}
+                        selected={itemLiset[1].categoryType == 4}
+                      >
+                        flutter
+                      </option>
                       {/* {props.optionFilter.map((item, index) => (
                           <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
                               {item[1]}
@@ -497,10 +536,6 @@ const Modal = (props) => {
                       ))} */}
                     </select>
                   </div>
-
-
-
-
 
                   <MDBInput
                     className="p-3 mb-3"
