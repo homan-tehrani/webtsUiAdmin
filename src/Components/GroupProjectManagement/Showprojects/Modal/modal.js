@@ -485,6 +485,7 @@ const Modal = (props) => {
                         className="p-2"
                         value={0}
                         selected={itemLiset[1].categoryType == 0}
+                        onClick={""}
                         >
                         django
                       </option>

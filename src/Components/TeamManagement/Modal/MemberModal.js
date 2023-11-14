@@ -66,7 +66,7 @@ const MemberModal = ({ toggleShow, showModal, setShowModal,team }) => {
                 افزودن
               </MDBBtn>
             </div>
-            <MembersList team={team}/>
+            <MembersList id={team.id}/>
           </MDBModalBody>
         </MDBModalContent>
       </MDBModalDialog>
