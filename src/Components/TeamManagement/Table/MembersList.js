@@ -18,7 +18,7 @@ const [members,setMembers] = useState("")
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${workflow}v1/teamMember/teamMemberAdminApi/getMemberGroupAdmin/?team_id=${8}`,
+      url: `${workflow}v1/teamMember/teamMemberAdminApi/getMemberGroupAdmin/?team_id=${id}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
