@@ -67,13 +67,14 @@ const TeamsList = () => {
                     <td>{item.description}</td>
                     <td>
                       <MDBBtn
-                        className="text-black bg-warning ml-2"
-                        onClick={memberToggleShow}
+                        onClick={function (e) {
+                          setTeam(item);
+                          memberToggleShow();
+                        }}
                       >
                         اعضای تیم
                       </MDBBtn>
                       <MDBBtn
-                        className="text-black bg-warning "
                         onClick={function (e) {
                           setTeam(item);
                           editTeamToggleShow();
@@ -99,6 +100,7 @@ const TeamsList = () => {
           showModal={showMemberModal}
           setShowModal={setShowMemberModal}
           toggleShow={memberToggleShow}
+          team={team}
         />
       )}
       {showEditTeamModal && (

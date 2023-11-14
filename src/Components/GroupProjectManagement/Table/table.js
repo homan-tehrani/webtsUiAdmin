@@ -79,7 +79,7 @@ const Table = (props) => {
                       className="border border-warning border-2 text-black bg-warning "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
-                        setItemLiset(["show"]);
+                        setItemLiset(["show",item]);
                       }}
                     >
                       مشاهده

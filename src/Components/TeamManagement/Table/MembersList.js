@@ -1,0 +1,53 @@
+import {
+  MDBTable,
+  MDBTableHead,
+  MDBTableBody,
+} from "mdb-react-ui-kit";
+import RowMemberList from "./RowMemberList";
+import { useEffect } from "react";
+import { workflow } from "../../Api/Api";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { useState } from "react";
+
+
+const MembersList = ({id}) => {
+    const token = localStorage.getItem("TOKEN")
+const [members,setMembers] = useState("")
+
+  useEffect(() => {
+    var config = {
+      method: "get",
+      url: `${workflow}v1/teamMember/teamMemberAdminApi/getMemberGroupAdmin/?team_id=${8}`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config).then((res) =>setMembers(res.data.data)
+    );
+  }, []);
+
+  return (
+    <div className="wrapper__table-operation mt-4">
+      <div className="d-flex justify-content-center flex-column">
+        <MDBTable responsive align="middle">
+          <MDBTableHead className="wrapper__thead">
+            <tr>
+              <th scope="col">نام</th>
+              <th scope="col">شماره تلفن</th>
+              <th scope="col">عملیات</th>
+            </tr>
+          </MDBTableHead>
+          <MDBTableBody className="wrapper__tbody-body">
+            {members &&
+              members.map((item, index) => {
+                return <RowMemberList item={item} />;
+              })}
+          </MDBTableBody>
+        </MDBTable>
+      </div>
+    </div>
+  );
+};
+
+export default MembersList;

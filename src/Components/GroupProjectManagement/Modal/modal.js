@@ -26,7 +26,7 @@ const Modal = () => {
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [sizeModal, setSizeModal] = useState("");
-
+  // console.log(itemLiset[1])
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
@@ -98,7 +98,7 @@ const Modal = () => {
                     <MDBInput
                       className="p-3"
                       // onChange={(e) => setMobileInput(e.target.value)}
-                      // value={mobileInput}
+                      value={itemLiset[1].name}
                       label="نام"
                       id="name"
                       type="text"

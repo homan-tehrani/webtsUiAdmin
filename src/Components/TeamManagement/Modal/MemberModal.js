@@ -16,16 +16,21 @@ import {
 import { useState } from "react";
 import { workflow } from "../../Api/Api";
 import { toast } from "react-toastify";
+import MembersList from "../Table/MembersList";
 
-const MemberModal = ({ toggleShow, showModal, setShowModal }) => {
+const MemberModal = ({ toggleShow, showModal, setShowModal,team }) => {
   const token = localStorage.getItem("TOKEN");
   const [tel, setTel] = useState("");
 
+
   const submitHandler = () => {
-    const param = `tel=${tel}`;
     var config = {
       method: "post",
-      url: `${workflow}v1/teamMember/teamMemberAdminApi/assignMemberToTeam/?${param}`,
+      url: `${workflow}v1/teamMember/teamMemberAdminApi/assignMemberToTeam/`,
+      data: {
+        phone:  tel ,
+        team_id : team.id,
+      },
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -38,10 +43,10 @@ const MemberModal = ({ toggleShow, showModal, setShowModal }) => {
   };
   return (
     <MDBModal tabIndex="-1" show={showModal} setShow={setShowModal}>
-      <MDBModalDialog centered>
+      <MDBModalDialog centered size="xl">
         <MDBModalContent>
-          <MDBModalHeader>
-            <MDBModalTitle>اعضای تیم</MDBModalTitle>
+          <MDBModalHeader className="bg-primary">
+            <MDBModalTitle className="text-white">اعضای تیم</MDBModalTitle>
             <MDBBtn
               className="btn-close btn-close-white"
               color="none"
@@ -49,20 +54,19 @@ const MemberModal = ({ toggleShow, showModal, setShowModal }) => {
             ></MDBBtn>
           </MDBModalHeader>
           <MDBModalBody className="col-12">
-            <MDBRow>
-              <MDBCol className="col-9">
-                <MDBInput
-                  label="شماره تماس"
-                  value={tel}
-                  type="number"
-                  onChange={(e) => setTel(e.target.value)}
-                />
-              </MDBCol>
-              <MDBCol className="col-3">
-                <MDBBtn onClick={submitHandler}>افزودن</MDBBtn>
-              </MDBCol>
-            </MDBRow>
-            {/* form member team -> no api  */}
+            <div className="d-flex">
+              <MDBInput
+                className="me-4"
+                label="شماره تماس"
+                value={tel}
+                type="number"
+                onChange={(e) => setTel(e.target.value)}
+              />
+              <MDBBtn className="mx-1" onClick={submitHandler}>
+                افزودن
+              </MDBBtn>
+            </div>
+            <MembersList team={team}/>
           </MDBModalBody>
         </MDBModalContent>
       </MDBModalDialog>

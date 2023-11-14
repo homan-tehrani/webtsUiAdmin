@@ -86,25 +86,22 @@ const FlowGroupsList = () => {
                           </div>
                         ) : (
                           <div className="badge badge-secondary  rounded-pill p-2">
-                            نامشخص 
+                            نامشخص
                           </div>
                         )}
                       </td>
                       <td>
-                        <MDBBtn className="text-black bg-warning">
-                          <Link
-                            className="text-black"
-                            to={`/admin/flow-group-management/flow-management/${item.id}`}
-                          >
-                            مدیریت جریان
-                          </Link>
-                        </MDBBtn>
+                        <Link
+                          className="text-white"
+                          to={`/admin/flow-group-management/flow-management/${item.id}`}
+                        >
+                          <MDBBtn>مدیریت جریان</MDBBtn>
+                        </Link>
                         <MDBBtn
-                          className="text-black bg-warning "
-                          // onClick={function (e) {
-                          //   // setFlowGroup(item);
-                          //   // editTeamToggleShow();
-                          // }}
+                        // onClick={function (e) {
+                        //   // setFlowGroup(item);
+                        //   // editTeamToggleShow();
+                        // }}
                         >
                           ویرایش
                         </MDBBtn>

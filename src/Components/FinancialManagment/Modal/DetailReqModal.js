@@ -35,31 +35,31 @@ const DetailReqModal = ({ toggleShow, showModal, setShowModal, request }) => {
     <MDBModal tabIndex="-1" show={showModal} setShow={setShowModal}>
       <MDBModalDialog centered>
         <MDBModalContent>
-          <MDBModalHeader className="bg-info">
-            <MDBModalTitle>جزییات پرداخت</MDBModalTitle>
+          <MDBModalHeader className="bg-white">
+            <MDBModalTitle className="text-secondary">جزییات پرداخت</MDBModalTitle>
             <MDBBtn
-              className="btn-close btn-close-white"
+              className="btn-close"
               color="none"
               onClick={toggleShow}
             ></MDBBtn>
           </MDBModalHeader>
           <MDBModalBody>
-            <div className="border p-2 rounded">
-              <div className="d-flex bg-secondary justify-content-between align-items-center px-4 rounded">
-                <p className="d-flex">مبلغ</p>
-                <p className="d-flex">{data[0].count}</p>
+            <div className="border p-3 rounded ">
+              <div className="d-flex bg-primary text-white justify-content-between p-3 rounded">
+                <p className="my-auto">مبلغ</p>
+                <p className="my-auto">{data[0].count}</p>
               </div>
-              <div className="d-flex bg-secondary justify-content-between align-items-center px-4 rounded mt-2">
-                <p>شماره پیگیری</p>
-                <p>{data[0].number}</p>
+              <div className="d-flex bg-primary text-white justify-content-between p-3 rounded mt-2">
+                <p className="my-auto">شماره پیگیری</p>
+                <p className="my-auto">{data[0].number}</p>
               </div>
-              <div className="d-flex bg-secondary justify-content-between align-items-center px-4 rounded mt-2">
-                <p>تاریخ</p>
-                <p>{data[0].spend_id.createAt}</p>
+              <div className="d-flex bg-primary text-white justify-content-between p-3 rounded mt-2">
+                <p className="my-auto ">تاریخ</p>
+                <p className="my-auto">{data[0].spend_id.createAt}</p>
               </div>
-              <div className="d-flex bg-secondary justify-content-between align-items-center px-4 rounded mt-2 h-50">
-                <p>توضیحات</p>
-                <p>{data[0].description}</p>
+              <div className="bg-primary text-white p-3 rounded mt-2 h-50">
+                <p className="my-auto">توضیحات</p>
+                <p className="my-auto mt-2">{data[0].description}</p>
               </div>
             </div>
           </MDBModalBody>

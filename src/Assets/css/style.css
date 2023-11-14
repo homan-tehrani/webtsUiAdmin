@@ -1358,10 +1358,11 @@ input {
 
 .wrapper__table-operation {
   text-align: center;
+  
 }
 
 .wrapper__thead th {
-  background-color: #626570;
+  background-color: #3B71CA;
   color: #fff;
 }
 .upload__file table.table-striped td.item__file {
