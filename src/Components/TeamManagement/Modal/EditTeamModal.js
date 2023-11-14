@@ -9,6 +9,7 @@ import {
   MDBModalFooter,
 } from "mdb-react-ui-kit";
 
+
 const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
   return (
     <>
@@ -26,8 +27,8 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
                 onClick={toggleShow}
               ></MDBBtn>
             </MDBModalHeader>
-            <MDBModalBody className="d-flex justify-content-center mt-1"></MDBModalBody>
-              
+            <MDBModalBody className="d-flex justify-content-center mt-1">
+            </MDBModalBody>
             <MDBModalFooter>
               <MDBBtn className="ml-2">ذخیره کردن</MDBBtn>
               <MDBBtn color="secondary" onClick={toggleShow}>

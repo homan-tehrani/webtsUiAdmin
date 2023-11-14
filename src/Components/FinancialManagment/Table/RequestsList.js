@@ -33,7 +33,7 @@ const RequestsLsit = () => {
     },
   };
   useEffect(() => {
-    axios(config).then((res) => setList(res.data.data));
+    axios(config).then((res) => setList(res.data.data)); 
   }, []);
 
   const removeReqToggleShow = () => setShowRemoveReqModal(!showRemoveReqModal);
@@ -106,9 +106,13 @@ const RequestsLsit = () => {
                           <div className="badge badge-success rounded-pill p-2">
                             تایید شده
                           </div>
-                        ) : (
+                        ) : item.status == 2 ? (
                           <div className="badge badge-danger rounded-pill p-2">
                             رد شده
+                          </div>
+                        ) : (
+                          <div className="badge rounded-pill p-2">
+                            نامشخص
                           </div>
                         )}
                       </td>

@@ -218,6 +218,29 @@ const Modal = (props) => {
                       />
                     </div>
                   </div>
+
+                  <div className="d-flex w-100 mt-3">
+                    <div className="w-100 me-1">
+                      <MDBInput
+                        className="p-3"
+                        // onChange={(e) => setMobileInput(e.target.value)}
+                        // value={mobileInput}
+                        label="آدرس لاگ"
+                        id="name"
+                        type="text"
+                      />
+                    </div>
+                    <div className="w-100 ms-1">
+                      <MDBInput
+                        className="p-3"
+                        // onChange={(e) => setMobileInput(e.target.value)}
+                        // value={mobileInput}
+                        label="آدرس محصول"
+                        id="name"
+                        type="text"
+                      />
+                    </div>
+                  </div>
                   {/*  ---------------     fore     ---------------  */}
                   <div className="d-flex w-100 my-3">
                     <select
@@ -417,6 +440,66 @@ const Modal = (props) => {
                       ))} */}
                     </select>
                   </div>
+
+
+
+
+
+                  <div className="d-flex w-100 my-3">
+                    <select
+                      // onChange={(e) => SelectFil(e)}
+                      id={"select__filter"}
+                      className="form-select me-1 p-3"
+                      aria-label="Default select example"
+                      // defaultValue={selectFilter}
+                      // value={selectFilter}
+                    >
+                      <option value={"DEFAULT"} disabled="disabled">
+                      نوع استک
+                      </option>
+                      <option value={updata?.group?.name}>
+                        {updata?.group?.name}
+                      </option>
+                      {/* {itemLiset[1].group.map((item, index) => (
+                          <option disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
+                              {item[1]}
+                          </option>
+                      ))} */}
+                    </select>
+                    <select
+                      // onChange={(e) => SelectFil(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1 p-3 "
+                      aria-label="Default select example"
+                      // defaultValue={selectFilter}
+                      // value={selectFilter}
+                    >
+                      <option
+                        className="p-2"
+                        value={"DEFAULT"}
+                        disabled="disabled"
+                      >
+                        نوع گروه
+                      </option>
+                      <option
+                        className="p-2"
+                        value={0}
+                        selected={itemLiset[1].categoryType == 0}
+                        >
+                        django
+                      </option>
+
+                      {/* {props.optionFilter.map((item, index) => (
+                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
+                              {item[1]}
+                          </option>
+                      ))} */}
+                    </select>
+                  </div>
+
+
+
+
 
                   <MDBInput
                     className="p-3 mb-3"

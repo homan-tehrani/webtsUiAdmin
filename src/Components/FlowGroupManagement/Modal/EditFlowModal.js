@@ -64,8 +64,8 @@ const EditFlowModal = ({
       <MDBModal show={showModal} setShow={setShowModal} tabIndex="-1">
         <MDBModalDialog centered>
           <MDBModalContent>
-            <MDBModalHeader>
-              <MDBModalTitle>مشاهده اطلاعات تیم </MDBModalTitle>
+            <MDBModalHeader className={editClicked ? "bg-white" : "bg-primary"}>
+              <MDBModalTitle className={editClicked && "text-secondary" }>مشاهده اطلاعات تیم </MDBModalTitle>
               {editClicked && (
                 <MDBBtn
                   color="warning"
@@ -77,7 +77,7 @@ const EditFlowModal = ({
                 </MDBBtn>
               )}
               <MDBBtn
-                className="btn-close btn-close-white"
+                className={`btn-close ${ !editClicked && "btn-close-white"}`}
                 color="none"
                 onClick={toggleShow}
               ></MDBBtn>

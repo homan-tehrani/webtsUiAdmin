@@ -89,20 +89,19 @@ const FlowList = () => {
                           </div>
                         ) : (
                           <div className="badge badge-secondary  rounded-pill p-2">
-                            نامشخص 
+                            نامشخص
                           </div>
                         )}
                       </td>
                       <td>
                         <MDBBtn
-                          className="text-black bg-warning"
                           onClick={function (e) {
                             setFlow(item);
                             setEdited(false);
                             flowToggleShow();
                           }}
                         >
-                           مشاهده
+                          مشاهده و ویرایش
                         </MDBBtn>
                       </td>
                     </tr>
