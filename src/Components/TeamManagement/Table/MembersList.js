@@ -2,6 +2,8 @@ import {
   MDBTable,
   MDBTableHead,
   MDBTableBody,
+  MDBBtn,
+  MDBSpinner,
 } from "mdb-react-ui-kit";
 import RowMemberList from "./RowMemberList";
 import { useEffect } from "react";
@@ -10,10 +12,9 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { useState } from "react";
 
-
-const MembersList = ({id}) => {
-    const token = localStorage.getItem("TOKEN")
-const [members,setMembers] = useState("")
+const MembersList = ({ id }) => {
+  const token = localStorage.getItem("TOKEN");
+  const [members, setMembers] = useState("");
 
   useEffect(() => {
     var config = {
@@ -23,9 +24,12 @@ const [members,setMembers] = useState("")
         Authorization: `Bearer ${token}`,
       },
     };
-    axios(config).then((res) =>setMembers(res.data.data)
-    );
+    axios(config).then((res) => setMembers(res.data.data));
   }, []);
+
+  if (!members || members.length == 0) {
+    return <MDBSpinner size="sm" role="status" tag="span" color="primary"/>;
+  }
 
   return (
     <div className="wrapper__table-operation mt-4">

@@ -18,28 +18,29 @@ import { workflow } from "../../Api/Api";
 import { toast } from "react-toastify";
 import MembersList from "../Table/MembersList";
 
-const MemberModal = ({ toggleShow, showModal, setShowModal,team }) => {
+const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
   const token = localStorage.getItem("TOKEN");
   const [tel, setTel] = useState("");
-
 
   const submitHandler = () => {
     var config = {
       method: "post",
       url: `${workflow}v1/teamMember/teamMemberAdminApi/assignMemberToTeam/`,
       data: {
-        phone:  tel ,
-        team_id : team.id,
+        phone: tel,
+        team_id: team.id,
       },
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
-    axios(config).then((res) =>
-      res.status == 200
-        ? toast.success("عضو جدید با موفقیت به تیم اضافه شد")
-        : toast.error("خطا در افزودن عضو")
-    );
+    axios(config)
+      .then((res) =>
+        res.data.code == 200
+          ? toast.success(res.data.message)
+          : toast.error(res.data.message)
+      )
+      .catch((error) => toast.error("خطا در اتصال"));
   };
   return (
     <MDBModal tabIndex="-1" show={showModal} setShow={setShowModal}>
@@ -66,7 +67,7 @@ const MemberModal = ({ toggleShow, showModal, setShowModal,team }) => {
                 افزودن
               </MDBBtn>
             </div>
-            <MembersList id={team.id}/>
+            <MembersList id={team.id} />
           </MDBModalBody>
         </MDBModalContent>
       </MDBModalDialog>

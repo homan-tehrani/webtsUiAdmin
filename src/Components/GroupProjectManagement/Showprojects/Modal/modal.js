@@ -34,9 +34,9 @@ const Modal = (props) => {
     if (itemLiset[0] === "show") {
       setUpdata(itemLiset[1]);
     }
-    console.log("خخخخخخخخخخخخخخخخ");
   }, [itemLiset]);
 
+  console.log(updata, "خخخخخخخخخخخخخخخخ");
   function handleChange(e) {
     let value = e.target.value;
     setUpdata({
@@ -80,7 +80,8 @@ const Modal = (props) => {
           expireAt: updata.expireAt,
           tag_id: updata.id,
           startAt: updata.startAt,
-          // type: updata.type,
+          type: parseInt(updata.type),
+          categoryType: parseInt(updata.categoryType),
           manageUser_id: updata.creatorUser_id,
           gitHubAddress: updata.gitHubAddress,
           logUrl: updata.logUrl,
@@ -328,7 +329,7 @@ const Modal = (props) => {
                       <MDBInput
                         className="p-3"
                         onChange={(e) => handleChange(e)}
-                        value={updata.name}
+                        value={updata.name ? updata.name : ""}
                         label="نام"
                         name="name"
                         type="text"
@@ -352,7 +353,7 @@ const Modal = (props) => {
                       <MDBInput
                         className="p-3"
                         onChange={(e) => handleChange(e)}
-                        value={updata.gitToken}
+                        value={updata.gitToken ? updata.gitToken : ""}
                         label="توکن گیت"
                         name="gitToken"
                         type="text"
@@ -362,7 +363,7 @@ const Modal = (props) => {
                       <MDBInput
                         className="p-3"
                         onChange={(e) => handleChange(e)}
-                        value={updata.devUrl}
+                        value={updata.devUrl ? updata.devUrl : ""}
                         label="آدرس دیباگ"
                         name="devUrl"
                         type="text"
@@ -375,7 +376,7 @@ const Modal = (props) => {
                       <MDBInput
                         className="p-3"
                         onChange={(e) => handleChange(e)}
-                        value={updata.logUrl}
+                        value={updata.logUrl ? updata.logUrl : ""}
                         label="آدرس لاگ"
                         name="logUrl"
                         type="text"
@@ -385,7 +386,7 @@ const Modal = (props) => {
                       <MDBInput
                         className="p-3"
                         onChange={(e) => handleChange(e)}
-                        value={updata.proUrl}
+                        value={updata.proUrl ? updata.proUrl : ""}
                         label="آدرس محصول"
                         name="proUrl"
                         type="text"
@@ -447,7 +448,7 @@ const Modal = (props) => {
                       id={"select__filter"}
                       className="form-select ms-1 p-3 "
                       aria-label="Default select example"
-                      name="type"
+                      name="categoryType"
                       // defaultValue={selectFilter}
                       // value={selectFilter}
                     >
@@ -456,7 +457,7 @@ const Modal = (props) => {
                         value={"DEFAULT"}
                         disabled="disabled"
                       >
-                        نوع استک
+                      نوع استک
                       </option>
                       <option
                         className="p-2"
@@ -483,7 +484,7 @@ const Modal = (props) => {
                       id={"select__filter"}
                       className="form-select ms-1 p-3 "
                       aria-label="Default select example"
-                      name="categoryType"
+                      name="type"
                       // defaultValue={selectFilter}
                       // value={selectFilter}
                     >

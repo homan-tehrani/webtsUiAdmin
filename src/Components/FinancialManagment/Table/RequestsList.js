@@ -60,8 +60,8 @@ const RequestsLsit = () => {
     axios(config).then((res) => {
       console.log(res)
       res.status == 200
-        ? toast.success("ثبت واریز با موفقیت انجام شد")
-        : toast.error("ثبت واریز با موفقیت انجام نشد");
+        ? toast.success(res.data.message)
+        : toast.error(res.data.message);
     });
   };
   if (!list) {
