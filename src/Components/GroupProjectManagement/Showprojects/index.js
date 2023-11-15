@@ -1,23 +1,15 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import {toast} from "react-toastify";
+import { toast } from "react-toastify";
 import { useParams } from "react-router-dom";
 import Sidebar from "../../Sidebar/Sidebar";
 import Table from "./Table/table";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import Modal from "./Modal/modal.js";
 import { useCountState } from "../../../providers/CountProvider";
-import { projectts } from "../../Api/Api";
+import { ApiProject, projectts } from "../../Api/Api";
 import {
   MDBBtn,
-  MDBModal,
-  MDBModalDialog,
-  MDBModalContent,
-  MDBModalHeader,
-  MDBModalTitle,
-  MDBModalBody,
-  MDBIcon,
-  MDBInput,
 } from "mdb-react-ui-kit";
 
 const ShowProject = () => {
@@ -30,16 +22,15 @@ const ShowProject = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [data , setData] = useState('');
-  let {id} = useParams();
-
+  const [data, setData] = useState("");
+  let { id } = useParams();
 
   useEffect(() => {
-    const token = localStorage.getItem('TOKEN')
+    const token = localStorage.getItem("TOKEN");
 
     var config2 = {
       method: "get",
-      url: `${projectts}v1/project/projectAdminApi/getProjectsAdmin/?projectGroup_id=${id}`,
+      url: `${ApiProject}v1/project/projectAdminApi/getProjectsAdmin/?projectGroup_id=${id}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -67,16 +58,17 @@ const ShowProject = () => {
           <div className=" bg-white h-full w-full rounded p-3">
             <Breadcrumbs
               Breadcrumb={[
-                ["نمایش پروژه ها", "/groupprojectmanagement/showproject/?id=1"],
+                ["مدیریت گروه پروژه ها", "/groupprojectmanagement"],
+                ["پروژه ها", "/groupprojectmanagement/showproject/?id=1"],
               ]}
             />
 
-            <Modal  />
+            <Modal />
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {
                 setToggleModalContent(!toggleModalContent);
-                setItemLiset(["add-project"]);
+                setItemLiset(["add-project",id]);
               }}
             >
               + افزودن پروژه

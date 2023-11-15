@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import {toast} from "react-toastify";
+import { toast } from "react-toastify";
 import { useParams } from "react-router-dom";
 import Sidebar from "../../../Sidebar/Sidebar";
 import Table from "./Table/table";
@@ -30,30 +30,26 @@ const Flowmanagement = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [data , setData] = useState('');
-  let {id} = useParams();
+  const [data, setData] = useState("");
+  const { id } = useParams();
 
   useEffect(() => {
-    
-    const token = localStorage.getItem('TOKEN')
+    const token = localStorage.getItem("TOKEN");
     var config = {
-        method: 'get',
-        url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/showProjectWorkFlow/?project_id=${id}`,
-        headers: {
-            'Authorization': `Bearer ${token}`
-        }
-    }
+      method: "get",
+      url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/showProjectWorkFlow/?project_id=${id}`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
     axios(config)
-        .then(function (res) {
-            setData(res.data.data)
-        })
-        .catch(function (error) {
-          console.log(error)
-            // toast.error(error.response?.data?.message)
-            // if (error.response?.status === 403)
-            //     navigate('/Login')
-        });
-}, []);
+      .then(function (res) {
+        setData(res.data.data);
+      })
+      .catch(function (error) {
+        toast.error(error.response?.data?.message);
+      });
+  }, []);
 
   return (
     <>
@@ -64,7 +60,12 @@ const Flowmanagement = () => {
         <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
           <div className=" bg-white h-full w-full rounded p-3">
             <Breadcrumbs
-              Breadcrumb={[["مدیریت جریان  " , `/groupprojectmanagement/showproject/flowmanagement/${id}`]]}
+              Breadcrumb={[
+                [
+                  "مدیریت جریان  ",
+                  `/groupprojectmanagement/showproject/flowmanagement/${id}`,
+                ],
+              ]}
             />
             <Modal />
             <MDBBtn
@@ -74,10 +75,10 @@ const Flowmanagement = () => {
                 setItemLiset(["add-flow"]);
               }}
             >
-              +  افزودن جریان
+              + افزودن جریان
             </MDBBtn>
             <div className="pt-4">
-              <Table data={data}/>
+              <Table data={data} />
             </div>
           </div>
         </div>

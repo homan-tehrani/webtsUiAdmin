@@ -5,10 +5,6 @@ import RequestsLsit from "../Table/RequestsList";
 
 const ManagerFinancial = () => {
   document.title = "مدیریت مالی";
-  const token = localStorage.getItem("TOKEN");
-  const [reqList, setReqList] = useState("");
-
-
 
   return (
     <div className={" row wrapper_page"}>
@@ -22,7 +18,7 @@ const ManagerFinancial = () => {
               ["مدیریت مالی", "/admin/financial-management"],
             ]}
           />
-          <RequestsLsit list={reqList} />
+          <RequestsLsit />
         </div>
       </div>
     </div>

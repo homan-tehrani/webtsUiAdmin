@@ -9,7 +9,7 @@ export const ApiNativeTicket = 'https://ticket.masafiranian.ir/'
 
 
 export const workflow = 'https://workflow.sirafgroup.com/'
-export const projectts = 'https://projectts.sirafgroup.com/'
+export const ApiProject = 'https://projectts.sirafgroup.com/'
 
 
 // export const ApiNativeauth = 'https://nativeauth.sirafgroup.com/'

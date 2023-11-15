@@ -11,14 +11,7 @@ import { useCountState } from "../../../providers/CountProvider";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Table = (props) => {
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-    stateModalUser,
-  } = useCountState();
+  const { stateModalContent, stateItemLiset, stateModalUser } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [toggleModalUser, setToggleModalUser] = stateModalUser;
@@ -59,27 +52,17 @@ const Table = (props) => {
                   <td>{item.id}</td>
                   <td>{item.createdAt}</td>
                   <td>
-                    <MDBBtn className="border border-warning border-2 text-black bg-warning mx-2">
-                      <Link
-                        to={`/groupprojectmanagement/showproject/${item.id}`}
-                      >
-                        <div className="text-black">
-                          <span>نمایش پروژه ها</span>
-                        </div>
-                      </Link>
-                    </MDBBtn>
-                    <MDBBtn className="border border-warning border-2 text-black bg-warning mx-2">
-                      <Link to={"/groupprojectmanagement/financialmanagement"}>
-                        <div className="text-black">
-                          <span> مدیریت مالی</span>
-                        </div>
-                      </Link>
-                    </MDBBtn>
+                    <Link to={`/groupprojectmanagement/showproject/${item.id}`}>
+                      <MDBBtn className="me-1"> پروژه ها</MDBBtn>
+                    </Link>
+                    <Link to={"/groupprojectmanagement/financialmanagement"}>
+                      <MDBBtn> مدیریت مالی</MDBBtn>
+                    </Link>
+
                     <MDBBtn
-                      className="border border-warning border-2 text-black bg-warning "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
-                        setItemLiset(["show",item]);
+                        setItemLiset(["show", item]);
                       }}
                     >
                       مشاهده

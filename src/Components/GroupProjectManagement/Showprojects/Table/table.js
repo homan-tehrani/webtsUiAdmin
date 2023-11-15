@@ -10,7 +10,7 @@ import {
 import { useCountState } from "../../../../providers/CountProvider";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-const Table = (props) => {
+const Table = ({ data }) => {
   const {
     stateDataForm,
     stateModalContent,
@@ -28,7 +28,7 @@ const Table = (props) => {
     setToggleModalUser(!toggleModalUser);
   };
 
-  if (!props.data) {
+  if (!data) {
     return (
       <MDBBtn disabled className="d-flex  bg-info text-black">
         <MDBSpinner size="sm" role="status" tag="span" className="me-2" />
@@ -45,39 +45,79 @@ const Table = (props) => {
             <tr>
               <th>#</th>
               <th scope="col"> نام پروژه</th>
+              <th scope="col"> نام فارسی پروژه</th>
               <th scope="col">نام مدیر </th>
+              <th scope="col">دسته بندی</th>
               <th scope="col">نوع</th>
+              <th scope="col">وضعیت</th>
               <th scope="col">تاریخ ایجاد </th>
               <th scope="col">عملیات</th>
             </tr>
           </MDBTableHead>
-          <MDBTableBody>
-            {props.data && props.data !== "" && props.data.length !== 0 ? (
-              props.data.map((item, index) => (
-                <tr className={"wrapper__tbody-body border-bottom"} key={index}>
+          <MDBTableBody className="wrapper__tbody-body">
+            {data && data !== "" && data.length !== 0 ? (
+              data.map((item, index) => (
+                <tr className={"border-bottom"} key={index}>
                   <td>{index + 1}</td>
                   <td>{item.name}</td>
+                  <td>{item.persian_name}</td>
                   <td>{item.manageUser_id}</td>
-                  <td>{item.status}</td>
+                  <td>
+                    <div
+                      className={`badge rounded-pill p-2 ${
+                        item.categoryType == 1
+                          ? "badge-warning"
+                          : item.categoryType == 2
+                          ? "badge-info"
+                          : "badge-secondary"
+                      }`}
+                    >
+                      {item.categoryType == 1
+                        ? "Backend"
+                        : item.categoryType == 2
+                        ? "Frontend"
+                        : "دسته بندی نشده"}
+                    </div>
+                  </td>
+                  <td>
+                    {item.type == 0
+                      ? "Django"
+                      : item.type == 1
+                      ? "FastApi"
+                      : item.type == 2
+                      ? "Laravel"
+                      : item.type == 3
+                      ? "React"
+                      : item.type == 4
+                      ? "Flutter"
+                      : "دسته بندی نشده"}
+                  </td>
+                  <td>
+                    {item.status == 0 ? (
+                      <div className="badge badge-danger rounded-pill p-2">
+                        غیرفعال
+                      </div>
+                    ) : item.status == 1 ? (
+                      <div className="badge badge-success rounded-pill p-2">
+                        فعال
+                      </div>
+                    ) : (
+                      <div className="badge rounded-pill p-2">نامشخص</div>
+                    )}
+                  </td>
                   <td>{item.modifiedAt}</td>
                   <td>
-                    <MDBBtn className="border border-warning border-2 text-black bg-warning mx-2">
-                      <Link
-                        to={`/groupprojectmanagement/showproject/flowmanagement/${item.id}`}
-                      >
-                        <div className="text-black">
-                          <span> مدیریت جریان</span>
-                        </div>
-                      </Link>
-                    </MDBBtn>
+                    <Link
+                      to={`/groupprojectmanagement/showproject/flowmanagement/${item.id}/${item.type}`}
+                    >
+                      <MDBBtn> مدیریت جریان</MDBBtn>
+                    </Link>
                     <MDBBtn
-                      className="border border-warning border-2 text-black bg-warning "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
                         setItemLiset(["show", item]);
                       }}
                     >
-                      {/* {console.log(item)} */}
                       مشاهده
                     </MDBBtn>
                   </td>
@@ -85,32 +125,7 @@ const Table = (props) => {
               ))
             ) : (
               <tr>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>
-                  <MDBBtn className="border border-warning border-2 text-black bg-warning mx-2">
-                    <Link
-                      to={
-                        "/groupprojectmanagement/showproject/flowmanagement/70"
-                      }
-                    >
-                      <div className="text-black">
-                        <span> مدیریت جریان</span>
-                      </div>
-                    </Link>
-                  </MDBBtn>
-                  <MDBBtn
-                    className="border border-warning border-2 text-black bg-warning "
-                    onClick={function (event) {
-                      setToggleModalContent(!toggleModalContent);
-                      setItemLiset(["show"]);
-                    }}
-                  >
-                    مشاهده
-                  </MDBBtn>
-                </td>
+                <td colSpan={5}>ایتیمی یافت نشد</td>
               </tr>
             )}
           </MDBTableBody>

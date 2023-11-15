@@ -13,9 +13,10 @@ import {
   MDBIcon,
   MDBInput,
   MDBTextArea,
+  MDBFile,
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../providers/CountProvider";
-import { projectts } from "../../../Api/Api";
+import { ApiProject } from "../../../Api/Api";
 const Modal = (props) => {
   const token = localStorage.getItem("TOKEN");
   const {
@@ -33,301 +34,492 @@ const Modal = (props) => {
   useEffect(() => {
     if (itemLiset[0] === "show") {
       setUpdata(itemLiset[1]);
+    } else if (itemLiset[0] === "add-project") {
+      setUpdata({
+        name: "",
+        persian_name: "",
+        content_id: "",
+        status: "",
+        expireAt: "",
+        tag_id: "",
+        startAt: "",
+        type: "",
+        categoryType: "",
+        manageUser_id: "",
+        gitHubAddress: "",
+        logUrl: "",
+        devUrl: "",
+        proUrl: "",
+        gitToken: "",
+        id: "",
+      });
     }
   }, [itemLiset]);
 
-  console.log(updata, "خخخخخخخخخخخخخخخخ");
-  function handleChange(e) {
-    let value = e.target.value;
+  const handleChange = (e) => {
     setUpdata({
       ...updata,
-      [e.target.name]: value,
+      [e.target.name]: e.target.value,
     });
-  }
-  console.log(updata, "u");
+  };
 
-  // useEffect(() => {
-  //   const token = localStorage.getItem('TOKEN')
-
-  //   var config2 = {
-  //     method: "put",
-  //     url: `${projectts}v1/project/projectAdminApi/editProjectAdmin/?id=${updata.id}`,
-  //     data : updata ,
-  //     headers: {
-  //       Authorization: `Bearer ${token}`,
-  //     },
-  //   };
-  //   axios(config2)
-  //     .then(function (res) {
-  //       console.log("2", res.data);
-  //       // setData(res.data.data);
-  //     })
-  //     .catch(function (error) {
-  //       console.log(error);
-  //     });
-  // }, []);
-  const sendData = () => {
-    var config = {};
-    const token = localStorage.getItem("TOKEN");
-    if (itemLiset[0] === "show") {
-      config = {
-        method: "put",
-        url: `${projectts}v1/project/projectAdminApi/editProjectAdmin/`,
-        data: {
-          name: updata.name,
-          content_id: updata.contentId,
-          status: updata.status,
-          expireAt: updata.expireAt,
-          tag_id: updata.id,
-          startAt: updata.startAt,
-          type: parseInt(updata.type),
-          categoryType: parseInt(updata.categoryType),
-          manageUser_id: updata.creatorUser_id,
-          gitHubAddress: updata.gitHubAddress,
-          logUrl: updata.logUrl,
-          devUrl: updata.devUrl,
-          proUrl: updata.proUrl,
-          gitToken: updata.gitToken,
-          id: updata.id,
-        },
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      };
-    }
+  const editHandler = () => {
+    const config = {
+      method: "put",
+      url: `${ApiProject}v1/project/projectAdminApi/editProjectAdmin/`,
+      data: {
+        name: updata.name,
+        persian_name: updata.persian_name,
+        content_id: updata.contentId,
+        status: updata.status,
+        expireAt: updata.expireAt,
+        tag_id: updata.id,
+        startAt: updata.startAt,
+        type: parseInt(updata.type),
+        categoryType: parseInt(updata.categoryType),
+        manageUser_id: parseInt(updata.manageUser_id),
+        gitHubAddress: updata.gitHubAddress,
+        logUrl: updata.logUrl,
+        devUrl: updata.devUrl,
+        proUrl: updata.proUrl,
+        gitToken: updata.gitToken,
+        id: updata.id,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
     axios(config)
       .then(function (res) {
-        // toast.success(res.data.message);
-        console.log(res.data.data);
+        toast.success(res.data.message);
       })
       .catch(function (error) {
-        console.log(error);
-        // toast.error(error.response?.data?.message)
+        toast.error(error.response?.data?.message);
       });
   };
-  console.log(updata, "hhhh");
+
+  const addHandler = () => {
+    const config = {
+      method: "post",
+      url: `${ApiProject}v1/project/projectApi/addProject/`,
+      data: {
+        name: updata.name,
+        persian_name: updata.persian_name,
+        content_id: updata.contentId,
+        type: parseInt(updata.type),
+        categoryType: parseInt(updata.categoryType),
+        manageUser_number: parseInt(updata.manageUser_id),
+        gitHubAddress: updata.gitHubAddress,
+        logUrl: updata.logUrl,
+        devUrl: updata.devUrl,
+        proUrl: updata.proUrl,
+        gitToken: updata.gitToken,
+        group_id: parseInt(itemLiset[1]),
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config)
+      .then(function (res) {
+        toast.success(res.data.message);
+      })
+      .catch(function (error) {
+        toast.error(error.response?.data?.message);
+      });
+  };
 
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
         <MDBModalDialog scrollable size="lg">
           <MDBModalContent>
-            <MDBModalHeader className="d-flex justify-content-between">
+            <MDBModalHeader>
               <MDBModalTitle>
                 <div>
-                  {itemLiset[0] === "add-project" && (
-                    <span className="text-white">افزودن پروژه</span>
-                  )}
-                  {itemLiset[0] === "show" && (
-                    <span className="text-white">مشاهده پروژه</span>
-                  )}
+                  {itemLiset[0] === "add-project"
+                    ? "افزودن پروژه"
+                    : itemLiset[0] === "show"
+                    ? "مشاهده پروژه"
+                    : "ویرایش پروژه"}
                 </div>
               </MDBModalTitle>
-              <MDBModalTitle>
-                <div className="d-flex">
-                  {itemLiset[0] === "show" && (
-                    <div className="mx-3 px-2 bg-warning rounded">
-                      <span
-                        className="text-black  "
-                        style={{ fontSize: "13px" }}
-                      >
-                        ویرایش <i class="fas fa-pencil"></i>
-                      </span>
-                    </div>
-                  )}
-                  <div>
-                    <MDBBtn
-                      className="bg-black border border-white"
-                      onClick={() => setToggleModalContent(!toggleModalContent)}
-                    >
-                      X
-                    </MDBBtn>
-                  </div>
-                </div>
-              </MDBModalTitle>
+
+              {itemLiset[0] === "show" && (
+                <MDBBtn
+                  color="warning"
+                  className="mx-4"
+                  size="sm"
+                  onClick={() => setItemLiset(["edit-project", itemLiset[0]])}
+                >
+                  ویرایش
+                </MDBBtn>
+              )}
+              <MDBBtn
+                className="btn-close btn-close-white"
+                color="none"
+                onClick={() => setToggleModalContent(!toggleModalContent)}
+              ></MDBBtn>
             </MDBModalHeader>
-            <MDBModalBody className={"p-2"}>
+            <MDBModalBody>
               {itemLiset[0] === "add-project" && (
                 <div className="pt-3">
-                  {/*  ---------------     one     ---------------  */}
                   <div className="d-flex w-100">
                     <div className="w-100 me-1">
                       <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
+                        onChange={(e) => handleChange(e)}
+                        value={updata.name}
                         label="نام"
-                        id="name"
+                        name="name"
                         type="text"
                       />
                     </div>
                     <div className="w-100 ms-1">
                       <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
-                        label="شماره موبایل مدیر"
-                        id="name"
-                        type="tel"
-                        maxLength={11}
+                        onChange={(e) => handleChange(e)}
+                        value={updata.persian_name}
+                        label="نام فارسی پروژه"
+                        name="persian_name"
+                        type="text"
+                      />
+                    </div>
+                    <div className="w-100 ms-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.manageUser_id}
+                        label="نام  مدیر"
+                        name="manageUser_id"
+                        type="number"
                       />
                     </div>
                   </div>
-                  {/*  ---------------     two     ---------------  */}
                   <div className="d-flex w-100 mt-3">
                     <div className="w-100 me-1">
                       <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
+                        onChange={(e) => handleChange(e)}
+                        value={updata.gitToken}
                         label="توکن گیت"
-                        id="name"
+                        name="gitToken"
                         type="text"
                       />
                     </div>
                     <div className="w-100 ms-1">
                       <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
+                        onChange={(e) => handleChange(e)}
+                        value={updata.devUrl}
                         label="آدرس دیباگ"
-                        id="name"
+                        name="devUrl"
                         type="text"
                       />
                     </div>
                   </div>
-                  {/*  ---------------     thre     ---------------  */}
                   <div className="d-flex w-100 mt-3">
                     <div className="w-100 me-1">
                       <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
+                        onChange={(e) => handleChange(e)}
+                        value={updata.logUrl}
                         label="آدرس لاگ"
-                        id="name"
+                        name="logUrl"
                         type="text"
                       />
                     </div>
                     <div className="w-100 ms-1">
                       <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
+                        onChange={(e) => handleChange(e)}
+                        value={updata.proUrl}
                         label="آدرس محصول"
-                        id="name"
+                        name="proUrl"
                         type="text"
                       />
                     </div>
                   </div>
-
-                  <div className="d-flex w-100 mt-3">
-                    <div className="w-100 me-1">
-                      <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
-                        label="آدرس لاگ"
-                        id="name"
-                        type="text"
-                      />
-                    </div>
-                    <div className="w-100 ms-1">
-                      <MDBInput
-                        className="p-3"
-                        // onChange={(e) => setMobileInput(e.target.value)}
-                        // value={mobileInput}
-                        label="آدرس محصول"
-                        id="name"
-                        type="text"
-                      />
-                    </div>
-                  </div>
-                  {/*  ---------------     fore     ---------------  */}
                   <div className="d-flex w-100 my-3">
                     <select
-                      // onChange={(e) => SelectFil(e)}
+                      onChange={(e) => handleChange(e)}
                       id={"select__filter"}
-                      className="form-select me-1 p-3"
+                      className="form-select ms-1"
                       aria-label="Default select example"
-                      // defaultValue={selectFilter}
-                      // value={selectFilter}
-                    >
-                      <option value={"DEFAULT"} disabled="disabled">
-                        نام گروه
-                      </option>
-                      <option value={"DEFAULT"}> گروه ۱</option>
-                      <option value={"DEFAULT"}> گروه ۲</option>
-                      <option value={"DEFAULT"}> گروه ۳</option>
-                      {/* {props.optionFilter.map((item, index) => (
-                          <option disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
-                              {item[1]}
-                          </option>
-                      ))} */}
-                    </select>
-                    {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
-
-                    <select
-                      // onChange={(e) => SelectFil(e)}
-                      id={"select__filter"}
-                      className="form-select ms-1 p-3 "
-                      aria-label="Default select example"
-                      // defaultValue={selectFilter}
-                      // value={selectFilter}
+                      name="status"
                     >
                       <option
-                        className="p-2"
+                        className=" bg-secondary"
                         value={"DEFAULT"}
                         disabled="disabled"
                       >
                         وضعیت
                       </option>
-                      <option className="p-2" value={"DEFAULT"}>
-                        {" "}
-                        غیر فعال{" "}
-                      </option>
-                      <option className="p-2" value={"DEFAULT"}>
-                        {" "}
-                        رد شده{" "}
-                      </option>
-                      <option className="p-2" value={"DEFAULT"}>
-                        {" "}
-                        انجام شده{" "}
-                      </option>
-                      {/* {props.optionFilter.map((item, index) => (
-                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
-                              {item[1]}
-                          </option>
-                      ))} */}
+                      <option value={0}>غیرفعال</option>
+                      <option value={1}>فعال</option>
                     </select>
-                    {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
+                    <select
+                      onChange={(e) => handleChange(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1"
+                      aria-label="نوع استک"
+                      name="categoryType"
+                    >
+                      <option
+                        className=" bg-secondary "
+                        value={"DEFAULT"}
+                        disabled="disabled"
+                      >
+                        نوع استک
+                      </option>
+                      <option value={1}>backend</option>
+                      <option value={2}>frontend</option>
+                    </select>
+                    <select
+                      onChange={(e) => handleChange(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1"
+                      aria-label="نوع گروه"
+                      name="type"
+                    >
+                      <option
+                        className="bg-secondary"
+                        value={"DEFAULT"}
+                        disabled="disabled"
+                      >
+                        نوع گروه
+                      </option>
+                      <option value={0}>django</option>
+                      <option value={1}>fast api</option>
+                      <option value={2}>laravel</option>
+                      <option value={3}>react</option>
+                      <option value={4}>flutter</option>
+                    </select>
                   </div>
 
                   <MDBInput
-                    className="p-3 mb-3"
-                    // onChange={(e) => setMobileInput(e.target.value)}
-                    // value={mobileInput}
+                    className="mb-3"
+                    onChange={(e) => handleChange(e)}
+                    value={updata.gitHubAddress}
                     label="آدرس گیت "
-                    id="name"
+                    name="gitHubAddress"
                     type="text"
                   />
-
+                  <div className="d-flex mb-2">
+                    <label className="col-2 my-auto ms-2">
+                      لوگو گروه جریانی
+                    </label>
+                    <MDBFile className=" rounded-5 " />
+                  </div>
                   <MDBTextArea
-                    // onChange={(e) => setMobileInput(e.target.value)}
-                    // value={mobileInput}
+                    onChange={(e) => handleChange(e)}
+                    value={updata.description}
                     label="توضیحات"
-                    id="discription"
-                    type="textarea"
+                    name="description"
                     rows={3}
                   />
                 </div>
               )}
               {itemLiset[0] === "show" && (
                 <div className="pt-3">
-                  {/*  ---------------     one     ---------------  */}
                   <div className="d-flex w-100">
                     <div className="w-100 me-1">
                       <MDBInput
-                        className="p-3"
+                        onChange={(e) => handleChange(e)}
+                        value={updata.name ? updata.name : ""}
+                        label="نام"
+                        name="name"
+                        type="text"
+                        disabled
+                      />
+                    </div>
+                    <div className="w-100 ms-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.persian_name ? updata.persian_name : ""}
+                        label="نام فارسی پروژه"
+                        name="persian_name"
+                        type="text"
+                        disabled
+                      />
+                    </div>
+                    <div className="w-100 ms-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.manageUser_id ? updata.manageUser_id : ""}
+                        label="نام مدیر"
+                        name="manageUser_id"
+                        type="number"
+                        disabled
+                      />
+                    </div>
+                  </div>
+                  <div className="d-flex w-100 mt-3">
+                    <div className="w-100 me-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.gitToken ? updata.gitToken : ""}
+                        label="توکن گیت"
+                        name="gitToken"
+                        type="text"
+                        disabled
+                      />
+                    </div>
+                    <div className="w-100 ms-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.devUrl ? updata.devUrl : ""}
+                        label="آدرس دیباگ"
+                        name="devUrl"
+                        type="text"
+                        disabled
+                      />
+                    </div>
+                  </div>
+                  <div className="d-flex w-100 mt-3">
+                    <div className="w-100 me-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.logUrl ? updata.logUrl : ""}
+                        label="آدرس لاگ"
+                        name="logUrl"
+                        type="text"
+                        disabled
+                      />
+                    </div>
+                    <div className="w-100 ms-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.proUrl ? updata.proUrl : ""}
+                        label="آدرس محصول"
+                        name="proUrl"
+                        type="text"
+                        disabled
+                      />
+                    </div>
+                  </div>
+                  <div className="d-flex w-100 my-3">
+                    <select
+                      onChange={(e) => handleChange(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1"
+                      aria-label="Default select example"
+                      name="status"
+                      disabled
+                    >
+                      <option
+                        className=" bg-secondary"
+                        value={"DEFAULT"}
+                        disabled="disabled"
+                      >
+                        وضعیت
+                      </option>
+                      <option value={0} selected={itemLiset[1].status == 0}>
+                        غیرفعال
+                      </option>
+                      <option value={1} selected={itemLiset[1].status == 1}>
+                        فعال
+                      </option>
+                    </select>
+                    <select
+                      onChange={(e) => handleChange(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1"
+                      aria-label="نوع استک"
+                      name="categoryType"
+                      disabled
+                    >
+                      <option
+                        className=" bg-secondary "
+                        value={"DEFAULT"}
+                        disabled="disabled"
+                      >
+                        نوع استک
+                      </option>
+                      <option
+                        value={1}
+                        selected={itemLiset[1].categoryType == 1}
+                      >
+                        backend
+                      </option>
+                      <option
+                        value={2}
+                        selected={itemLiset[1].categoryType == 2}
+                      >
+                        frontend
+                      </option>
+                    </select>
+                    <select
+                      onChange={(e) => handleChange(e)}
+                      id={"select__filter"}
+                      className="form-select ms-1"
+                      aria-label="نوع گروه"
+                      name="type"
+                      disabled
+                    >
+                      <option
+                        className="bg-secondary"
+                        value={"DEFAULT"}
+                        disabled="disabled"
+                      >
+                        نوع گروه
+                      </option>
+                      <option
+                        value={0}
+                        selected={itemLiset[1].categoryType == 0}
+                      >
+                        django
+                      </option>
+                      <option
+                        value={1}
+                        selected={itemLiset[1].categoryType == 1}
+                      >
+                        fast api
+                      </option>
+                      <option
+                        value={2}
+                        selected={itemLiset[1].categoryType == 2}
+                      >
+                        laravel
+                      </option>
+                      <option
+                        value={3}
+                        selected={itemLiset[1].categoryType == 3}
+                      >
+                        react
+                      </option>
+                      <option
+                        value={4}
+                        selected={itemLiset[1].categoryType == 4}
+                      >
+                        flutter
+                      </option>
+                    </select>
+                  </div>
+
+                  <MDBInput
+                    className="mb-3"
+                    onChange={(e) => handleChange(e)}
+                    value={updata.gitHubAddress ? updata.gitHubAddress : ""}
+                    label="آدرس گیت "
+                    name="gitHubAddress"
+                    type="text"
+                    disabled
+                  />
+                  <div className="d-flex mb-2">
+                    <label className="col-2 my-auto ms-2">
+                      لوگو گروه جریانی
+                    </label>
+                    <MDBFile className=" rounded-5 " disabled />
+                  </div>
+                  <MDBTextArea
+                    onChange={(e) => handleChange(e)}
+                    value={updata.description ? updata.description : ""}
+                    label="توضیحات"
+                    name="description"
+                    rows={3}
+                    disabled
+                  />
+                </div>
+              )}
+              {itemLiset[0] === "edit-project" && (
+                <div className="pt-3">
+                  <div className="d-flex w-100">
+                    <div className="w-100 me-1">
+                      <MDBInput
                         onChange={(e) => handleChange(e)}
                         value={updata.name ? updata.name : ""}
                         label="نام"
@@ -337,21 +529,26 @@ const Modal = (props) => {
                     </div>
                     <div className="w-100 ms-1">
                       <MDBInput
-                        className="p-3"
                         onChange={(e) => handleChange(e)}
-                        // value={updata.number}
-                        label="شماره موبایل مدیر"
-                        name="tel"
-                        type="tel"
-                        maxLength={11}
+                        value={updata.persian_name ? updata.persian_name : ""}
+                        label="نام فارسی پروژه"
+                        name="persian_name"
+                        type="text"
+                      />
+                    </div>
+                    <div className="w-100 ms-1">
+                      <MDBInput
+                        onChange={(e) => handleChange(e)}
+                        value={updata.manageUser_id ? updata.manageUser_id : ""}
+                        label="نام مدیر"
+                        name="manageUser_id"
+                        type="number"
                       />
                     </div>
                   </div>
-                  {/*  ---------------     two     ---------------  */}
                   <div className="d-flex w-100 mt-3">
                     <div className="w-100 me-1">
                       <MDBInput
-                        className="p-3"
                         onChange={(e) => handleChange(e)}
                         value={updata.gitToken ? updata.gitToken : ""}
                         label="توکن گیت"
@@ -361,7 +558,6 @@ const Modal = (props) => {
                     </div>
                     <div className="w-100 ms-1">
                       <MDBInput
-                        className="p-3"
                         onChange={(e) => handleChange(e)}
                         value={updata.devUrl ? updata.devUrl : ""}
                         label="آدرس دیباگ"
@@ -370,11 +566,9 @@ const Modal = (props) => {
                       />
                     </div>
                   </div>
-                  {/*  ---------------     thre     ---------------  */}
                   <div className="d-flex w-100 mt-3">
                     <div className="w-100 me-1">
                       <MDBInput
-                        className="p-3"
                         onChange={(e) => handleChange(e)}
                         value={updata.logUrl ? updata.logUrl : ""}
                         label="آدرس لاگ"
@@ -384,7 +578,6 @@ const Modal = (props) => {
                     </div>
                     <div className="w-100 ms-1">
                       <MDBInput
-                        className="p-3"
                         onChange={(e) => handleChange(e)}
                         value={updata.proUrl ? updata.proUrl : ""}
                         label="آدرس محصول"
@@ -393,184 +586,138 @@ const Modal = (props) => {
                       />
                     </div>
                   </div>
-                  {/*  ---------------     fore     ---------------  */}
                   <div className="d-flex w-100 my-3">
                     <select
-                      // onChange={(e) => SelectFil(e)}
+                      onChange={(e) => handleChange(e)}
                       id={"select__filter"}
-                      className="form-select me-1 p-3"
+                      className="form-select ms-1"
                       aria-label="Default select example"
-                      // defaultValue={selectFilter}
-                      // value={selectFilter}
-                    >
-                      <option value={"DEFAULT"} disabled="disabled">
-                        نام گروه
-                      </option>
-                      <option value={updata?.group?.name}>
-                        {updata?.group?.name}
-                      </option>
-                      {/* {itemLiset[1].group.map((item, index) => (
-                          <option disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
-                              {item[1]}
-                          </option>
-                      ))} */}
-                    </select>
-                    <select
-                      // onChange={(e) => SelectFil(e)}
-                      id={"select__filter"}
-                      className="form-select ms-1 p-3 "
-                      aria-label="Default select example"
-                      // defaultValue={selectFilter}
-                      // value={selectFilter}
+                      name="status"
                     >
                       <option
-                        className="p-2"
+                        className=" bg-secondary"
                         value={"DEFAULT"}
                         disabled="disabled"
                       >
                         وضعیت
                       </option>
-                      <option className="p-2" value={"DEFAULT"}>
-                        {itemLiset[1].status === 1 ? "فعال" : " غیر فعال"}
+                      <option value={0} selected={itemLiset[1].status == 0}>
+                        غیرفعال
                       </option>
-
-                      {/* {props.optionFilter.map((item, index) => (
-                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
-                              {item[1]}
-                          </option>
-                      ))} */}
+                      <option value={1} selected={itemLiset[1].status == 1}>
+                        فعال
+                      </option>
                     </select>
-                  </div>
-
-                  <div className="d-flex w-100 my-3">
                     <select
                       onChange={(e) => handleChange(e)}
                       id={"select__filter"}
-                      className="form-select ms-1 p-3 "
-                      aria-label="Default select example"
+                      className="form-select ms-1"
+                      aria-label="نوع استک"
                       name="categoryType"
-                      // defaultValue={selectFilter}
-                      // value={selectFilter}
                     >
                       <option
-                        className="p-2"
+                        className=" bg-secondary "
                         value={"DEFAULT"}
                         disabled="disabled"
                       >
-                      نوع استک
+                        نوع استک
                       </option>
                       <option
-                        className="p-2"
                         value={1}
                         selected={itemLiset[1].categoryType == 1}
                       >
                         backend
                       </option>
                       <option
-                        className="p-2"
                         value={2}
                         selected={itemLiset[1].categoryType == 2}
                       >
                         frontend
                       </option>
-                      {/* {props.optionFilter.map((item, index) => (
-                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
-                              {item[1]}
-                          </option>
-                      ))} */}
                     </select>
                     <select
                       onChange={(e) => handleChange(e)}
                       id={"select__filter"}
-                      className="form-select ms-1 p-3 "
-                      aria-label="Default select example"
+                      className="form-select ms-1"
+                      aria-label="نوع گروه"
                       name="type"
-                      // defaultValue={selectFilter}
-                      // value={selectFilter}
                     >
                       <option
-                        className="p-2"
+                        className="bg-secondary"
                         value={"DEFAULT"}
                         disabled="disabled"
                       >
                         نوع گروه
                       </option>
                       <option
-                        className="p-2"
                         value={0}
                         selected={itemLiset[1].categoryType == 0}
                       >
                         django
                       </option>
                       <option
-                        className="p-2"
                         value={1}
                         selected={itemLiset[1].categoryType == 1}
                       >
                         fast api
                       </option>
                       <option
-                        className="p-2"
                         value={2}
                         selected={itemLiset[1].categoryType == 2}
                       >
                         laravel
                       </option>
                       <option
-                        className="p-2"
                         value={3}
                         selected={itemLiset[1].categoryType == 3}
                       >
                         react
                       </option>
                       <option
-                        className="p-2"
                         value={4}
                         selected={itemLiset[1].categoryType == 4}
                       >
                         flutter
                       </option>
-                      {/* {props.optionFilter.map((item, index) => (
-                          <option className="p-2" disabled={listKey[item[0]] && "disabled"} key={index} value={item[0]}>
-                              {item[1]}
-                          </option>
-                      ))} */}
                     </select>
                   </div>
 
                   <MDBInput
-                    className="p-3 mb-3"
+                    className="mb-3"
                     onChange={(e) => handleChange(e)}
                     value={updata.gitHubAddress ? updata.gitHubAddress : ""}
                     label="آدرس گیت "
-                    name="name"
+                    name="gitHubAddress"
                     type="text"
                   />
+                  <div className="d-flex mb-2">
+                    <label className="col-2 my-auto ms-2">
+                      لوگو گروه جریانی
+                    </label>
+                    <MDBFile className=" rounded-5 " />
+                  </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}
-                    // value={mobileInput}
+                    value={updata.description ? updata.description : ""}
                     label="توضیحات"
-                    name="discription"
-                    type="textarea"
+                    name="description"
                     rows={3}
                   />
                 </div>
               )}
             </MDBModalBody>
-            <MDBModalFooter className="d-flex justify-content-around">
+            <MDBModalFooter>
               <>
                 {itemLiset[0] === "add-project" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
+                  <MDBBtn onClick={addHandler}>ثبت</MDBBtn>
                 )}
-                {itemLiset[0] === "show" && (
-                  <MDBBtn className="bg-info" onClick={sendData}>
-                    ثبت
-                  </MDBBtn>
+                {itemLiset[0] === "edit-project" && (
+                  <MDBBtn onClick={editHandler}>ثبت</MDBBtn>
                 )}
               </>
 
               <MDBBtn
-                className="bg-info"
+                color="secondary"
                 onClick={() => setToggleModalContent(!toggleModalContent)}
               >
                 انصراف

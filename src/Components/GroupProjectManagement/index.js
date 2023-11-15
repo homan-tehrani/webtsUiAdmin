@@ -17,8 +17,10 @@ import {
   MDBIcon,
   MDBInput,
 } from "mdb-react-ui-kit";
+import { ApiProject } from "../Api/Api.js";
 
 const Groupprojectmanagement = () => {
+  document.title = "مدیریت گروه پروژه ها";
   const {
     stateDataForm,
     stateModalContent,
@@ -35,7 +37,7 @@ const Groupprojectmanagement = () => {
 
     var config2 = {
       method: "get",
-      url: `https://projectts.sirafgroup.com/v1/projectGroup/projectGroupApi/projectGroups/`,
+      url: `${ApiProject}v1/projectGroup/projectGroupApi/projectGroups/`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
