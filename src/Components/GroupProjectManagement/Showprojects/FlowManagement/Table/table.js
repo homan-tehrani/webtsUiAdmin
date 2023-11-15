@@ -29,9 +29,10 @@ const Table = (props) => {
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
-        <MDBTable striped>
+        <MDBTable align="middle">
           <MDBTableHead className={"wrapper__thead"}>
             <tr>
+              <th scope="col">#</th>
               <th scope="col"> مراحل جریان</th>
               <th scope="col"> جریان </th>
               <th scope="col"> وزن </th>
@@ -42,7 +43,8 @@ const Table = (props) => {
           <MDBTableBody>
             {props.data && props.data !== "" && props.data.length !== 0 ? (
               props.data.map((item, index) => (
-                <tr className={"wrapper__tbody-body"} key={index}>
+                <tr className={"wrapper__tbody-body border-bottom"} key={index}>
+                  <td>{index + 1}</td>
                   <td>{item.workFlow_id.name}</td>
                   <td>{item.workFlow_id.workFlowCategory.name}</td>
                   <td>{item.workFlow_id.weight}</td>
@@ -62,22 +64,19 @@ const Table = (props) => {
                   </td>
                   <td>
                     <MDBBtn
-                      className="border border-warning border-2 text-black bg-warning mx-2 "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
-                        setItemLiset(["Team-assignment", item.id , item.teams]);
+                        setItemLiset(["Team-assignment", item.id , item.teams , item.workFlow_id.id]);
                       }}
                     >
                       مدیریت تیم
                     </MDBBtn>
                     <MDBBtn
-                      className="border border-warning border-2 text-black bg-warning "
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);
                         setItemLiset(["delete" , item.id , item.workFlow_id.id]);
                       }}
                     >
-                      {console.log(item.teams ,'iiii')}
                       حذف
                     </MDBBtn>
                   </td>
@@ -85,30 +84,8 @@ const Table = (props) => {
               ))
             ) : (
               <tr>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>ایتیمی یافت نشد</td>
-                <td>
-                  <MDBBtn
-                    className="border border-warning border-2 text-black bg-warning mx-2 "
-                    onClick={function (event) {
-                      setToggleModalContent(!toggleModalContent);
-                      setItemLiset(["Team-assignment"]);
-                    }}
-                  >
-                    مدیریت تیم
-                  </MDBBtn>
-                  <MDBBtn
-                    className="border border-warning border-2 text-black bg-warning "
-                    onClick={function (event) {
-                      setToggleModalContent(!toggleModalContent);
-                      setItemLiset(["delete"]);
-                    }}
-                  >
-                    حذف
-                  </MDBBtn>
-                </td>
+                <td colSpan={6}>ایتیمی یافت نشد</td>
+                
               </tr>
             )}
           </MDBTableBody>

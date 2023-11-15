@@ -35,11 +35,14 @@ const Modal = () => {
   const [selectFilter, setSelectFilter] = useState("DEFAULT");
   const [whight, setWhight] = useState("");
   const [data, setData] = useState("");
+
+  const { type } = useParams();
+
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
     var config = {
       method: "get",
-      url: `${workflow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=2&isStart=0`,
+      url: `${workflow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${type}&isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -57,7 +60,7 @@ const Modal = () => {
       });
     var config2 = {
       method: "get",
-      url: `${workflow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=3`,
+      url: `${workflow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -73,7 +76,7 @@ const Modal = () => {
         // if (error.response?.status === 403)
         //     navigate('/Login')
       });
-  }, []);
+  }, [itemLiset]);
 
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
@@ -130,58 +133,49 @@ const Modal = () => {
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
-        <MDBModalDialog scrollable size="lg">
+        <MDBModalDialog size="lg">
           <MDBModalContent>
-            <MDBModalHeader className="d-flex justify-content-between">
+            <MDBModalHeader>
               <MDBModalTitle>
-                <div>
-                  {itemLiset[0] === "Team-assignment" && (
-                    <span className="text-white">مدیریت تیم </span>
-                  )}
-                  {itemLiset[0] === "add-flow" && (
-                    <span className="text-white"> افزودن جریان </span>
-                  )}
-                </div>
+                {itemLiset[0] === "Team-assignment"
+                  ? " مدیریت تیم"
+                  : itemLiset[0] === "add-flow"
+                  ? " افزودن جریان "
+                  : "حذف جریان"}
               </MDBModalTitle>
-              <MDBModalTitle>
-                <div className="d-flex">
-                  <div>
-                    <MDBBtn
-                      className="bg-black border border-white"
-                      onClick={() => setToggleModalContent(!toggleModalContent)}
+              <MDBBtn
+                className="btn-close btn-close-white"
+                color="none"
+                onClick={() => setToggleModalContent(!toggleModalContent)}
+              ></MDBBtn>
+            </MDBModalHeader>
+            <MDBModalBody>
+              {itemLiset[0] === "Team-assignment" && (
+                <div className="">
+                  <div className="d-flex col-12 mb-4">
+                    <select
+                      onChange={(e) => SelectFil(e)}
+                      className="form-select"
+                      aria-label="Default select example"
+                      defaultValue={selectFilter}
+                      value={selectFilter}
                     >
-                      X
+                      {console.log(selectFilter)}
+                      <option value={"DEFAULT"} disabled="disabled">
+                        جریان
+                      </option>
+                      {data?.map((item, index) => (
+                        <>
+                          <option key={index} value={item.id}>
+                            {item.name}
+                          </option>
+                        </>
+                      ))}
+                    </select>
+                    <MDBBtn className="col-2 mx-2 rounded-3 " onClick={() => sendData()}>
+                      افزودن
                     </MDBBtn>
                   </div>
-                </div>
-              </MDBModalTitle>
-            </MDBModalHeader>
-            <MDBModalBody className={"p-2"}>
-              {itemLiset[0] === "Team-assignment" && (
-                <div className="pt-3">
-                  <select
-                    onChange={(e) => SelectFil(e)}
-                    // id={id}
-                    className="form-select mb-3 p-3"
-                    aria-label="Default select example"
-                    defaultValue={selectFilter}
-                    value={selectFilter}
-                  >
-                    {console.log(selectFilter)}
-                    <option value={"DEFAULT"} disabled="disabled">
-                      جریان
-                    </option>
-                    {data?.map((item, index) => (
-                      <>
-                        <option key={index} value={item.id}>
-                          {item.name}
-                        </option>
-                      </>
-                    ))}
-                  </select>
-                  <MDBBtn className="mb-3" onClick={() => sendData()}>
-                    افزودن
-                  </MDBBtn>
 
                   <Table data={itemLiset[2]} />
                 </div>
@@ -233,7 +227,7 @@ const Modal = () => {
                 </div>
               )}
             </MDBModalBody>
-            <MDBModalFooter className="d-flex justify-content-around">
+            <MDBModalFooter>
               <>
                 {/* <MDBBtn className="bg-info" onClick={() => sendData()}>
                   {itemLiset[0] === "Team-assignment" && <> ثبت</>}
@@ -242,16 +236,10 @@ const Modal = () => {
                 </MDBBtn> */}
 
                 {itemLiset[0] === "Team-assignment" && (
-                  <MDBBtn className="bg-info" onClick={() => sendData()}>
-                    {" "}
-                    ثبت{" "}
-                  </MDBBtn>
+                  <MDBBtn onClick={() => sendData()}> ثبت </MDBBtn>
                 )}
                 {itemLiset[0] === "add-flow" && (
-                  <MDBBtn className="bg-info" onClick={() => sendData()}>
-                    {" "}
-                    ثبت{" "}
-                  </MDBBtn>
+                  <MDBBtn onClick={() => sendData()}> ثبت </MDBBtn>
                 )}
                 {itemLiset[0] === "delete" && (
                   <MDBBtn className="bg-danger" onClick={() => sendData()}>
@@ -261,7 +249,7 @@ const Modal = () => {
               </>
 
               <MDBBtn
-                className="bg-info"
+                color="secondary"
                 onClick={() => setToggleModalContent(!toggleModalContent)}
               >
                 انصراف
