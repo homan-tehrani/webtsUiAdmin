@@ -63,11 +63,11 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
 
     axios(config)
       .then((res) => {
-        res.code == 200
-          ? toast.success("تیم با موفقیت اضافه شد")
-          : toast.error("خطا در افزودن تیم");
+        res.data.code == 200
+          ? toast.success(res.data.message)
+          : toast.error(res.data.message);
       })
-      .catch((error) => toast.error("خطا در افزودن تیم"));
+      .catch((error) => toast.error("خطا در اتصال"));
     toggleShow();
   };
 
