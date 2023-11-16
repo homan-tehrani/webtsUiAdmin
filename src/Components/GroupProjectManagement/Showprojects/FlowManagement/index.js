@@ -7,7 +7,7 @@ import Table from "./Table/table";
 import Breadcrumbs from "../../../Temp/Breadcrump/Breadcrump";
 import Modal from "./Modal/modal.js";
 import { useCountState } from "../../../../providers/CountProvider";
-import { workflow } from "../../../Api/Api";
+import { ApiWorkFlow } from "../../../Api/Api";
 import {
   MDBBtn,
   MDBModal,
@@ -27,17 +27,21 @@ const Flowmanagement = () => {
     stateItemLiset,
     stateIdData,
     stateSingleDataContent,
+    stateIdProject,
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
+  const [projectId, setProjectId] = stateIdProject;
   const [data, setData] = useState("");
   const { id } = useParams();
+  const project_id = parseInt(projectId[0]);
+  const categoryType = parseInt(projectId[1]);
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
     var config = {
       method: "get",
-      url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/showProjectWorkFlow/?project_id=${id}`,
+      url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/showProjectWorkFlow/?project_id=${id}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -61,13 +65,18 @@ const Flowmanagement = () => {
           <div className=" bg-white h-full w-full rounded p-3">
             <Breadcrumbs
               Breadcrumb={[
+                ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
+                [
+                  "پروژه ها",
+                  `/admin/group-project-management/project/${project_id}`,
+                ],
                 [
                   "مدیریت جریان  ",
                   `/groupprojectmanagement/showproject/flowmanagement/${id}`,
                 ],
               ]}
             />
-            <Modal />
+            <Modal categoryType={categoryType} />
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {

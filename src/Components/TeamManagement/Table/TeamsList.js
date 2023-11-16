@@ -2,7 +2,7 @@ import { useState } from "react";
 import MemberModal from "../Modal/MemberModal";
 import axios from "axios";
 import { useEffect } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import {
   MDBTable,
   MDBTableHead,
@@ -25,7 +25,7 @@ const TeamsList = () => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${workflow}/v1/team/teamAdminApi/getAllTeamsAdmin`,
+      url: `${ApiWorkFlow}/v1/team/teamAdminApi/getAllTeamsAdmin`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -52,7 +52,7 @@ const TeamsList = () => {
               <th>#</th>
               <th scope="col">نام</th>
               <th scope="col">تاریخ ایجاد</th>
-              <th scope="col">توضیخات</th>
+              <th scope="col">توضیحات</th>
               <th scope="col">عملیات</th>
             </tr>
           </MDBTableHead>

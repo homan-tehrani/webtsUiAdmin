@@ -12,7 +12,7 @@ import {
   MDBFile,
 } from "mdb-react-ui-kit";
 import { useState, useEffect } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -46,7 +46,7 @@ const AddFlowModal = ({ toggleShow, showModal, setShowModal }) => {
     console.log(data);
     var config = {
       method: "put",
-      url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/editWorkFlow/`,
+      url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/editWorkFlow/`,
       // url:"https://workflow.sirafgroup.com/v1/WorkFlow/Project_workFlow/Project_workFlowApi/editWorkFlow/",
       data: {
         name: data.name,

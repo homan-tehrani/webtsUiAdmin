@@ -43,35 +43,16 @@ const Main = () => {
                     <MDBContainer fluid>
                         <Routes>
                             <Route path="/" element={<FinancialManagment/>}/>
-                            <Route path="/groupprojectmanagement" element={<Groupprojectmanagement/>}/>
-                            <Route path="/groupprojectmanagement/financialmanagement" element={<Financialmanagement/>}/>
-                            <Route path="/groupprojectmanagement/showproject/:id" element={<ShowProject/>}/>
-                            <Route path="/groupprojectmanagement/showproject/flowmanagement/:id/:type" element={<Flowmanagement/>}/>
+                            <Route path="/admin/group-project-management" element={<Groupprojectmanagement/>}/>
+                            <Route path="/admin/group-project-management/financial-management/:id" element={<Financialmanagement/>}/>
+                            <Route path="/admin/group-project-management/project/:id" element={<ShowProject/>}/>
+                            <Route path="/admin/group-project-management/project/flow-management/:id" element={<Flowmanagement/>}/>
                             <Route path="/admin/financial-management" element={<FinancialManagment/>}/>
                             <Route path="/admin/team-management" element={<TeamManagement/>}/>
                             <Route path="/admin/flow-group-management" element={<FlowGroupManagement/>}/>
                             <Route path="/admin/flow-group-management/flow-management/:id" element={<GFlowManagment/>}/>
-                            <Route path="/test" element={<Modale/>}/>
                             <Route path="/user/profile" element={<Profile/>}/>
                             <Route path="/Login" element={<Login/>}/>
-                            {/* <Route path="/admin/portal/portal-management" element={<Portalmanagment/>}/> */}
-                            {/* <Route path="/admin/user/user-management" element={<Usermanagment/>}/> */}
-                            {/* <Route path="/admin/content/content-management" element={<Contentmanagement/>}/> */}
-                            {/* <Route path="/admin/content/first-content" element={<PageFirstContent/>}/> */}
-                            {/* <Route path="/admin/content/content-category" element={<PageContentCategory/>}/> */}
-                            {/* <Route path="/admin/content/comment/:id" element={<ManagerComment/>}/> */}
-                            {/* <Route path="/admin/content/list-content" element={<ListContent/>}/> */}
-                            {/* <Route path="/admin/advertising" element={<ManageAdvertising/>}/> */}
-                            {/* <Route path="/admin/user/role" element={<Role/>}/> */}
-                            {/* <Route path="/admin/group" element={<GroupList/>}/> */}
-                            {/* <Route path="/admin/group/ticket/:id" element={<TicketList/>}/> */}
-                            {/* <Route path="/admin/group/ticket/chat/:id" element={<Chat/>}/> */}
-                            {/* <Route path="/admin/survey" element={<SurveyList/>}/> */}
-                            {/* <Route path="/admin/survey/manage-questions/:id" element={<ManageQuestions/>}/> */}
-                            {/* <Route path="/admin/survey/manage-User/:id" element={<ManageUserSurvey/>}/> */}
-                            {/* <Route path="/admin/professor" element={<ProfessorList/>}/> */}
-                            {/* <Route path="/admin/professor/invitations-managment/:id" element={<ManagmentInvitations/>}/> */}
-                            {/*<Route path="/admin/portal/chain-transmission" element={<ChainTransmission/>}/>*/}
                         </Routes>
                     </MDBContainer>
                     <Modale/>

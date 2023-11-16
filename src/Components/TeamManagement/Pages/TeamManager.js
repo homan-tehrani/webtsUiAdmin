@@ -4,7 +4,7 @@ import axios from "axios";
 import Sidebar from "../../Sidebar/Sidebar";
 import TeamsList from "../Table/TeamsList";
 import { MDBBtn } from "mdb-react-ui-kit";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import AddTeamModal from "../Modal/AddTeamModal";
 
 const TeamManager = () => {
@@ -29,7 +29,7 @@ const TeamManager = () => {
           >
             + افزودن تیم
           </MDBBtn>
-          <TeamsList/>
+          <TeamsList />
         </div>
       </div>
       <AddTeamModal

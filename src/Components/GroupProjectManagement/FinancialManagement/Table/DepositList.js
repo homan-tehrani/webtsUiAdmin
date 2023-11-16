@@ -1,26 +1,47 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import {
   MDBBtn,
   MDBIcon,
   MDBTable,
   MDBTableBody,
   MDBTableHead,
+  MDBSpinner,
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../providers/CountProvider";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ApiFinancial, ApiWorkFlow } from "../../../Api/Api";
+import axios from "axios";
+import { useParams } from "react-router-dom";
 
-const Table = (props) => {
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-    stateModalUser,
-  } = useCountState();
+const DepositList = (props) => {
+  const token = localStorage.getItem("TOKEN");
+  const { stateModalContent, stateItemLiset, stateModalUser } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [toggleModalUser, setToggleModalUser] = stateModalUser;
+  const { id } = useParams();
+  const [list, setlist] = useState("");
+
+  useEffect(() => {
+    const param = `projectGroupId=${id}`;
+    var config = {
+      method: "get",
+      url: `${ApiFinancial}v1/project/projectDeposit/projectDeposits/?${param}`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    axios(config).then((res) => setlist(res.data.data));
+  }, []);
+
+  if (!list) {
+    return (
+      <MDBBtn disabled className="d-flex mt-4 bg-info text-black">
+        <MDBSpinner size="sm" role="status" tag="span" className="me-2" />
+        در حال بارگذاری لیست تیم ها
+      </MDBBtn>
+    );
+  }
 
   const Operation = (id, status) => {
     setItemLiset([id, status]);
@@ -46,10 +67,10 @@ const Table = (props) => {
             </tr>
           </MDBTableHead>
           <MDBTableBody>
-            {props.data && props.data !== "" && props.data.length !== 0 ? (
-              props.data.map((item, index) => (
+            {list ? (
+              list.map((item, index) => (
                 <tr className={"wrapper__tbody-body border-bottom"} key={index}>
-                  <td>{index+1}</td>
+                  <td>{index + 1}</td>
                   <td
                     className={`status__command status_${
                       item.status === 0 ? "pending" : ""
@@ -98,4 +119,4 @@ const Table = (props) => {
   );
 };
 
-export default Table;
+export default DepositList;

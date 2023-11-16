@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useEffect } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import {
   MDBTable,
   MDBTableHead,
@@ -27,7 +27,7 @@ const FlowList = () => {
     const param = `workFlowCategory_id=${id}`;
     var config = {
       method: "get",
-      url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/workFlowByGroup/?${param}`,
+      url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/workFlowByGroup/?${param}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },

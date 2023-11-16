@@ -48,7 +48,7 @@ const Sidebar = () => {
             <span>مدیریت مالی</span>
           </div>
         </Link>
-        <Link to={"/groupprojectmanagement"} className="rounded">
+        <Link to={"/admin/group-project-management"} className="rounded">
           <div className="d-flex align-items-center px-2 text-white">
             <TbColumns3 />
             <span>مدیریت گروه پروژه ها</span>

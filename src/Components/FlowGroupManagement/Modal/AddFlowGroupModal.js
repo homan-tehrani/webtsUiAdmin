@@ -12,7 +12,7 @@ import {
   MDBFile,
 } from "mdb-react-ui-kit";
 import { useState, useEffect } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -31,7 +31,7 @@ const AddFlowGroupModal = ({ toggleShow, showModal, setShowModal }) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${workflow}`,
+      url: `${ApiWorkFlow}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -49,7 +49,7 @@ const AddFlowGroupModal = ({ toggleShow, showModal, setShowModal }) => {
     setData({ flowGroupName: "", type: "", refName: "" });
     var config = {
       method: "post",
-      url: `${workflow}v1/team/teamAdminApi/addTeamAdmin/`,
+      url: `${ApiWorkFlow}v1/team/teamAdminApi/addTeamAdmin/`,
       // data: {
       //   name: data.name,
       //   description: data.description,

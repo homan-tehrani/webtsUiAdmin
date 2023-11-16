@@ -14,7 +14,7 @@ import {
 } from "mdb-react-ui-kit";
 
 import { useState } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import { toast } from "react-toastify";
 import MembersList from "../Table/MembersList";
 
@@ -25,7 +25,7 @@ const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
   const submitHandler = () => {
     var config = {
       method: "post",
-      url: `${workflow}v1/teamMember/teamMemberAdminApi/assignMemberToTeam/`,
+      url: `${ApiWorkFlow}v1/teamMember/teamMemberAdminApi/assignMemberToTeam/`,
       data: {
         phone: tel,
         team_id: team.id,

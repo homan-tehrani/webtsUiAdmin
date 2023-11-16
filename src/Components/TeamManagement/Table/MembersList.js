@@ -7,7 +7,7 @@ import {
 } from "mdb-react-ui-kit";
 import RowMemberList from "./RowMemberList";
 import { useEffect } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { useState } from "react";
@@ -19,7 +19,7 @@ const MembersList = ({ id }) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${workflow}v1/teamMember/teamMemberAdminApi/getMemberGroupAdmin/?team_id=${id}`,
+      url: `${ApiWorkFlow}v1/teamMember/teamMemberAdminApi/getMemberGroupAdmin/?team_id=${id}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -28,7 +28,7 @@ const MembersList = ({ id }) => {
   }, []);
 
   if (!members || members.length == 0) {
-    return <MDBSpinner size="sm" role="status" tag="span" color="primary"/>;
+    return <MDBSpinner size="sm" role="status" tag="span" color="primary" />;
   }
 
   return (

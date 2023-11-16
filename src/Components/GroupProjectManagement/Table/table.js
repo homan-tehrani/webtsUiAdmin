@@ -52,10 +52,14 @@ const Table = (props) => {
                   <td>{item.id}</td>
                   <td>{item.createdAt}</td>
                   <td>
-                    <Link to={`/groupprojectmanagement/showproject/${item.id}`}>
+                    <Link
+                      to={`/admin/group-project-management/project/${item.id}`}
+                    >
                       <MDBBtn className="me-1"> پروژه ها</MDBBtn>
                     </Link>
-                    <Link to={"/groupprojectmanagement/financialmanagement"}>
+                    <Link
+                      to={`/admin/group-project-management/financial-management/${item.id}`}
+                    >
                       <MDBBtn> مدیریت مالی</MDBBtn>
                     </Link>
 
