@@ -11,7 +11,7 @@ import {
   MDBInput,
 } from "mdb-react-ui-kit";
 import { useState, useEffect } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -32,7 +32,7 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${workflow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=2&isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=2&isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -50,7 +50,7 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
     setData({ name: "", workflow_id: "", description: "" });
     var config = {
       method: "post",
-      url: `${workflow}v1/team/teamAdminApi/addTeamAdmin/`,
+      url: `${ApiWorkFlow}v1/team/teamAdminApi/addTeamAdmin/`,
       data: {
         name: data.name,
         description: data.description,
@@ -96,7 +96,7 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
             <div>
               <select
                 onChange={function (e) {
-                  setData({ ...data, workflow_id: e.target.value });
+                  setData({ ...data, ApiWorkFlow_id: e.target.value });
                   setSelectedOption(e.target.value);
                 }}
                 className="form-select mb-2"

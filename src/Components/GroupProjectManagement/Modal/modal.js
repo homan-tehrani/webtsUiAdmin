@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   MDBBtn,
   MDBModal,
@@ -15,56 +15,51 @@ import {
 import { useCountState } from "../../../providers/CountProvider";
 
 const Modal = () => {
-  const token = localStorage.getItem("TOKEN");
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-  } = useCountState();
+  const { stateModalContent, stateItemLiset } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [sizeModal, setSizeModal] = useState("");
-  // console.log(itemLiset[1])
+
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
-        <MDBModalDialog scrollable>
+        <MDBModalDialog>
           <MDBModalContent>
-            <MDBModalHeader className="d-flex justify-content-between">
-              <MDBModalTitle>
-                <div>
-                  {itemLiset[0] === "add-project" && (
-                    <span className="text-white">افزودن گروه پروژه</span>
-                  )}
-                  {/* {itemLiset[0] === "show-project" && (
-                    <span className="text-white"> نمایش پروژه ها </span>
-                  )}
-                  {itemLiset[0] === "show-Financial" && (
-                    <span className="text-white"> مدیریت مالی </span>
-                  )} */}
-                  {itemLiset[0] === "show" && (
-                    <span className="text-white"> مشاهده </span>
-                  )}
-                </div>
+            <MDBModalHeader
+              className={`${
+                itemLiset[0] === "show" ? "bg-white" : "bg-primary"
+              }`}
+            >
+              <MDBModalTitle
+                className={`${itemLiset[0] === "show" && "text-secondary"}`}
+              >
+                {itemLiset[0] === "add-project"
+                  ? "افزودن گروه پروژه"
+                  : itemLiset[0] === "show"
+                  ? "مشاهده پروژه"
+                  : "ویرایش پروژه"}
               </MDBModalTitle>
-              <MDBModalTitle>
-                <div>
-                  <MDBBtn
-                    className="bg-black border border-white"
-                    onClick={() => setToggleModalContent(!toggleModalContent)}
-                  >
-                    X
-                  </MDBBtn>
-                </div>
-              </MDBModalTitle>
+              {itemLiset[0] === "show" && (
+                <MDBBtn
+                  color="warning"
+                  className="mx-4"
+                  size="sm"
+                  onClick={() => setItemLiset(["edit-project", itemLiset[1]])}
+                >
+                  ویرایش
+                </MDBBtn>
+              )}
+              <MDBBtn
+                className={`btn-close ${
+                  itemLiset[0] !== "show" && "btn-close-white"
+                } `}
+                color="none"
+                onClick={() => setToggleModalContent(!toggleModalContent)}
+              ></MDBBtn>
             </MDBModalHeader>
-            <MDBModalBody className={"p-2"}>
+            <MDBModalBody>
               {itemLiset[0] === "add-project" && (
-                <div className="pt-3">
+                <div>
                   <MDBInput
-                    className="p-3"
                     // onChange={(e) => setMobileInput(e.target.value)}
                     // value={mobileInput}
                     label="نام"
@@ -72,7 +67,7 @@ const Modal = () => {
                     type="text"
                   />
                   <MDBInput
-                    className="my-3 p-3"
+                    className="my-3"
                     // onChange={(e) => setMobileInput(e.target.value)}
                     // value={mobileInput}
                     label="شماره تماس مشتری"
@@ -84,39 +79,73 @@ const Modal = () => {
                     // onChange={(e) => setMobileInput(e.target.value)}
                     // value={mobileInput}
                     label="توضیحات"
-                    id="discription"
+                    id="description"
                     type="textarea"
                     rows={3}
                   />
                 </div>
               )}
-              {/* {itemLiset[0] === "show-project" && <>  </>}
-              {itemLiset[0] === "show-Financial" && <>مدیریت مالی </>} */}
               {itemLiset[0] === "show" && (
                 <>
                   <div className="pt-3">
                     <MDBInput
-                      className="p-3"
                       // onChange={(e) => setMobileInput(e.target.value)}
-                      value={itemLiset[1].name}
+                      value={itemLiset[1].name ? itemLiset[1].name : ""}
+                      label="نام"
+                      id="name"
+                      type="text"
+                      disabled
+                    />
+                    <MDBInput
+                      className="my-3"
+                      // onChange={(e) => setMobileInput(e.target.value)}
+                      value={itemLiset[1].phone ? itemLiset[1].phone : ""}
+                      label="نام مشتری"
+                      id="phone"
+                      type="tel"
+                      maxLength={11}
+                      disabled
+                    />
+                    <MDBTextArea
+                      // onChange={(e) => setMobileInput(e.target.value)}
+                      value={
+                        itemLiset[1].description ? itemLiset[1].description : ""
+                      }
+                      label="توضیحات"
+                      id="description"
+                      type="textarea"
+                      rows={3}
+                      disabled
+                    />
+                  </div>
+                </>
+              )}
+              {itemLiset[0] === "edit-project" && (
+                <>
+                  <div className="pt-3">
+                    <MDBInput
+                      // onChange={(e) => setMobileInput(e.target.value)}
+                      value={itemLiset[1].name ? itemLiset[1].name : ""}
                       label="نام"
                       id="name"
                       type="text"
                     />
                     <MDBInput
-                      className="my-3 p-3"
+                      className="my-3"
                       // onChange={(e) => setMobileInput(e.target.value)}
-                      // value={mobileInput}
+                      value={itemLiset[1].phone ? itemLiset[1].phone : ""}
                       label="نام مشتری"
-                      id="mobile"
-                      type="tel"
+                      id="phone" ////////////???????????????
+                      type="tel" /// ?????????????????
                       maxLength={11}
                     />
                     <MDBTextArea
                       // onChange={(e) => setMobileInput(e.target.value)}
-                      // value={mobileInput}
+                      value={
+                        itemLiset[1].description ? itemLiset[1].description : ""
+                      }
                       label="توضیحات"
-                      id="discription"
+                      id="description"
                       type="textarea"
                       rows={3}
                     />
@@ -124,25 +153,14 @@ const Modal = () => {
                 </>
               )}
             </MDBModalBody>
-            <MDBModalFooter className="d-flex justify-content-around">
-              <>
-                {itemLiset[0] === "add-project" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
-                )}
-                {/* {itemLiset[0] === "show-project" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
-                )}
-                {itemLiset[0] === "show-Financial" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
-                )} */}
-                {itemLiset[0] === "show" && (
-                  <MDBBtn className="bg-info">ثبت</MDBBtn>
-                )}
-              </>
-
+            <MDBModalFooter>
+              {itemLiset[0] === "add-project" && <MDBBtn>ثبت</MDBBtn>}
+              {itemLiset[0] === "show" && <MDBBtn disabled>ثبت</MDBBtn>}
+              {itemLiset[0] === "edit-project" && <MDBBtn>ثبت</MDBBtn>}
               <MDBBtn
-                className="bg-info"
+                color="secondary"
                 onClick={() => setToggleModalContent(!toggleModalContent)}
+                disabled={itemLiset[0] === "show" && true}
               >
                 انصراف
               </MDBBtn>

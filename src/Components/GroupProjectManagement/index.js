@@ -64,7 +64,7 @@ const Groupprojectmanagement = () => {
         <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
           <div className=" bg-white h-full w-full rounded p-3">
             <Breadcrumbs
-              Breadcrumb={[["مدیریت گروه پروژه ها", "/groupprojectmanagement"]]}
+              Breadcrumb={[["مدیریت گروه پروژه ها", "/admin/group-project-management"]]}
             />
 
             <Modal />

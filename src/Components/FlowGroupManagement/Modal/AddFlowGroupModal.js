@@ -12,7 +12,7 @@ import {
   MDBFile,
 } from "mdb-react-ui-kit";
 import { useState, useEffect } from "react";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -28,28 +28,12 @@ const AddFlowGroupModal = ({ toggleShow, showModal, setShowModal }) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
 
-  useEffect(() => {
-    var config = {
-      method: "get",
-      url: `${workflow}`,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    axios(config)
-      .then(function (res) {
-        // setFlowOptions(res.data.data);
-      })
-      .catch(function (error) {
-        console.log(error);
-      });
-  }, []);
 
   const submitHandler = () => {
     setData({ flowGroupName: "", type: "", refName: "" });
     var config = {
       method: "post",
-      url: `${workflow}v1/team/teamAdminApi/addTeamAdmin/`,
+      url: `${ApiWorkFlow}v1/team/teamAdminApi/addTeamAdmin/`,
       // data: {
       //   name: data.name,
       //   description: data.description,
@@ -63,8 +47,8 @@ const AddFlowGroupModal = ({ toggleShow, showModal, setShowModal }) => {
     axios(config)
       .then((res) => {
         res.code == 200
-          ? toast.success("گروه جریانی با موفقیت اضافه شد")
-          : toast.error("خطا در افزودن گروه جریانی");
+          ? toast.success(res.data.message)
+          : toast.error(res.data.message);
       })
       .catch((error) => toast.error("خطا در افزودن گروه جریانی"));
     toggleShow();
@@ -83,7 +67,10 @@ const AddFlowGroupModal = ({ toggleShow, showModal, setShowModal }) => {
             ></MDBBtn>
           </MDBModalHeader>
           <MDBModalBody>
-            <MDBFile label="لوگو گروه جریانی" className="mb-2 rounded-5" />
+            <div className="d-flex col-12 mb-2">
+              <label className="col-4 my-auto">لوگو گروه جریانی</label>
+              <MDBFile className=" rounded-5" onChange={changeHandler} name="image"/>
+            </div>
             <MDBInput
               className="mb-2"
               value={data.name}

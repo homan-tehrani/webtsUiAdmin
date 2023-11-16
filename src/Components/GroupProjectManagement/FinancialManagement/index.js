@@ -1,31 +1,18 @@
 import React, { useState, useEffect } from "react";
 import Sidebar from "../../Sidebar/Sidebar";
-import Table from "./Table/table";
+import DepositList from "./Table/DepositList.js";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import Modal from "./Modal/modal.js";
 import { useCountState } from "../../../providers/CountProvider";
-import {
-  MDBBtn,
-  MDBModal,
-  MDBModalDialog,
-  MDBModalContent,
-  MDBModalHeader,
-  MDBModalTitle,
-  MDBModalBody,
-  MDBIcon,
-  MDBInput,
-} from "mdb-react-ui-kit";
+import { MDBBtn } from "mdb-react-ui-kit";
+import { useParams } from "react-router-dom";
+import { Bar } from 'react-chartjs-2';
 
 const Financialmanagement = () => {
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-  } = useCountState();
+  const { stateModalContent, stateItemLiset } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
+  const { id } = useParams();
 
   return (
     <>
@@ -36,7 +23,13 @@ const Financialmanagement = () => {
         <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
           <div className=" bg-white h-full w-full rounded p-3">
             <Breadcrumbs
-              Breadcrumb={[["مدیریت مالی گروه پروژه ها" , "/groupprojectmanagement/financialmanagement"]]}
+              Breadcrumb={[
+                ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
+                [
+                  "مدیریت مالی گروه پروژه ها",
+                  `/admin/group-project-management/financial-management/${id}`,
+                ],
+              ]}
             />
 
             <Modal />
@@ -47,11 +40,16 @@ const Financialmanagement = () => {
                 setItemLiset(["add-deposit"]);
               }}
             >
-              +  ثبت واریزی
+              + ثبت واریزی
             </MDBBtn>
-            <div className="pt-4">
-              <Table />
-            </div>
+            {/* <Bar
+  options={...}
+  data={...}
+  {...props}
+/> */}
+            {/* <div className="pt-4">
+              <DepositList />
+            </div> */}
           </div>
         </div>
       </div>

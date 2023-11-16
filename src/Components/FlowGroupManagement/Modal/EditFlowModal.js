@@ -12,7 +12,7 @@ import {
   MDBRow,
   MDBCol,
 } from "mdb-react-ui-kit";
-import { workflow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
 import { useState } from "react";
 
@@ -37,7 +37,7 @@ const EditFlowModal = ({
   const submitEdit = () => {
     var config = {
       method: "put",
-      url: `${workflow}/v1/WorkFlow/workFlow/WorkFlowApi/editWorkFlow/`,
+      url: `${ApiWorkFlow}/v1/WorkFlow/workFlow/WorkFlowApi/editWorkFlow/`,
       data: {
         id: flow.id,
         name: data.name,
@@ -65,7 +65,9 @@ const EditFlowModal = ({
         <MDBModalDialog centered>
           <MDBModalContent>
             <MDBModalHeader className={editClicked ? "bg-white" : "bg-primary"}>
-              <MDBModalTitle className={editClicked && "text-secondary" }>مشاهده اطلاعات تیم </MDBModalTitle>
+              <MDBModalTitle className={editClicked && "text-secondary"}>
+                مشاهده اطلاعات تیم{" "}
+              </MDBModalTitle>
               {editClicked && (
                 <MDBBtn
                   color="warning"
@@ -77,7 +79,7 @@ const EditFlowModal = ({
                 </MDBBtn>
               )}
               <MDBBtn
-                className={`btn-close ${ !editClicked && "btn-close-white"}`}
+                className={`btn-close ${!editClicked && "btn-close-white"}`}
                 color="none"
                 onClick={toggleShow}
               ></MDBBtn>

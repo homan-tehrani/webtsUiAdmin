@@ -1,32 +1,26 @@
-import React from "react";
+import { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+
+import { ApiProject } from "../../../Api/Api";
+import { useCountState } from "../../../../providers/CountProvider";
+
 import {
   MDBBtn,
-  MDBIcon,
   MDBTable,
   MDBTableBody,
   MDBTableHead,
   MDBSpinner,
 } from "mdb-react-ui-kit";
-import { useCountState } from "../../../../providers/CountProvider";
-import { Link, useLocation, useNavigate } from "react-router-dom";
 
-const Table = ({ data }) => {
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-    stateModalUser,
-  } = useCountState();
+const Table = ({data}) => {
+  const { stateModalContent, stateItemLiset , stateIdProject } = useCountState();
+  // const { stateModalContent, stateItemLiset  } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [toggleModalUser, setToggleModalUser] = stateModalUser;
+  const [projectId,setProjctId] = stateIdProject
+  const { id } = useParams();
 
-  const Operation = (id, status) => {
-    setItemLiset([id, status]);
-    setToggleModalUser(!toggleModalUser);
-  };
+
 
   if (!data) {
     return (
@@ -55,7 +49,7 @@ const Table = ({ data }) => {
             </tr>
           </MDBTableHead>
           <MDBTableBody className="wrapper__tbody-body">
-            {data && data !== "" && data.length !== 0 ? (
+            {data ? (
               data.map((item, index) => (
                 <tr className={"border-bottom"} key={index}>
                   <td>{index + 1}</td>
@@ -108,9 +102,9 @@ const Table = ({ data }) => {
                   <td>{item.modifiedAt}</td>
                   <td>
                     <Link
-                      to={`/groupprojectmanagement/showproject/flowmanagement/${item.id}/${item.type}`}
+                      to={`/admin/group-project-management/project/flow-management/${item.id}`}
                     >
-                      <MDBBtn> مدیریت جریان</MDBBtn>
+                      <MDBBtn onClick={() => setProjctId([id,item.categoryType])}> مدیریت جریان</MDBBtn>
                     </Link>
                     <MDBBtn
                       onClick={function (event) {

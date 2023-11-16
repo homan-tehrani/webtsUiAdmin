@@ -39,13 +39,11 @@ const Modal = (props) => {
         name: "",
         persian_name: "",
         content_id: "",
-        status: "",
-        expireAt: "",
         tag_id: "",
         startAt: "",
         type: "",
         categoryType: "",
-        manageUser_id: "",
+        manageUser_number: "",
         gitHubAddress: "",
         logUrl: "",
         devUrl: "",
@@ -64,27 +62,16 @@ const Modal = (props) => {
   };
 
   const editHandler = () => {
+    var form_data = new FormData();
+
+    for (var key in updata) {
+      form_data.append(key, updata[key]);
+    }
+
     const config = {
       method: "put",
       url: `${ApiProject}v1/project/projectAdminApi/editProjectAdmin/`,
-      data: {
-        name: updata.name,
-        persian_name: updata.persian_name,
-        content_id: updata.contentId,
-        status: updata.status,
-        expireAt: updata.expireAt,
-        tag_id: updata.id,
-        startAt: updata.startAt,
-        type: parseInt(updata.type),
-        categoryType: parseInt(updata.categoryType),
-        manageUser_id: parseInt(updata.manageUser_id),
-        gitHubAddress: updata.gitHubAddress,
-        logUrl: updata.logUrl,
-        devUrl: updata.devUrl,
-        proUrl: updata.proUrl,
-        gitToken: updata.gitToken,
-        id: updata.id,
-      },
+      data: form_data,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -99,23 +86,17 @@ const Modal = (props) => {
   };
 
   const addHandler = () => {
+    var form_data = new FormData();
+
+    for (var key in updata) {
+      form_data.append(key, updata[key]);
+    }
+
+    form_data.append("group_id",itemLiset[1])
     const config = {
       method: "post",
       url: `${ApiProject}v1/project/projectApi/addProject/`,
-      data: {
-        name: updata.name,
-        persian_name: updata.persian_name,
-        content_id: updata.contentId,
-        type: parseInt(updata.type),
-        categoryType: parseInt(updata.categoryType),
-        manageUser_number: parseInt(updata.manageUser_id),
-        gitHubAddress: updata.gitHubAddress,
-        logUrl: updata.logUrl,
-        devUrl: updata.devUrl,
-        proUrl: updata.proUrl,
-        gitToken: updata.gitToken,
-        group_id: parseInt(itemLiset[1]),
-      },
+      data: form_data,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -150,7 +131,7 @@ const Modal = (props) => {
                   color="warning"
                   className="mx-4"
                   size="sm"
-                  onClick={() => setItemLiset(["edit-project", itemLiset[0]])}
+                  onClick={() => setItemLiset(["edit-project", itemLiset[1]])}
                 >
                   ویرایش
                 </MDBBtn>
@@ -186,10 +167,10 @@ const Modal = (props) => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.manageUser_id}
+                        value={updata.manageUser_number}
                         label="نام  مدیر"
-                        name="manageUser_id"
-                        type="number"
+                        name="manageUser_number"
+                        type="tel"
                       />
                     </div>
                   </div>
@@ -302,7 +283,11 @@ const Modal = (props) => {
                     <label className="col-2 my-auto ms-2">
                       لوگو گروه جریانی
                     </label>
-                    <MDBFile className=" rounded-5 " />
+                    <MDBFile
+                      className=" rounded-5 "
+                      name="image"
+                      onChange={(e) => handleChange(e)}
+                    />
                   </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}
@@ -339,9 +324,13 @@ const Modal = (props) => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.manageUser_id ? updata.manageUser_id : ""}
+                        value={
+                          updata.manageUser_number
+                            ? updata.manageUser_number
+                            : ""
+                        }
                         label="نام مدیر"
-                        name="manageUser_id"
+                        name="manageUser_number"
                         type="number"
                         disabled
                       />
@@ -503,7 +492,7 @@ const Modal = (props) => {
                     <label className="col-2 my-auto ms-2">
                       لوگو گروه جریانی
                     </label>
-                    <MDBFile className=" rounded-5 " disabled />
+                    <MDBFile className=" rounded-5 " disabled/>
                   </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}
@@ -539,10 +528,14 @@ const Modal = (props) => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.manageUser_id ? updata.manageUser_id : ""}
+                        value={
+                          updata.manageUser_number
+                            ? updata.manageUser_number
+                            : ""
+                        }
                         label="نام مدیر"
-                        name="manageUser_id"
-                        type="number"
+                        name="manageUser_number"
+                        type="text"
                       />
                     </div>
                   </div>
@@ -601,6 +594,7 @@ const Modal = (props) => {
                       >
                         وضعیت
                       </option>
+                      {console.log("u", itemLiset)}
                       <option value={0} selected={itemLiset[1].status == 0}>
                         غیرفعال
                       </option>
@@ -694,7 +688,11 @@ const Modal = (props) => {
                     <label className="col-2 my-auto ms-2">
                       لوگو گروه جریانی
                     </label>
-                    <MDBFile className=" rounded-5 " />
+                    <MDBFile
+                      className=" rounded-5 "
+                      name="image"
+                      onChange={(e) => handleChange(e)}
+                    />
                   </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}

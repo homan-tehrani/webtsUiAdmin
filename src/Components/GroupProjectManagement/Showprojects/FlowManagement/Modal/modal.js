@@ -15,12 +15,12 @@ import {
   MDBTextArea,
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../../providers/CountProvider";
-import { workflow } from "../../../../Api/Api";
+import { ApiWorkFlow } from "../../../../Api/Api";
 import { useParams } from "react-router-dom";
 import Table from "./Table/table";
-const Modal = () => {
-  let { id } = useParams();
-  console.log(id);
+
+const Modal = ({ categoryType }) => {
+  const { id } = useParams();
   const token = localStorage.getItem("TOKEN");
   const {
     stateDataForm,
@@ -36,45 +36,40 @@ const Modal = () => {
   const [whight, setWhight] = useState("");
   const [data, setData] = useState("");
 
-  const { type } = useParams();
-
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
     var config = {
       method: "get",
-      url: `${workflow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${type}&isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${categoryType}&isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
     axios(config)
       .then(function (res) {
-        // toast.success(res.data.message);
+        toast.success(res.data.message);
         setOptionFlow(res.data.data);
       })
       .catch(function (error) {
         console.log(error);
-        // toast.error(error.response?.data?.message)
-        // if (error.response?.status === 403)
-        //     navigate('/Login')
+        toast.error(error.response?.data?.message)
       });
     var config2 = {
       method: "get",
-      url: `${workflow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
+      url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
     axios(config2)
       .then(function (res) {
-        // toast.success(res.data.message);
+        toast.success(res.data.message);
         setData(res.data.data);
       })
       .catch(function (error) {
         console.log(error);
-        // toast.error(error.response?.data?.message)
-        // if (error.response?.status === 403)
-        //     navigate('/Login')
+        toast.error(error.response?.data?.message)
+
       });
   }, [itemLiset]);
 
@@ -87,7 +82,7 @@ const Modal = () => {
     if (itemLiset[0] === "add-flow") {
       config = {
         method: "post",
-        url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/addProjectWorkFlow/`,
+        url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/addProjectWorkFlow/`,
         data: {
           project_id: id,
           workFlow_id: selectFilter,
@@ -100,7 +95,7 @@ const Modal = () => {
     } else if (itemLiset[0] === "Team-assignment") {
       config = {
         method: "post",
-        url: `${workflow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
+        url: `${ApiWorkFlow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
         data: {
           PworkFlow_id: itemLiset[1],
           team_id: selectFilter,
@@ -112,7 +107,7 @@ const Modal = () => {
     } else if (itemLiset[0] === "delete") {
       config = {
         method: "put",
-        url: `${workflow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/disableProjectWorkFlow/`,
+        url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/disableProjectWorkFlow/`,
         data: {
           project_id: itemLiset[1],
           workFlow_id: itemLiset[2],
@@ -160,7 +155,6 @@ const Modal = () => {
                       defaultValue={selectFilter}
                       value={selectFilter}
                     >
-                      {console.log(selectFilter)}
                       <option value={"DEFAULT"} disabled="disabled">
                         جریان
                       </option>
@@ -172,7 +166,10 @@ const Modal = () => {
                         </>
                       ))}
                     </select>
-                    <MDBBtn className="col-2 mx-2 rounded-3 " onClick={() => sendData()}>
+                    <MDBBtn
+                      className="col-2 mx-2 rounded-3 "
+                      onClick={() => sendData()}
+                    >
                       افزودن
                     </MDBBtn>
                   </div>
@@ -193,21 +190,26 @@ const Modal = () => {
                     <option value={"DEFAULT"} disabled="disabled">
                       جریان
                     </option>
-                    {optionFlow?.map((item, index) => (
-                      <>
-                        <option key={index} value={item.id} disabled="disabled">
-                          {item.name}
-                        </option>
+                    {optionFlow &&
+                      optionFlow?.map((item, index) => (
+                        <>
+                          <option
+                            key={index}
+                            value={item.id}
+                            disabled="disabled"
+                          >
+                            {item.name}
+                          </option>
 
-                        {item.items.map((itemm, indexx) => (
-                          <>
-                            <option key={indexx} value={itemm.id}>
-                              {itemm.name}
-                            </option>
-                          </>
-                        ))}
-                      </>
-                    ))}
+                          {item.items.map((itemm, indexx) => (
+                            <>
+                              <option key={indexx} value={itemm.id}>
+                                {itemm.name}
+                              </option>
+                            </>
+                          ))}
+                        </>
+                      ))}
                   </select>
                   {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
 
