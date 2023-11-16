@@ -50,7 +50,7 @@ const FlowList = () => {
 
   return (
     <>
-      <div className="wrapper__table-operation mt-4">
+      <div className="wrapper__table-operation mt-4 ">
         <div className="d-flex justify-content-center flex-column">
           <MDBTable responsive align="middle">
             <MDBTableHead className="wrapper__thead">

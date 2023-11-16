@@ -11,15 +11,16 @@ import {
 } from "mdb-react-ui-kit";
 import RemoveFlowGroupModal from "../Modal/RemoveFlowGroupModal";
 import { Link } from "react-router-dom";
+import EditFlowGroupModal from "../Modal/EditFlowGroupModal";
 
 const FlowGroupsList = () => {
   const token = localStorage.getItem("TOKEN");
   const [list, setList] = useState("");
-
   const [flowGroup, setFlowGroup] = useState("");
-
-  const [showRemoveModal, setShowRemoveModal] = useState(false);
-  const removeToggleShow = () => setShowRemoveModal(!showRemoveModal);
+  const [edited, setEdited] = useState(false);
+  const [showEditFlowGroupModal, setShowEditFlowGroupModal] = useState(false);
+  const editToggleShow = () =>
+    setShowEditFlowGroupModal(!showEditFlowGroupModal);
 
   useEffect(() => {
     var config = {
@@ -31,7 +32,7 @@ const FlowGroupsList = () => {
     };
 
     axios(config).then((res) => setList(res.data.data));
-  }, []);
+  }, [edited]);
 
   if (!list) {
     return (
@@ -46,7 +47,7 @@ const FlowGroupsList = () => {
     <>
       <div className="wrapper__table-operation mt-4">
         <div className="d-flex justify-content-center flex-column">
-          <MDBTable responsive align="middle">
+          <MDBTable responsive align="middle" >
             <MDBTableHead className="wrapper__thead">
               <tr>
                 <th>#</th>
@@ -58,11 +59,11 @@ const FlowGroupsList = () => {
                 <th scope="col">عملیات</th>
               </tr>
             </MDBTableHead>
-            <MDBTableBody className="wrapper__tbody-body">
+            <MDBTableBody className="wrapper__tbody-body" >
               {list ? (
                 list.map((item, index) => {
                   return (
-                    <tr key={item.id} className="border-bottom">
+                    <tr key={item.id} className="border-bottom ">
                       <th scope="row">{index + 1}</th>
                       <td>{item.name}</td>
                       <td>{item.type}</td>
@@ -98,12 +99,13 @@ const FlowGroupsList = () => {
                           <MDBBtn>مدیریت جریان</MDBBtn>
                         </Link>
                         <MDBBtn
-                        // onClick={function (e) {
-                        //   // setFlowGroup(item);
-                        //   // editTeamToggleShow();
-                        // }}
+                          onClick={function (e) {
+                            setFlowGroup(item);
+                            editToggleShow();
+                            setEdited(false);
+                          }}
                         >
-                          ویرایش
+                          مشاهده و ویرایش{" "}
                         </MDBBtn>
                       </td>
                     </tr>
@@ -118,6 +120,15 @@ const FlowGroupsList = () => {
           </MDBTable>
         </div>
       </div>
+      {showEditFlowGroupModal && (
+        <EditFlowGroupModal
+          showModal={showEditFlowGroupModal}
+          setShowModal={setShowEditFlowGroupModal}
+          toggleShow={editToggleShow}
+          flowGroup={flowGroup}
+          setEdited={setEdited}
+        />
+      )}
     </>
   );
 };
