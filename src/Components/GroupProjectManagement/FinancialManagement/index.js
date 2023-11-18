@@ -6,7 +6,7 @@ import Modal from "./Modal/modal.js";
 import { useCountState } from "../../../providers/CountProvider";
 import { MDBBtn } from "mdb-react-ui-kit";
 import { useParams } from "react-router-dom";
-import { Bar } from 'react-chartjs-2';
+// import { Bar } from 'react-chartjs-2';
 
 const Financialmanagement = () => {
   const { stateModalContent, stateItemLiset } = useCountState();
