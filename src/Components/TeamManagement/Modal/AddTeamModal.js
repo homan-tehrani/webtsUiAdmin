@@ -32,7 +32,7 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=2&isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },

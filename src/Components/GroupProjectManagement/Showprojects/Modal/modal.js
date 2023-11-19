@@ -55,19 +55,23 @@ const Modal = (props) => {
   }, [itemLiset]);
 
   const handleChange = (e) => {
-    setUpdata({
-      ...updata,
-      [e.target.name]: e.target.value,
-    });
+    if (e.target.name === "image" && e.target.value) {
+      setUpdata({
+        ...updata,
+        [e.target.name]: e.target.value,
+      });
+    }
   };
 
   const editHandler = () => {
     var form_data = new FormData();
 
     for (var key in updata) {
-      form_data.append(key, updata[key]);
+      if (key !== "manageUser_id") {
+        form_data.append(key, updata[key]);
+      }
     }
-
+    console.log(form_data);
     const config = {
       method: "put",
       url: `${ApiProject}v1/project/projectAdminApi/editProjectAdmin/`,
@@ -92,7 +96,7 @@ const Modal = (props) => {
       form_data.append(key, updata[key]);
     }
 
-    form_data.append("group_id",itemLiset[1])
+    form_data.append("group_id", itemLiset[1]);
     const config = {
       method: "post",
       url: `${ApiProject}v1/project/projectApi/addProject/`,
@@ -168,7 +172,7 @@ const Modal = (props) => {
                       <MDBInput
                         onChange={(e) => handleChange(e)}
                         value={updata.manageUser_number}
-                        label="نام  مدیر"
+                        label="شماره  مدیر"
                         name="manageUser_number"
                         type="tel"
                       />
@@ -280,9 +284,7 @@ const Modal = (props) => {
                     type="text"
                   />
                   <div className="d-flex mb-2">
-                    <label className="col-2 my-auto ms-2">
-                      لوگو گروه جریانی
-                    </label>
+                    <label className="col-2 my-auto ms-2">لوگو پروژه</label>
                     <MDBFile
                       className=" rounded-5 "
                       name="image"
@@ -329,7 +331,7 @@ const Modal = (props) => {
                             ? updata.manageUser_number
                             : ""
                         }
-                        label="نام مدیر"
+                        label="شماره مدیر"
                         name="manageUser_number"
                         type="number"
                         disabled
@@ -489,10 +491,8 @@ const Modal = (props) => {
                     disabled
                   />
                   <div className="d-flex mb-2">
-                    <label className="col-2 my-auto ms-2">
-                      لوگو گروه جریانی
-                    </label>
-                    <MDBFile className=" rounded-5 " disabled/>
+                    <label className="col-2 my-auto ms-2">لوگو پروژه</label>
+                    <MDBFile className=" rounded-5 " disabled />
                   </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}
@@ -533,7 +533,7 @@ const Modal = (props) => {
                             ? updata.manageUser_number
                             : ""
                         }
-                        label="نام مدیر"
+                        label="شماره مدیر"
                         name="manageUser_number"
                         type="text"
                       />
@@ -685,9 +685,7 @@ const Modal = (props) => {
                     type="text"
                   />
                   <div className="d-flex mb-2">
-                    <label className="col-2 my-auto ms-2">
-                      لوگو گروه جریانی
-                    </label>
+                    <label className="col-2 my-auto ms-2">لوگو پروژه</label>
                     <MDBFile
                       className=" rounded-5 "
                       name="image"
