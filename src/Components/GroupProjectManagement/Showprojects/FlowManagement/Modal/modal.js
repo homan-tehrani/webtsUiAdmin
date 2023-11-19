@@ -28,9 +28,11 @@ const Modal = ({ categoryType }) => {
     stateItemLiset,
     stateIdData,
     stateSingleDataContent,
+    stateUpdate,
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
+  const [dataupdate,setDataupdate] = stateUpdate;
   const [optionFlow, setOptionFlow] = useState("");
   const [selectFilter, setSelectFilter] = useState("DEFAULT");
   const [whight, setWhight] = useState("");
@@ -40,14 +42,13 @@ const Modal = ({ categoryType }) => {
     const token = localStorage.getItem("TOKEN");
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${categoryType}&isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
     axios(config)
       .then(function (res) {
-        toast.success(res.data.message);
         setOptionFlow(res.data.data);
       })
       .catch(function (error) {
@@ -63,7 +64,7 @@ const Modal = ({ categoryType }) => {
     };
     axios(config2)
       .then(function (res) {
-        toast.success(res.data.message);
+        
         setData(res.data.data);
       })
       .catch(function (error) {
@@ -120,6 +121,9 @@ const Modal = ({ categoryType }) => {
     axios(config)
       .then(function (res) {
         console.log(res.data.data);
+        toast.success(res.data.message);
+        setToggleModalContent(false)
+        setDataupdate(true)
       })
       .catch(function (error) {
         console.log(error);

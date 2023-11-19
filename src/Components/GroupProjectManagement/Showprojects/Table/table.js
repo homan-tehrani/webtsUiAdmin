@@ -30,7 +30,7 @@ const Table = ({data}) => {
       </MDBBtn>
     );
   }
-
+console.log(data)
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>

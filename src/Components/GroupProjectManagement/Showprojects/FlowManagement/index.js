@@ -28,10 +28,12 @@ const Flowmanagement = () => {
     stateIdData,
     stateSingleDataContent,
     stateIdProject,
+    stateUpdate,
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [projectId, setProjectId] = stateIdProject;
+  const [dataupdate,setDataupdate] = stateUpdate;
   const [data, setData] = useState("");
   const { id } = useParams();
   const project_id = parseInt(projectId[0]);
@@ -53,8 +55,8 @@ const Flowmanagement = () => {
       .catch(function (error) {
         toast.error(error.response?.data?.message);
       });
-  }, []);
-
+  }, [dataupdate]);
+console.log(projectId)
   return (
     <>
       <div className={" row wrapper_page"}>

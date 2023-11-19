@@ -38,6 +38,7 @@ const CountProvider = ({children}) => {
     const [dataListInvitations, setDataListInvitations] = useState([]);
     const [statusPage, setStatusPage] = useState(['content_category', 'add'])
     const [projectId,setProjectId] = useState("")
+    const [dataupdate,setDataupdate] = useState(false)
     return (
         <CountContext.Provider value={{
             stateModal: [toggleModal, setToggleModal],
@@ -76,6 +77,7 @@ const CountProvider = ({children}) => {
             statelDataListAdvantage: [dataListAdvantage, setDataListAdvantage],
             statelDataListInvitations: [dataListInvitations, setDataListInvitations],
             stateIdProject : [projectId,setProjectId],
+            stateUpdate : [dataupdate,setDataupdate],
         }}>
             {children}
         </CountContext.Provider>
