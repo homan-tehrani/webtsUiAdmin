@@ -40,7 +40,7 @@ const Modal = ({ categoryType }) => {
     const token = localStorage.getItem("TOKEN");
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${categoryType}&isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
