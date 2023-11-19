@@ -21,6 +21,8 @@ import Table from "./Table/table";
 
 const Modal = ({ categoryType }) => {
   const { id } = useParams();
+  
+  
   const token = localStorage.getItem("TOKEN");
   const {
     stateDataForm,
@@ -30,19 +32,39 @@ const Modal = ({ categoryType }) => {
     stateSingleDataContent,
     stateUpdate,
   } = useCountState();
+  const [workFlow , setWorkFlow] = useState('')
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [dataupdate,setDataupdate] = stateUpdate;
+  const [dataupdate, setDataupdate] = stateUpdate;
   const [optionFlow, setOptionFlow] = useState("");
   const [selectFilter, setSelectFilter] = useState("DEFAULT");
   const [whight, setWhight] = useState("");
   const [data, setData] = useState("");
 
+
+
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
+
+    if (
+      !isNaN(categoryType) &&
+      categoryType !== null &&
+      categoryType !== undefined
+    ) {
+      setWorkFlow(categoryType)
+    } else {
+      // در اینجا مقدار دلخواه یا پیش‌فرض را تعیین کنید، مثلا یک عدد خاص یا null
+      setWorkFlow (null);
+    }
+   
+  }, []);
+  useEffect(() => {
+    const token = localStorage.getItem("TOKEN");
+
+   
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${categoryType}&isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${workFlow}&isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -53,25 +75,30 @@ const Modal = ({ categoryType }) => {
       })
       .catch(function (error) {
         console.log(error);
-        toast.error(error.response?.data?.message)
+        toast.error(error.response?.data?.message);
       });
-    var config2 = {
-      method: "get",
-      url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    axios(config2)
-      .then(function (res) {
-        
-        setData(res.data.data);
-      })
-      .catch(function (error) {
-        console.log(error);
-        toast.error(error.response?.data?.message)
+  }, [workFlow]);
 
-      });
+  useEffect(() => {
+    const token = localStorage.getItem("TOKEN");
+
+    if (itemLiset.includes("Team-assignment")) {
+      var config2 = {
+        method: "get",
+        url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+      axios(config2)
+        .then(function (res) {
+          setData(res.data.data);
+        })
+        .catch(function (error) {
+          console.log(error);
+          toast.error(error.response?.data?.message);
+        });
+    }
   }, [itemLiset]);
 
   const SelectFil = (e) => {
@@ -122,8 +149,8 @@ const Modal = ({ categoryType }) => {
       .then(function (res) {
         console.log(res.data.data);
         toast.success(res.data.message);
-        setToggleModalContent(false)
-        setDataupdate(true)
+        setToggleModalContent(false);
+        setDataupdate(true);
       })
       .catch(function (error) {
         console.log(error);
@@ -162,13 +189,14 @@ const Modal = ({ categoryType }) => {
                       <option value={"DEFAULT"} disabled="disabled">
                         جریان
                       </option>
-                      {data?.map((item, index) => (
-                        <>
-                          <option key={index} value={item.id}>
-                            {item.name}
-                          </option>
-                        </>
-                      ))}
+                      {data &&
+                        data?.map((item, index) => (
+                          <>
+                            <option key={index} value={item.id}>
+                              {item.name}
+                            </option>
+                          </>
+                        ))}
                     </select>
                     <MDBBtn
                       className="col-2 mx-2 rounded-3 "
