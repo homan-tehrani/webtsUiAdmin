@@ -17,19 +17,25 @@ import {
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../providers/CountProvider";
 import { ApiProject } from "../../../Api/Api";
-const Modal = (props) => {
+
+function removeEmptyValues(obj) {
+  for (let key in obj) {
+    if (
+      obj.hasOwnProperty(key) &&
+      (obj[key] === null || obj[key] === undefined || obj[key] === "")
+    ) {
+      delete obj[key];
+    }
+  }
+}
+
+const Modal = () => {
   const token = localStorage.getItem("TOKEN");
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-  } = useCountState();
+  const { stateModalContent, stateItemLiset } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [sizeModal, setSizeModal] = useState("");
   const [updata, setUpdata] = useState({});
+
 
   useEffect(() => {
     if (itemLiset[0] === "show") {
@@ -38,40 +44,52 @@ const Modal = (props) => {
       setUpdata({
         name: "",
         persian_name: "",
-        content_id: "",
-        tag_id: "",
-        startAt: "",
-        type: "",
-        categoryType: "",
         manageUser_number: "",
-        gitHubAddress: "",
-        logUrl: "",
-        devUrl: "",
-        proUrl: "",
         gitToken: "",
-        id: "",
+        devUrl: "",
+        logUrl: "",
+        proUrl: "",
+        status: "",
+        categoryType: "",
+        type: "",
+        gitHubAddress: "",
+        description: "",
+      });
+    } else if (itemLiset[0] === "edit-project") {
+      setUpdata({
+        name: itemLiset[1].name,
+        persian_name: itemLiset[1].persian_name,
+        manageUser_number: itemLiset[1].manageUser_number,
+        gitToken: itemLiset[1].gitToken,
+        devUrl: itemLiset[1].devUrl,
+        logUrl: itemLiset[1].logUrl,
+        proUrl: itemLiset[1].proUrl,
+        status: itemLiset[1].status,
+        categoryType: itemLiset[1].categoryType,
+        type: itemLiset[1].type,
+        gitHubAddress: itemLiset[1].gitHubAddress,
+        description: itemLiset[1].description,
       });
     }
   }, [itemLiset]);
 
   const handleChange = (e) => {
-    if (e.target.name === "image" && e.target.value) {
-      setUpdata({
-        ...updata,
-        [e.target.name]: e.target.value,
-      });
-    }
+    setUpdata({
+      ...updata,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const editHandler = () => {
+    removeEmptyValues(updata);
     var form_data = new FormData();
-
     for (var key in updata) {
       if (key !== "manageUser_id") {
         form_data.append(key, updata[key]);
       }
     }
-    console.log(form_data);
+    form_data.append("id", itemLiset[1].id);
+
     const config = {
       method: "put",
       url: `${ApiProject}v1/project/projectAdminApi/editProjectAdmin/`,
@@ -90,8 +108,8 @@ const Modal = (props) => {
   };
 
   const addHandler = () => {
+    removeEmptyValues(updata);
     var form_data = new FormData();
-
     for (var key in updata) {
       form_data.append(key, updata[key]);
     }
@@ -112,6 +130,7 @@ const Modal = (props) => {
       .catch(function (error) {
         toast.error(error.response?.data?.message);
       });
+
   };
 
   return (
@@ -508,6 +527,7 @@ const Modal = (props) => {
                 <div className="pt-3">
                   <div className="d-flex w-100">
                     <div className="w-100 me-1">
+                      {console.log(updata)}
                       <MDBInput
                         onChange={(e) => handleChange(e)}
                         value={updata.name ? updata.name : ""}
@@ -594,7 +614,6 @@ const Modal = (props) => {
                       >
                         وضعیت
                       </option>
-                      {console.log("u", itemLiset)}
                       <option value={0} selected={itemLiset[1].status == 0}>
                         غیرفعال
                       </option>
