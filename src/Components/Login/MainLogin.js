@@ -37,11 +37,11 @@ const Login = () => {
 
     if (event.target.pass.value !== "" && event.target.name.value !== "") {
       var dataForm = new FormData();
-      dataForm.append("email", event.target.name.value); // username
+      dataForm.append("email", event.target.name.value); 
       dataForm.append("password", event.target.pass.value);
       var config = {
         method: "post",
-        url: `${ApiNativeauth}user/auth/login_email/?site=project.sirafgroup.com`, // api/v1/user/loginUsername/
+        url: `${ApiNativeauth}user/auth/login_email/?site=project.sirafgroup.com`,
         data: dataForm,
       };
       setStatusLoaderinPage(["checkLogin", true]);
@@ -50,18 +50,20 @@ const Login = () => {
           if (res.data.code == 200) {
             localStorage.setItem("TOKEN", res.data.data.data.access);
             localStorage.setItem("refreshToken", res.data.data.data.refresh);
-            navigate("/admin/financial-management"); // ?page=1
+            navigate("/admin/financial-management");
             toast.success("با موفقیت وارد شدید");
             setStatusLoaderinPage(["checkLogin", false]);
           } else {
             setErrorMessages(res.message);
-            toast.error(res.message);
+            toast.error(res.data.message);
             setStatusLoaderinPage(["checkLogin", false]);
           }
         })
         .catch(function (error) {
           setStatusLoaderinPage(["checkLogin", false]);
           toast.error(error.response.data.message);
+          console.log(error)
+
         });
     } else {
       toast.warning("موارد الزامی را وارد کنید.");
