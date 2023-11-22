@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Sidebar from "../../Sidebar/Sidebar.js";
-import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump.js";
+import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import { useParams } from "react-router-dom";
-import ProjectDepositList from "./Table/ProjectDepositList.js";
-import ProjectBarChart from "./Chart/ProjectBarChart.js";
-import TimeBarChart from "./Chart/TimeBarChart.js";
-import { MDBContainer,MDBRow,MDBCol,MDBCard,MDBCardBody,MDBCardTitle } from "mdb-react-ui-kit";
+import ProjectDepositList from "./Table/ProjectDepositList";
+import DepositBarChart from "./Chart/DepositBarChart";
+import DemandBarChart from "./Chart/DemandBarChart.js";
+import { MDBRow,MDBCol,MDBCard,MDBCardBody,MDBCardTitle } from "mdb-react-ui-kit";
 
 const FinancialReport = () => {
   const { id } = useParams();
@@ -28,23 +28,23 @@ const FinancialReport = () => {
               ]}
             />
 
-            <MDBCard>
+            <MDBCard className="bg-primary">
               <MDBCardBody>
-                <MDBCardTitle>جمع کل واریزی ها : فلان قدر</MDBCardTitle>
+                <MDBCardTitle className="text-white">جمع کل واریزی ها : فلان قدر</MDBCardTitle>
                 <MDBRow className="mt-4">
                   <MDBCol sm="6">
                     <MDBCard>
                       <MDBCardBody>
-                        <MDBCardTitle>واریز هفتگی</MDBCardTitle>
-                        <TimeBarChart />
+                        <MDBCardTitle>باقی مانده واریزی پروژه</MDBCardTitle>
+                        <DemandBarChart />
                       </MDBCardBody>
                     </MDBCard>
                   </MDBCol>
                   <MDBCol sm="6">
                     <MDBCard>
                       <MDBCardBody>
-                        <MDBCardTitle>واریز پروژه ای</MDBCardTitle>
-                        <ProjectBarChart />
+                        <MDBCardTitle>واریزی پروژه </MDBCardTitle>
+                        <DepositBarChart />
                       </MDBCardBody>
                     </MDBCard>
                   </MDBCol>

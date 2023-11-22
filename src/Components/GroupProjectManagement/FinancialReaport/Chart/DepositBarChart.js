@@ -14,11 +14,20 @@ const data = {
     {
       label: "واریزی ",
       data: [12, 19, 3, 5, 2, 3],
+      backgroundColor:"rgba(75, 192, 192, 0.2)",
+      borderColor:"rgba(75, 192, 192)",
+      borderWidth:1,
+      borderRadius: 20,
+      barPercentage: 0.5,
+      barThickness:20,
+      categoryPercentage:0.1,
+      pointStyle : "cross"
     },
   ],
+
 };
 
-const ProjectBarChart = () => {
+const DepositBarChart = () => {
   Chart.register(...registerables);
 
   return (
@@ -28,4 +37,4 @@ const ProjectBarChart = () => {
   );
 };
 
-export default ProjectBarChart;
+export default DepositBarChart;
