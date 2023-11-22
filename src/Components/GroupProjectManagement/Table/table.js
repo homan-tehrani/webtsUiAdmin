@@ -60,9 +60,13 @@ const Table = (props) => {
                     <Link
                       to={`/admin/group-project-management/financial-management/${item.id}`}
                     >
-                      <MDBBtn> مدیریت مالی</MDBBtn>
+                      <MDBBtn className="mx-1"> مدیریت مالی</MDBBtn>
                     </Link>
-
+                    <Link
+                      to={`/admin/group-project-management/financial-report/${item.id}`}
+                    >
+                      <MDBBtn> گزارش مالی</MDBBtn>
+                    </Link>
                     <MDBBtn
                       onClick={function (event) {
                         setToggleModalContent(!toggleModalContent);

@@ -2,14 +2,14 @@ import React, { useState, useEffect } from "react";
 import Sidebar from "../../Sidebar/Sidebar";
 import DepositList from "./Table/DepositList.js";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
-import Modal from "./Modal/modal.js";
+import AddDepositModal from "./Modal/AddDepositModal";
 import { useCountState } from "../../../providers/CountProvider";
 import { MDBBtn } from "mdb-react-ui-kit";
 import { useParams } from "react-router-dom";
-// import { Bar } from 'react-chartjs-2';
 
 const Financialmanagement = () => {
   const { stateModalContent, stateItemLiset } = useCountState();
+  const [addCounter, setAddCounter] = useState(0);
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const { id } = useParams();
@@ -26,30 +26,25 @@ const Financialmanagement = () => {
               Breadcrumb={[
                 ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
                 [
-                  "مدیریت مالی گروه پروژه ها",
+                  "مدیریت مالی گروه پروژه ",
                   `/admin/group-project-management/financial-management/${id}`,
                 ],
               ]}
             />
 
-            <Modal />
+            <AddDepositModal addCounter={addCounter} setAddCounter={setAddCounter}/>
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {
                 setToggleModalContent(!toggleModalContent);
-                setItemLiset(["add-deposit"]);
+                setItemLiset(["add-deposit", id]);
               }}
             >
               + ثبت واریزی
             </MDBBtn>
-            {/* <Bar
-  options={...}
-  data={...}
-  {...props}
-/> */}
-            {/* <div className="pt-4">
-              <DepositList />
-            </div> */}
+            <div className="pt-4">
+              <DepositList addCounter={addCounter}/>
+            </div>
           </div>
         </div>
       </div>

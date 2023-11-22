@@ -15,10 +15,11 @@ import {
   MDBSpinner,
 } from "mdb-react-ui-kit";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const RequestsLsit = () => {
   const token = localStorage.getItem("TOKEN");
-
+const navigate = useNavigate()
   const [req, setReq] = useState("");
   const [list, setList] = useState("");
   const [showRemoveReqModal, setShowRemoveReqModal] = useState(false);
@@ -33,7 +34,14 @@ const RequestsLsit = () => {
     },
   };
   useEffect(() => {
-    axios(config).then((res) => setList(res.data.data)); 
+    axios(config)
+      .then((res) => setList(res.data.data))
+      .catch((error) => {
+        if (error.response.status == 401) {
+          toast.error(error.response.data);
+          navigate("/Login");
+        }
+      });
   }, []);
 
   const removeReqToggleShow = () => setShowRemoveReqModal(!showRemoveReqModal);
@@ -58,7 +66,7 @@ const RequestsLsit = () => {
     };
 
     axios(config).then((res) => {
-      console.log(res)
+      console.log(res);
       res.status == 200
         ? toast.success(res.data.message)
         : toast.error(res.data.message);
@@ -73,7 +81,7 @@ const RequestsLsit = () => {
     );
   }
   return (
-    < >
+    <>
       <div className="wrapper__table-operation mt-4">
         <div className="d-flex justify-content-center flex-column">
           <MDBTable responsive align="middle" className="flex-fill ">
@@ -112,9 +120,7 @@ const RequestsLsit = () => {
                             رد شده
                           </div>
                         ) : (
-                          <div className="badge rounded-pill p-2">
-                            نامشخص
-                          </div>
+                          <div className="badge rounded-pill p-2">نامشخص</div>
                         )}
                       </td>
                       <td onClick={() => setReq(item)}>
@@ -124,7 +130,10 @@ const RequestsLsit = () => {
                           </MDBBtn>
                         )}
                         {item.status == 0 && (
-                          <MDBBtn onClick={submitReqToggleShow} className="mx-2">
+                          <MDBBtn
+                            onClick={submitReqToggleShow}
+                            className="mx-2"
+                          >
                             ثبت واریز مالی
                           </MDBBtn>
                         )}
