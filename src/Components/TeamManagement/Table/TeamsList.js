@@ -12,7 +12,7 @@ import {
 } from "mdb-react-ui-kit";
 import EditTeamModal from "../Modal/EditTeamModal";
 
-const TeamsList = () => {
+const TeamsList = ({ updateCounter, setUpdateCounter }) => {
   const token = localStorage.getItem("TOKEN");
   const [teamList, setTeamList] = useState("");
   const [team, setTeam] = useState("");
@@ -20,7 +20,10 @@ const TeamsList = () => {
   const [showMemberModal, setShowMemberModal] = useState(false);
   const [showEditTeamModal, setShowEditTeamModal] = useState(false);
   const memberToggleShow = () => setShowMemberModal(!showMemberModal);
-  const editTeamToggleShow = () => setShowEditTeamModal(!showEditTeamModal);
+  const editTeamToggleShow = () => {
+    setUpdateCounter(updateCounter + 1);
+    setShowEditTeamModal(!showEditTeamModal);
+  };
 
   useEffect(() => {
     var config = {
@@ -32,7 +35,7 @@ const TeamsList = () => {
     };
 
     axios(config).then((res) => setTeamList(res.data.data));
-  }, []);
+  }, [updateCounter]);
 
   if (!teamList) {
     return (
@@ -44,7 +47,7 @@ const TeamsList = () => {
   }
 
   return (
-    <div className="wrapper__table-operation mt-4">
+    <div className="wrapper__table-operation mt-4 ">
       <div className="d-flex justify-content-center flex-column">
         <MDBTable responsive align="middle">
           <MDBTableHead className="wrapper__thead">
@@ -52,6 +55,7 @@ const TeamsList = () => {
               <th>#</th>
               <th scope="col">نام</th>
               <th scope="col">تاریخ ایجاد</th>
+              <th scope="col">وضعیت</th>
               <th scope="col">توضیحات</th>
               <th scope="col">عملیات</th>
             </tr>
@@ -64,6 +68,21 @@ const TeamsList = () => {
                     <th scope="row">{index + 1}</th>
                     <td>{item.name}</td>
                     <td>{item.createAt}</td>
+                    <td>
+                      {item.status == 0 ? (
+                        <div className="badge badge-danger rounded-pill p-2">
+                          غیرفعال
+                        </div>
+                      ) : item.status == 1 ? (
+                        <div className="badge badge-success rounded-pill p-2">
+                          فعال
+                        </div>
+                      ) : (
+                        <div className="badge badge-secondary  rounded-pill p-2">
+                          نامشخص
+                        </div>
+                      )}
+                    </td>
                     <td>{item.description}</td>
                     <td>
                       <MDBBtn

@@ -9,6 +9,7 @@ import AddTeamModal from "../Modal/AddTeamModal";
 
 const TeamManager = () => {
   document.title = "مدیریت تیم ها";
+  const [updateCounter, setUpdateCounter] = useState(0);
   const [showAddTeamModal, setShowAddTeamModal] = useState(false);
   const addTeamToggleShow = () => setShowAddTeamModal(!showAddTeamModal);
 
@@ -29,13 +30,17 @@ const TeamManager = () => {
           >
             + افزودن تیم
           </MDBBtn>
-          <TeamsList />
+          <div className={"wrapper_table"}>
+            <TeamsList updateCounter={updateCounter} setUpdateCounter={setUpdateCounter}/>
+          </div>
         </div>
       </div>
       <AddTeamModal
         showModal={showAddTeamModal}
         setShowModal={setShowAddTeamModal}
         toggleShow={addTeamToggleShow}
+        updateCounter={updateCounter}
+        setUpdateCounter={setUpdateCounter}
       />
     </div>
   );

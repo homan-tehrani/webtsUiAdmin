@@ -1358,11 +1358,10 @@ input {
 
 .wrapper__table-operation {
   text-align: center;
-  
 }
 
 .wrapper__thead th {
-  background-color: #3B71CA;
+  background-color: #3b71ca;
   color: #fff;
 }
 .upload__file table.table-striped td.item__file {
@@ -1901,9 +1900,24 @@ form.part__form {
   display: none;
 }
 
-
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.wrapper_table {
+  width: 100%;
+  margin-top: 10px;
+  max-height: 85vh;
+  overflow-y: scroll;
+}
+
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }

@@ -29,7 +29,9 @@ const FlowGroupManager = () => {
           >
             + افزودن گروه جریان
           </MDBBtn>
-          <FlowGroupsList />
+          <div className="wrapper_table">
+            <FlowGroupsList />
+          </div>
         </div>
       </div>
       <AddFlowGroupModal

@@ -9,8 +9,6 @@ import {
   MDBModalTitle,
   MDBModalBody,
   MDBInput,
-  MDBRow,
-  MDBCol,
 } from "mdb-react-ui-kit";
 
 import { useState } from "react";
@@ -21,6 +19,7 @@ import MembersList from "../Table/MembersList";
 const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
   const token = localStorage.getItem("TOKEN");
   const [tel, setTel] = useState("");
+  const [updateCounter, setUpdateCounter] = useState(0);
 
   const submitHandler = () => {
     var config = {
@@ -41,6 +40,7 @@ const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
           : toast.error(res.data.message)
       )
       .catch((error) => toast.error("خطا در اتصال"));
+    setUpdateCounter(updateCounter + 1);
   };
   return (
     <MDBModal tabIndex="-1" show={showModal} setShow={setShowModal}>
@@ -67,7 +67,11 @@ const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
                 افزودن
               </MDBBtn>
             </div>
-            <MembersList id={team.id} />
+            <MembersList
+              id={team.id}
+              updateCounter={updateCounter}
+              setUpdateCounter={setUpdateCounter}
+            />
           </MDBModalBody>
         </MDBModalContent>
       </MDBModalDialog>

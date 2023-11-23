@@ -9,10 +9,9 @@ import RowMemberList from "./RowMemberList";
 import { useEffect } from "react";
 import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
-import { toast } from "react-toastify";
 import { useState } from "react";
 
-const MembersList = ({ id }) => {
+const MembersList = ({ id, updateCounter, setUpdateCounter }) => {
   const token = localStorage.getItem("TOKEN");
   const [members, setMembers] = useState("");
 
@@ -25,7 +24,8 @@ const MembersList = ({ id }) => {
       },
     };
     axios(config).then((res) => setMembers(res.data.data));
-  }, []);
+    console.log(updateCounter)
+  }, [updateCounter]);
 
   if (!members || members.length == 0) {
     return <MDBSpinner size="sm" role="status" tag="span" color="primary" />;
@@ -45,7 +45,13 @@ const MembersList = ({ id }) => {
           <MDBTableBody className="wrapper__tbody-body">
             {members &&
               members.map((item, index) => {
-                return <RowMemberList item={item} />;
+                return (
+                  <RowMemberList
+                    item={item}
+                    updateCounter={updateCounter}
+                    setUpdateCounter={setUpdateCounter}
+                  />
+                );
               })}
           </MDBTableBody>
         </MDBTable>

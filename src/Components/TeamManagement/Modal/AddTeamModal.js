@@ -15,17 +15,23 @@ import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
 import { toast } from "react-toastify";
 
-const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
+const AddTeamModal = ({
+  toggleShow,
+  showModal,
+  setShowModal,
+  updateCounter,
+  setUpdateCounter,
+}) => {
   const token = localStorage.getItem("TOKEN");
   const [data, setData] = useState({
     name: "",
     description: "",
-    workflow_id: "",
+    workFlow_id: "",
   });
   const [flowOptions, setFlowOptions] = useState("");
-  const [selectedOption, setSelectedOption] = useState("");
 
   const changeHandler = (e) => {
+    console.log(e.target.value);
     setData({ ...data, [e.target.name]: e.target.value });
   };
 
@@ -54,7 +60,7 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
       data: {
         name: data.name,
         description: data.description,
-        workFlow_id: parseInt(data.workflow_id),
+        workFlow_id: parseInt(data.workFlow_id),
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -67,7 +73,8 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
           ? toast.success(res.data.message)
           : toast.error(res.data.message);
       })
-      .catch((error) => toast.error("خطا در اتصال"));
+      .catch((error) => toast.error(error.response.data));
+    setUpdateCounter(updateCounter + 1);
     toggleShow();
   };
 
@@ -95,14 +102,9 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
 
             <div>
               <select
-                onChange={function (e) {
-                  setData({ ...data, ApiWorkFlow_id: e.target.value });
-                  setSelectedOption(e.target.value);
-                }}
+                onChange={changeHandler}
                 className="form-select mb-2"
-                aria-label="Default select example"
-                defaultValue={"selectFilter"}
-                value={selectedOption}
+                name="workFlow_id"
               >
                 <option value="" disabled selected hidden>
                   جریان
@@ -121,7 +123,11 @@ const AddTeamModal = ({ toggleShow, showModal, setShowModal }) => {
 
                       {item.items.map((innerItem, innerIndex) => (
                         <>
-                          <option key={innerIndex} value={innerItem.id}>
+                          <option
+                            onClick={changeHandler}
+                            key={innerIndex}
+                            value={innerItem.id}
+                          >
                             {innerItem.name}
                           </option>
                         </>

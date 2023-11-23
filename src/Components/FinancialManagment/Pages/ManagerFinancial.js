@@ -14,11 +14,11 @@ const ManagerFinancial = () => {
       <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
         <div className=" bg-white h-full w-full rounded p-3">
           <Breadcrumbs
-            Breadcrumb={[
-              ["مدیریت مالی", "/admin/financial-management"],
-            ]}
+            Breadcrumb={[["مدیریت مالی", "/admin/financial-management"]]}
           />
-          <RequestsLsit />
+          <div className="wrapper_table" style={{maxHeight:"90vh"}}>
+            <RequestsLsit />
+          </div>
         </div>
       </div>
     </div>
