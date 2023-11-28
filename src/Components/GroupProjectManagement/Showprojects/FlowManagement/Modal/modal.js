@@ -19,22 +19,12 @@ import { ApiWorkFlow } from "../../../../Api/Api";
 import { useParams } from "react-router-dom";
 import Table from "./Table/table";
 
-const Modal = ({ categoryType }) => {
-  const token = localStorage.getItem("TOKEN");
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-    stateUpdate,
-  } = useCountState();
-  const [workFlow, setWorkFlow] = useState("");
+const Modal = ({ updateCounter, setUpdateCounter }) => {
+  const { stateModalContent, stateItemLiset } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [dataupdate, setDataupdate] = stateUpdate;
   const [optionFlow, setOptionFlow] = useState("");
-  const [selectFilter, setSelectFilter] = useState("DEFAULT");
+  const [selectFilter, setSelectFilter] = useState("");
   const [whight, setWhight] = useState("");
   const [data, setData] = useState("");
 
@@ -59,7 +49,7 @@ const Modal = ({ categoryType }) => {
         console.log(error);
         toast.error(error.response?.data?.message);
       });
-  }, [workFlow]);
+  }, [catType]);
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
@@ -86,6 +76,7 @@ const Modal = ({ categoryType }) => {
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
   };
+
   const sendData = () => {
     var config = {};
     const token = localStorage.getItem("TOKEN");
@@ -108,7 +99,7 @@ const Modal = ({ categoryType }) => {
         url: `${ApiWorkFlow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
         data: {
           PworkFlow_id: itemLiset[1],
-          team_id: selectFilter,
+          team_id: parseInt(selectFilter),
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -128,11 +119,10 @@ const Modal = ({ categoryType }) => {
       };
     }
     axios(config)
-      .then(function (res) {
-        console.log(res.data.data);
+      .then((res) => {
         toast.success(res.data.message);
-        setToggleModalContent(false);
-        setDataupdate(true);
+        setUpdateCounter(updateCounter + 1);
+        setSelectFilter("");
       })
       .catch(function (error) {
         console.log(error);
@@ -142,7 +132,7 @@ const Modal = ({ categoryType }) => {
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
         <MDBModalDialog
-          size={`${itemLiset[0] === "Team-assignment" && "lg"}`}
+          size={`${itemLiset[0] === "Team-assignment" && "xl"}`}
           centered={itemLiset[0] === "Team-assignment" ? false : true}
         >
           <MDBModalContent>
@@ -167,15 +157,14 @@ const Modal = ({ categoryType }) => {
             <MDBModalBody>
               {itemLiset[0] === "Team-assignment" && (
                 <>
-                  <div className="d-flex col-12 mb-4">
+                  <div className="d-flex col-6 mb-4">
                     <select
-                      onChange={(e) => SelectFil(e)}
+                      onChange={SelectFil}
                       className="form-select"
                       aria-label="Default select example"
-                      defaultValue={selectFilter}
                       value={selectFilter}
                     >
-                      <option value={"DEFAULT"} disabled="disabled" hidden>
+                      <option value={null} selected hidden>
                         جریان
                       </option>
                       {data &&
@@ -188,13 +177,13 @@ const Modal = ({ categoryType }) => {
                         ))}
                     </select>
                     <MDBBtn
-                      className="col-2 mx-2 rounded-3 "
-                      onClick={() => sendData()}
+                      className=" mx-2 rounded-3 "
+                      onClick={sendData}
                     >
                       افزودن
                     </MDBBtn>
                   </div>
-                  <Table data={itemLiset[2]} />
+                  <Table data={itemLiset[2]} updateCounter={updateCounter}/>
                 </>
               )}
               {itemLiset[0] === "add-flow" && (
@@ -246,9 +235,6 @@ const Modal = ({ categoryType }) => {
             </MDBModalBody>
             <MDBModalFooter>
               <>
-                {itemLiset[0] === "Team-assignment" && (
-                  <MDBBtn onClick={() => sendData()}> ثبت </MDBBtn>
-                )}
                 {itemLiset[0] === "add-flow" && (
                   <MDBBtn onClick={() => sendData()}> ثبت </MDBBtn>
                 )}
@@ -259,12 +245,14 @@ const Modal = ({ categoryType }) => {
                 )}
               </>
 
-              <MDBBtn
-                color="secondary"
-                onClick={() => setToggleModalContent(!toggleModalContent)}
-              >
-                انصراف
-              </MDBBtn>
+              {itemLiset[0] != "Team-assignment" && (
+                <MDBBtn
+                  color="secondary"
+                  onClick={() => setToggleModalContent(!toggleModalContent)}
+                >
+                  انصراف
+                </MDBBtn>
+              )}
             </MDBModalFooter>
           </MDBModalContent>
         </MDBModalDialog>

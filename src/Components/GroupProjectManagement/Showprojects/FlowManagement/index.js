@@ -32,8 +32,7 @@ const Flowmanagement = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [dataupdate,setDataupdate] = stateUpdate;
-  const [data, setData] = useState("");
+  const [updateCounter,setUpdateCounter] = useState(0)
   const { groupId } = useParams();
   const { projectId } = useParams();
   const { catType } = useParams();
@@ -61,7 +60,7 @@ const Flowmanagement = () => {
                 ],
               ]}
             />
-            <Modal categoryType={catType} />
+            <Modal updateCounter={updateCounter} setUpdateCounter={setUpdateCounter}/>
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {
@@ -72,7 +71,7 @@ const Flowmanagement = () => {
               + افزودن جریان
             </MDBBtn>
             <div className="pt-4">
-              <Table/>
+              <Table updateCounter={updateCounter}/>
             </div>
           </div>
         </div>

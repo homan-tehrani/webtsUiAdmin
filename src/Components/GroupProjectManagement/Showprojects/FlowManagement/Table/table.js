@@ -13,7 +13,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { useParams } from "react-router-dom";
 
-const Table = () => {
+const Table = ({updateCounter}) => {
   const { stateModalContent, stateItemLiset, stateModalUser } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
@@ -24,6 +24,7 @@ const Table = () => {
 
 
   useEffect(() => {
+    console.log(updateCounter)
     const token = localStorage.getItem("TOKEN");
     var config = {
       method: "get",
@@ -37,7 +38,7 @@ const Table = () => {
       .catch(function (error) {
         toast.error(error.response?.data?.message);
       });
-  }, []);
+  }, [updateCounter]);
 
 
   if (!data) {
