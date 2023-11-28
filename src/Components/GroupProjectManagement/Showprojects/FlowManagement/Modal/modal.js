@@ -20,9 +20,6 @@ import { useParams } from "react-router-dom";
 import Table from "./Table/table";
 
 const Modal = ({ categoryType }) => {
-  const { id } = useParams();
-  
-  
   const token = localStorage.getItem("TOKEN");
   const {
     stateDataForm,
@@ -32,7 +29,7 @@ const Modal = ({ categoryType }) => {
     stateSingleDataContent,
     stateUpdate,
   } = useCountState();
-  const [workFlow , setWorkFlow] = useState('')
+  const [workFlow, setWorkFlow] = useState("");
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [dataupdate, setDataupdate] = stateUpdate;
@@ -41,30 +38,15 @@ const Modal = ({ categoryType }) => {
   const [whight, setWhight] = useState("");
   const [data, setData] = useState("");
 
-
+  const { catType } = useParams();
+  const { projectId } = useParams();
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
 
-    if (
-      !isNaN(categoryType) &&
-      categoryType !== null &&
-      categoryType !== undefined
-    ) {
-      setWorkFlow(categoryType)
-    } else {
-      // در اینجا مقدار دلخواه یا پیش‌فرض را تعیین کنید، مثلا یک عدد خاص یا null
-      setWorkFlow (null);
-    }
-   
-  }, []);
-  useEffect(() => {
-    const token = localStorage.getItem("TOKEN");
-
-   
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${workFlow}&isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${catType}&isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -112,9 +94,9 @@ const Modal = ({ categoryType }) => {
         method: "post",
         url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/addProjectWorkFlow/`,
         data: {
-          project_id: id,
-          workFlow_id: selectFilter,
-          weight: whight,
+          project_id: parseInt(projectId),
+          workFlow_id: parseInt(selectFilter),
+          weight: parseInt(whight),
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -159,9 +141,16 @@ const Modal = ({ categoryType }) => {
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
-        <MDBModalDialog size="lg">
+        <MDBModalDialog
+          size={`${itemLiset[0] === "Team-assignment" && "lg"}`}
+          centered={itemLiset[0] === "Team-assignment" ? false : true}
+        >
           <MDBModalContent>
-            <MDBModalHeader>
+            <MDBModalHeader
+              className={`${
+                itemLiset[0] === "delete" ? "bg-danger" : "bg-primary"
+              }`}
+            >
               <MDBModalTitle>
                 {itemLiset[0] === "Team-assignment"
                   ? " مدیریت تیم"
@@ -177,7 +166,7 @@ const Modal = ({ categoryType }) => {
             </MDBModalHeader>
             <MDBModalBody>
               {itemLiset[0] === "Team-assignment" && (
-                <div className="">
+                <>
                   <div className="d-flex col-12 mb-4">
                     <select
                       onChange={(e) => SelectFil(e)}
@@ -186,7 +175,7 @@ const Modal = ({ categoryType }) => {
                       defaultValue={selectFilter}
                       value={selectFilter}
                     >
-                      <option value={"DEFAULT"} disabled="disabled">
+                      <option value={"DEFAULT"} disabled="disabled" hidden>
                         جریان
                       </option>
                       {data &&
@@ -205,21 +194,19 @@ const Modal = ({ categoryType }) => {
                       افزودن
                     </MDBBtn>
                   </div>
-
                   <Table data={itemLiset[2]} />
-                </div>
+                </>
               )}
               {itemLiset[0] === "add-flow" && (
                 <div className="pt-3">
                   <select
                     onChange={(e) => SelectFil(e)}
-                    // id={id}
-                    className="form-select mb-3 p-3"
+                    className="form-select mb-3"
                     aria-label="Default select example"
                     defaultValue={selectFilter}
                     value={selectFilter}
                   >
-                    <option value={"DEFAULT"} disabled="disabled">
+                    <option value={"DEFAULT"} disabled="disabled" hidden>
                       جریان
                     </option>
                     {optionFlow &&
@@ -229,6 +216,7 @@ const Modal = ({ categoryType }) => {
                             key={index}
                             value={item.id}
                             disabled="disabled"
+                            className="bg-secondary text-dark"
                           >
                             {item.name}
                           </option>
@@ -243,10 +231,7 @@ const Modal = ({ categoryType }) => {
                         </>
                       ))}
                   </select>
-                  {/* <small className={"error_message"}>{messageError.selectFilter ? messageError.selectFilter : ''}</small> */}
-
                   <MDBInput
-                    className="p-3 mb-3"
                     onChange={(e) => setWhight(e.target.value)}
                     value={whight}
                     label="وزن"
@@ -256,19 +241,11 @@ const Modal = ({ categoryType }) => {
                 </div>
               )}
               {itemLiset[0] === "delete" && (
-                <div className=" m-4">
-                  <span>آیا از حذف کردن درخواست مطمعن هستید ؟</span>
-                </div>
+                <span>آیا از حذف کردن این جریان مطمعن هستید ؟</span>
               )}
             </MDBModalBody>
             <MDBModalFooter>
               <>
-                {/* <MDBBtn className="bg-info" onClick={() => sendData()}>
-                  {itemLiset[0] === "Team-assignment" && <> ثبت</>}
-                  {itemLiset[0] === "delete" && <>بله حذف کن</>}
-                  {itemLiset[0] === "add-flow" && <>ثبت</>}
-                </MDBBtn> */}
-
                 {itemLiset[0] === "Team-assignment" && (
                   <MDBBtn onClick={() => sendData()}> ثبت </MDBBtn>
                 )}
@@ -277,7 +254,7 @@ const Modal = ({ categoryType }) => {
                 )}
                 {itemLiset[0] === "delete" && (
                   <MDBBtn className="bg-danger" onClick={() => sendData()}>
-                    بله حذف کن{" "}
+                    حذف
                   </MDBBtn>
                 )}
               </>

@@ -34,7 +34,7 @@ import TeamManagement from './TeamManagement/Pages/TeamManager';
 import FlowGroupManagement from './FlowGroupManagement/Pages/FlowGroupManager.js';
 import GFlowManagment from "./FlowGroupManagement/Pages/GFlowManagement"
 import FinancialReport from './GroupProjectManagement/FinancialReaport/index.js';
-
+import MainPage from './MainPage/MainPage';
 
 const Main = () => {
     return (
@@ -43,12 +43,12 @@ const Main = () => {
                 <div className={"page__admin"}>
                     <MDBContainer fluid>
                         <Routes>
-                            <Route path="/" element={<FinancialManagment/>}/>
+                            <Route path="/" element={<MainPage/>}/>
                             <Route path="/admin/group-project-management" element={<Groupprojectmanagement/>}/>
                             <Route path="/admin/group-project-management/financial-management/:id" element={<Financialmanagement/>}/>
                             <Route path="/admin/group-project-management/financial-report/:id" element={<FinancialReport/>}/>
                             <Route path="/admin/group-project-management/project/:id" element={<ShowProject/>}/>
-                            <Route path="/admin/group-project-management/project/flow-management/:id" element={<Flowmanagement/>}/>
+                            <Route path="/admin/group-project-management/project/:groupId/flow-management/:projectId/:catType" element={<Flowmanagement/>}/>
                             <Route path="/admin/financial-management" element={<FinancialManagment/>}/>
                             <Route path="/admin/team-management" element={<TeamManagement/>}/>
                             <Route path="/admin/flow-group-management" element={<FlowGroupManagement/>}/>
