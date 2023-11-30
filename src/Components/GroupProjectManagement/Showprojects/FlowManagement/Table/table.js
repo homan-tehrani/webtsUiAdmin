@@ -1,4 +1,4 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import {
   MDBBtn,
   MDBIcon,
@@ -8,24 +8,38 @@ import {
   MDBSpinner,
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../../providers/CountProvider";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ApiWorkFlow } from "../../../../Api/Api";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { useParams } from "react-router-dom";
 
-const Table = ({ data }) => {
-  const {
-    stateDataForm,
-    stateModalContent,
-    stateItemLiset,
-    stateIdData,
-    stateSingleDataContent,
-    stateModalUser,
-  } = useCountState();
+const Table = ({updateCounter}) => {
+  const { stateModalContent, stateItemLiset, stateModalUser } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [toggleModalUser, setToggleModalUser] = stateModalUser;
-  const Operation = (id, status) => {
-    setItemLiset([id, status]);
-    setToggleModalUser(!toggleModalUser);
-  };
+  const [data, setData] = useState("");
+
+  const {projectId} = useParams()
+
+
+
+  useEffect(() => {
+    console.log(updateCounter)
+    const token = localStorage.getItem("TOKEN");
+    var config = {
+      method: "get",
+      url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/showProjectWorkFlow/?project_id=${projectId}`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config)
+      .then((res) => setData(res.data.data))
+      .catch(function (error) {
+        toast.error(error.response?.data?.message);
+      });
+  }, [updateCounter]);
+
 
   if (!data) {
     return (

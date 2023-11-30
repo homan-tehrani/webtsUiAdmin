@@ -14,7 +14,6 @@ import {
 
 const Table = ({data}) => {
   const { stateModalContent, stateItemLiset , stateIdProject } = useCountState();
-  // const { stateModalContent, stateItemLiset  } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [projectId,setProjctId] = stateIdProject
@@ -102,9 +101,9 @@ console.log(data)
                   <td>{item.modifiedAt}</td>
                   <td>
                     <Link
-                      to={`/admin/group-project-management/project/flow-management/${item.id}`}
+                      to={`/admin/group-project-management/project/${id}/flow-management/${item.id}/${item.categoryType}`}
                     >
-                      <MDBBtn onClick={() => setProjctId([id,item.categoryType])}> مدیریت جریان</MDBBtn>
+                      <MDBBtn> مدیریت جریان</MDBBtn>
                     </Link>
                     <MDBBtn
                       onClick={function (event) {

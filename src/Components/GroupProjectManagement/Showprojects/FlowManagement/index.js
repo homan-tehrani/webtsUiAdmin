@@ -32,31 +32,13 @@ const Flowmanagement = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [projectId, setProjectId] = stateIdProject;
-  const [dataupdate,setDataupdate] = stateUpdate;
-  const [data, setData] = useState("");
-  const { id } = useParams();
-  const project_id = parseInt(projectId[0]);
-  const categoryType = parseInt(projectId[1]);
+  const [updateCounter,setUpdateCounter] = useState(0)
+  const { groupId } = useParams();
+  const { projectId } = useParams();
+  const { catType } = useParams();
 
-  useEffect(() => {
-    const token = localStorage.getItem("TOKEN");
-    var config = {
-      method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/showProjectWorkFlow/?project_id=${id}`,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    axios(config)
-      .then(function (res) {
-        setData(res.data.data);
-      })
-      .catch(function (error) {
-        toast.error(error.response?.data?.message);
-      });
-  }, [dataupdate]);
-console.log(projectId)
+
+
   return (
     <>
       <div className={" row wrapper_page"}>
@@ -70,15 +52,15 @@ console.log(projectId)
                 ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
                 [
                   "پروژه ها",
-                  `/admin/group-project-management/project/${project_id}`,
+                  `/admin/group-project-management/project/${groupId}`,
                 ],
                 [
                   "مدیریت جریان  ",
-                  `/groupprojectmanagement/showproject/flowmanagement/${id}`,
+                  `/admin/group-project-management/project/${groupId}/flow-management/${projectId}/${catType}`,
                 ],
               ]}
             />
-            <Modal categoryType={categoryType} />
+            <Modal updateCounter={updateCounter} setUpdateCounter={setUpdateCounter}/>
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {
@@ -89,7 +71,7 @@ console.log(projectId)
               + افزودن جریان
             </MDBBtn>
             <div className="pt-4">
-              <Table data={data} />
+              <Table updateCounter={updateCounter}/>
             </div>
           </div>
         </div>

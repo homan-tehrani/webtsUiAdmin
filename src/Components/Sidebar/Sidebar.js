@@ -9,6 +9,7 @@ import {
   TbUserCode,
   TbUserCircle,
   TbArrowBarRight,
+  TbHome,
 } from "react-icons/tb";
 
 const Sidebar = () => {
@@ -38,10 +39,16 @@ const Sidebar = () => {
         "part__sidebar_items d-flex align-items-start flex-column px-2"
       }
     >
-      <div className={"wrapper__logo_side mb-4 d-flex mx-auto mt-4"} >
-        <img src={logo} alt="Logo" style={{width:"150px"}}/>
+      <div className={"wrapper__logo_side mb-4 d-flex mx-auto mt-4"}>
+        <img src={logo} alt="Logo" style={{ width: "150px" }} />
       </div>
       <ul className={"d-flex flex-column warpper__link_side w-100 pr-0"}>
+        <Link to={"/"} className="rounded">
+          <div className="d-flex align-items-center px-2 text-white">
+            <TbHome />
+            <span>صفحه اصلی</span>
+          </div>
+        </Link>
         <Link to={"/admin/financial-management"} className="rounded">
           <div className="d-flex align-items-center px-2 text-white">
             <TbCoins />
