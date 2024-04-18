@@ -49,7 +49,7 @@ const TaskList = (props) => {
             <MDBTableHead className="wrapper__thead">
               <tr>
                 <th>#</th>
-                <th scope="col">نام گروه تسک</th>
+                <th scope="col">نام  تسک</th>
                 <th scope="col">dayDefault</th>
                 <th scope="col">functionName</th>
                 <th scope="col">workFlowName</th>
