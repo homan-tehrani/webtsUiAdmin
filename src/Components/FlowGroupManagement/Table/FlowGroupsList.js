@@ -98,6 +98,12 @@ const FlowGroupsList = () => {
                         >
                           <MDBBtn>مدیریت جریان</MDBBtn>
                         </Link>
+                        <Link
+                          className="text-white"
+                          to={`/admin/flow-group-management/task-management/${item.id}&${item.name}`}
+                        >
+                          <MDBBtn>مدیریت تسک</MDBBtn>
+                        </Link>
                         <MDBBtn
                           onClick={function (e) {
                             setFlowGroup(item);

@@ -20,7 +20,7 @@ const MainPage = () => {
       },
     };
     axios(config).catch((error) => {
-      if (error.response.status == 401) {
+      if (error.response?.status == 401) {
         toast.error(error.response.data);
         navigate("/Login");
       }
