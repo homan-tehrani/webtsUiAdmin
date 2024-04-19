@@ -11,9 +11,7 @@ const TaskFlowGroupManager = () => {
   const [showAddTeamModal, setShowAddTeamModal] = useState(false);
   const addTeamToggleShow = () => setShowAddTeamModal(!showAddTeamModal);
   const { id } = useParams();
-    const [number, name] = id.split("&");
-    console.log('22', number)
-
+  const [number, name] = id.split("&");
   return (
     <div className="row wrapper_page">
       <div className="col-xl-2 col-lg-3 col-md-12 col-sm-12 pr-0 pl-0">
@@ -25,7 +23,8 @@ const TaskFlowGroupManager = () => {
           <Breadcrumbs
             Breadcrumb={[
               ["مدیریت گروه جریانی", "/admin/flow-group-management"],
-              [" مدیریت تسک ", "/admin/flow-group-management/"],
+              ["مدیریت جریان", "/admin/flow-group-management"],
+              [" مدیریت تسک ", `/admin/flow-group-management/flow-management/task-management/${number}&${name}`],
             ]}
           />
           <MDBBtn

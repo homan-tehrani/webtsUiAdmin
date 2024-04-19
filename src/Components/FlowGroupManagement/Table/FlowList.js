@@ -9,11 +9,12 @@ import {
   MDBBtn,
   MDBSpinner,
 } from "mdb-react-ui-kit";
+import { Link } from "react-router-dom";
 import RemoveFlowModal from "../Modal/RemoveFlowModal";
 import { useParams } from "react-router-dom";
 import EditFlowModal from "../Modal/EditFlowModal";
 
-const FlowList = () => {
+const FlowList = (props) => {
   const token = localStorage.getItem("TOKEN");
   const [list, setList] = useState("");
   const { id } = useParams();
@@ -36,7 +37,6 @@ const FlowList = () => {
     axios(config).then((res) => {
       setList(res.data.data);
     });
-    console.log("edit", edited);
   }, [edited]);
 
   if (!list) {
@@ -93,7 +93,15 @@ const FlowList = () => {
                           </div>
                         )}
                       </td>
+
+                     
                       <td>
+                         <Link
+                          className="text-white"
+                          to={`/admin/flow-group-management/flow-management/task-management/${item.id}&${item.name}`}
+                        >
+                          <MDBBtn>مدیریت تسک</MDBBtn>
+                        </Link>
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);

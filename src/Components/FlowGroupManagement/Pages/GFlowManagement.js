@@ -4,11 +4,13 @@ import Sidebar from "../../Sidebar/Sidebar";
 import FlowGroupsList from "../Table/FlowList";
 import { MDBBtn } from "mdb-react-ui-kit";
 import AddFlowModal from "../Modal/AddFlowModal";
+import { useParams } from "react-router-dom";
 
 const FlowGroupManager = () => {
   document.title = "مدیریت گروه جریانی";
   const [showAddTeamModal, setShowAddTeamModal] = useState(false);
   const addTeamToggleShow = () => setShowAddTeamModal(!showAddTeamModal);
+  const { id } = useParams();
 
   return (
     <div className="row wrapper_page">
@@ -21,7 +23,7 @@ const FlowGroupManager = () => {
           <Breadcrumbs
             Breadcrumb={[
               ["مدیریت گروه جریانی", "/admin/flow-group-management"],
-              ["مدیریت  جریان", "/admin/flow-group-management"],
+              ["مدیریت  جریان", `/admin/flow-group-management/flow-management/${id}`],
             ]}
           />
           <MDBBtn
@@ -30,14 +32,16 @@ const FlowGroupManager = () => {
           >
             + افزودن جریان
           </MDBBtn>
-          <FlowGroupsList />
+          <FlowGroupsList pageId={id} />
         </div>
       </div>
-      {showAddTeamModal && <AddFlowModal
-        showModal={showAddTeamModal}
-        setShowModal={setShowAddTeamModal}
-        toggleShow={addTeamToggleShow}
-      />}
+      {showAddTeamModal && (
+        <AddFlowModal
+          showModal={showAddTeamModal}
+          setShowModal={setShowAddTeamModal}
+          toggleShow={addTeamToggleShow}
+        />
+      )}
     </div>
   );
 };
