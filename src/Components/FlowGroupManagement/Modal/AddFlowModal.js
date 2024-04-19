@@ -24,30 +24,12 @@ const AddFlowModal = ({ toggleShow, showModal, setShowModal }) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
 
-  // useEffect(() => {
-  //   var config = {
-  //     method: "get",
-  //     url: `${workflow}`,
-  //     headers: {
-  //       Authorization: `Bearer ${token}`,
-  //     },
-  //   };
-  //   axios(config)
-  //     .then(function (res) {
-  //       // setFlowOptions(res.data.data);
-  //     })
-  //     .catch(function (error) {
-  //       console.log(error);
-  //     });
-  // }, []);
-
   const submitHandler = () => {
     setData({ name: "", weight: "", logo: "" });
     console.log(data);
     var config = {
       method: "put",
       url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/editWorkFlow/`,
-      // url:"https://workflow.sirafgroup.com/v1/WorkFlow/Project_workFlow/Project_workFlowApi/editWorkFlow/",
       data: {
         name: data.name,
         weight: data.weight,

@@ -54,7 +54,7 @@ const Main = () => {
                             <Route path="/admin/team-management" element={<TeamManagement/>}/>
                             <Route path="/admin/flow-group-management" element={<FlowGroupManagement/>}/>
                             <Route path="/admin/flow-group-management/flow-management/:id" element={<GFlowManagment/>}/>
-                            <Route path="/admin/flow-group-management/task-management/:id" element={<TaskFlowGroupManager/>}/>
+                            <Route path="/admin/flow-group-management/flow-management/task-management/:id" element={<TaskFlowGroupManager/>}/>
                             <Route path="/user/profile" element={<Profile/>}/>
                             <Route path="/Login" element={<Login/>}/>
                         </Routes>
