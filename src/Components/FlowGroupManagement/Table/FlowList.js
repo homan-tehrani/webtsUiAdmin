@@ -102,6 +102,12 @@ const FlowList = (props) => {
                         >
                           <MDBBtn>مدیریت تسک</MDBBtn>
                         </Link>
+                         <Link
+                          className="text-white"
+                          to={`/admin/flow-group-management/flow-management/add-User/${item.id}`}
+                        >
+                          <MDBBtn>مدیریت کاربران</MDBBtn>
+                        </Link>
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);

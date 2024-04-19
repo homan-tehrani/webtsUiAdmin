@@ -66,28 +66,6 @@ const TaskList = (props) => {
                       <td>{item.dayDefault}</td>
                       <td>{item.functionName}</td>
                       <td>{item.workFlow.name}</td>
-                      {/* <td className="d-flex justify-content-center">
-                        <img
-                          style={{ width: "45px", height: "45px" }}
-                          className="rounded-circle p-1 border"
-                          src={item.logoImage}
-                        />
-                      </td> */}
-                      {/* <td>
-                        {item.status == 0 ? (
-                          <div className="badge badge-danger rounded-pill p-2">
-                            غیرفعال
-                          </div>
-                        ) : item.status == 1 ? (
-                          <div className="badge badge-success rounded-pill p-2">
-                            فعال
-                          </div>
-                        ) : (
-                          <div className="badge badge-secondary  rounded-pill p-2">
-                            نامشخص
-                          </div>
-                        )}
-                      </td> */}
                       <td>
                         <MDBBtn
                           onClick={function (e) {

@@ -34,6 +34,7 @@ import TeamManagement from './TeamManagement/Pages/TeamManager';
 import FlowGroupManagement from './FlowGroupManagement/Pages/FlowGroupManager.js';
 import GFlowManagment from "./FlowGroupManagement/Pages/GFlowManagement"
 import TaskFlowGroupManager from './FlowGroupManagement/Pages/taskFlowGroupManagment.js';
+import AddUserFlow from './FlowGroupManagement/Pages/addUserFlow.js';
 import FinancialReport from './GroupProjectManagement/FinancialReaport/index.js';
 import MainPage from './MainPage/MainPage';
 
@@ -55,6 +56,7 @@ const Main = () => {
                             <Route path="/admin/flow-group-management" element={<FlowGroupManagement/>}/>
                             <Route path="/admin/flow-group-management/flow-management/:id" element={<GFlowManagment/>}/>
                             <Route path="/admin/flow-group-management/flow-management/task-management/:id" element={<TaskFlowGroupManager/>}/>
+                            <Route path="/admin/flow-group-management/flow-management/add-User/:id" element={<AddUserFlow/>}/>
                             <Route path="/user/profile" element={<Profile/>}/>
                             <Route path="/Login" element={<Login/>}/>
                         </Routes>
