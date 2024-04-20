@@ -9,16 +9,20 @@ import {
   MDBBtn,
   MDBSpinner,
 } from "mdb-react-ui-kit";
-import RemoveFlowModal from "../Modal/RemoveFlowModal";
-import { useParams } from "react-router-dom";
-import EditFlowModal from "../Modal/EditFlowModal";
+import DeleteTask from "../Modal/DeleeteTask";
 import EditTask from "../Modal/EditTask";
+import  { useCountState } from '../../../providers/CountProvider'
+
 const TaskList = (props) => {
+  const { stateLoad } = useCountState()
+  const [load, setLoad] = stateLoad 
   const token = localStorage.getItem("TOKEN");
   const [list, setList] = useState("");
   const [flow, setFlow] = useState("");
   const [edited, setEdited] = useState(false);
   const [showFlowModal, setShowFlowModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const deletetoggleShow = () => setShowDeleteModal(!showDeleteModal);
   const flowToggleShow = () => setShowFlowModal(!showFlowModal);
   useEffect(() => {
     var config = {
@@ -31,7 +35,7 @@ const TaskList = (props) => {
     axios(config).then((res) => {
       setList(res.data.data);
     });
-  }, [edited]);
+  }, [load]);
   if (!list) {
     return (
       <MDBBtn disabled className="d-flex mt-4 bg-info text-black">
@@ -49,10 +53,11 @@ const TaskList = (props) => {
             <MDBTableHead className="wrapper__thead">
               <tr>
                 <th>#</th>
-                <th scope="col">نام  تسک</th>
+                <th scope="col">نام تسک</th>
                 <th scope="col">dayDefault</th>
                 <th scope="col">functionName</th>
                 <th scope="col">workFlowName</th>
+                <th scope="col">حذف</th>
                 <th scope="col">عملیات</th>
               </tr>
             </MDBTableHead>
@@ -66,33 +71,23 @@ const TaskList = (props) => {
                       <td>{item.dayDefault}</td>
                       <td>{item.functionName}</td>
                       <td>{item.workFlow.name}</td>
-                      {/* <td className="d-flex justify-content-center">
-                        <img
-                          style={{ width: "45px", height: "45px" }}
-                          className="rounded-circle p-1 border"
-                          src={item.logoImage}
-                        />
-                      </td> */}
-                      {/* <td>
-                        {item.status == 0 ? (
-                          <div className="badge badge-danger rounded-pill p-2">
-                            غیرفعال
-                          </div>
-                        ) : item.status == 1 ? (
-                          <div className="badge badge-success rounded-pill p-2">
-                            فعال
-                          </div>
-                        ) : (
-                          <div className="badge badge-secondary  rounded-pill p-2">
-                            نامشخص
-                          </div>
-                        )}
-                      </td> */}
                       <td>
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);
-                            setEdited(false);
+                            // setEdited(false);
+                            deletetoggleShow();
+                          }}
+                          color="danger"
+                        >
+                          حذف
+                        </MDBBtn>
+                      </td>
+                      <td>
+                        <MDBBtn
+                          onClick={function (e) {
+                            setFlow(item);
+                            // setEdited(false);
                             flowToggleShow();
                           }}
                         >
@@ -117,7 +112,16 @@ const TaskList = (props) => {
           setShowModal={setShowFlowModal}
           toggleShow={flowToggleShow}
           flow={flow}
-          setEdited={setEdited}
+          // setEdited={setEdited}
+        />
+      )}
+      {showDeleteModal && (
+        <DeleteTask
+          showModal={showDeleteModal}
+          setShowModal={setShowDeleteModal}
+          toggleShow={deletetoggleShow}
+          flow={flow}
+          // setEdited={setEdited}
         />
       )}
     </>

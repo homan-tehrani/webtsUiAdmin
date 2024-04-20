@@ -39,8 +39,10 @@ const CountProvider = ({children}) => {
     const [statusPage, setStatusPage] = useState(['content_category', 'add'])
     const [projectId,setProjectId] = useState("")
     const [dataupdate,setDataupdate] = useState(false)
+    const [load,setLoad] = useState(false)
     return (
         <CountContext.Provider value={{
+            stateLoad: [load, setLoad],
             stateModal: [toggleModal, setToggleModal],
             stateModalContent: [toggleModalContent, setToggleModalContent],
             stateModalUser: [toggleModalUser, setToggleModalUser],
