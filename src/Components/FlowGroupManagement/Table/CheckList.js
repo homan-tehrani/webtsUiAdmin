@@ -52,7 +52,7 @@ const CheckList = (props) => {
             <MDBTableHead className="wrapper__thead">
               <tr>
                 <th>#</th>
-                <th scope="col">نام  تسک</th>
+                <th scope="col">نام  گروه</th>
                 <th scope="col">workFlow_id</th>
                 <th scope="col">حذف</th>
                 <th scope="col">عملیات</th>
