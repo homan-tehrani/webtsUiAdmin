@@ -94,15 +94,20 @@ const FlowList = (props) => {
                         )}
                       </td>
 
-                     
                       <td>
-                         <Link
+                        <Link
                           className="text-white"
                           to={`/admin/flow-group-management/flow-management/task-management/${item.id}&${item.name}`}
                         >
                           <MDBBtn>مدیریت تسک</MDBBtn>
                         </Link>
-                         <Link
+                        <Link
+                          className="text-white mx-1"
+                          to={`/admin/flow-group-management/flow-management/Check-List/${item.id}`}
+                        >
+                          <MDBBtn> چک لیست ها </MDBBtn>
+                        </Link>
+                        <Link
                           className="text-white"
                           to={`/admin/flow-group-management/flow-management/add-User/${item.id}`}
                         >

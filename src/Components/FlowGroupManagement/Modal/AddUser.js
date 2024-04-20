@@ -17,27 +17,16 @@ import axios from "axios";
 import { toast } from "react-toastify";
 const AddUser = ({ toggleShow, showModal, setShowModal , workflow_id}) => {
   const token = localStorage.getItem("TOKEN");
-  const [data, setData] = useState({
-    name: "",
-    dayDefault: "",
-    functionName: "",
-  });
   const [list, setList] = useState("");
   const [fildid, setFildid] = useState([]);
   const [dataForm, setDataForm] = useState([]);
 
-console.log(dataForm)
-  const changeHandler = (e) => {
-    setData({ ...data, [e.target.name]: e.target.value });
-  };
   const submitHandler = () => {
-    setData({ name: "", dayDefault: "", functionName: "" });
-    console.log(data);
     var config = {
       method: "post",
       url: `${ApiSupervisor}v1/task/userTaskApi/assignUserToTask/`,
       data: {
-        user_id: data.name,
+        user_id: dataForm.fieldTypeId ,
         workFlow_id: workflow_id ,
       },
       headers: {
@@ -62,7 +51,10 @@ console.log(dataForm)
     };
     axios(config).then((res) => {
       setList(res.data.data);
-      setDataForm(res.data.data[0].id);
+      setDataForm({
+        ...dataForm,
+        fieldTypeId : res.data.data[0].id,
+      });
     });
   }, []);
   function handleChange(evt) {

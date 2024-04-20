@@ -15,7 +15,11 @@ import {
   import { ApiSupervisor } from "../../Api/Api";
   import axios from "axios";
   import { toast } from "react-toastify";
+  import  { useCountState } from '../../../providers/CountProvider'
+
   const AddTask = ({ toggleShow, showModal, setShowModal , workFlow_id ,workFlowName }) => {
+    const { stateLoad } = useCountState()
+    const [load, setLoad] = stateLoad 
     const token = localStorage.getItem("TOKEN");
     const [data, setData] = useState({ name: "", dayDefault: "", functionName: "" });
     const changeHandler = (e) => {
@@ -41,6 +45,7 @@ import {
       };
       axios(config)
         .then((res) => {toast.success(res.data.message)
+          setLoad(!load)
         })
         
         .catch((error) => toast.error("خطا در افزودن  جریان"));

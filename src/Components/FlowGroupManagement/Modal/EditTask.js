@@ -16,9 +16,11 @@ import { ApiSupervisor } from "../../Api/Api";
 import axios from "axios";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import  { useCountState } from '../../../providers/CountProvider'
 
-
-const EditTask = ({ toggleShow, showModal, setShowModal, flow, setEdited }) => {
+const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
+  const { stateLoad } = useCountState()
+  const [load, setLoad] = stateLoad 
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
   const [data, setData] = useState({
@@ -51,8 +53,7 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow, setEdited }) => {
 
     axios(config).then((res) => {
         {toast.success(res.data.message)}
-      console.log(config.body);
-      setEdited(true);
+      setLoad(!load);
       toggleShow();
     });
   };
@@ -183,5 +184,4 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow, setEdited }) => {
     </>
   );
 };
-
 export default EditTask;
