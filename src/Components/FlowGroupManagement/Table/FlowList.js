@@ -103,7 +103,7 @@ const FlowList = (props) => {
                         </Link>
                         <Link
                           className="text-white mx-1"
-                          to={`/admin/flow-group-management/flow-management/Check-List/${item.id}`}
+                          to={`/admin/flow-group-management/flow-management/Check-List/${item.id}&${item.name}`}
                         >
                           <MDBBtn> چک لیست ها </MDBBtn>
                         </Link>

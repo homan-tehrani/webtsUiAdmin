@@ -3,7 +3,6 @@ import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import Sidebar from "../../Sidebar/Sidebar";
 import { MDBBtn } from "mdb-react-ui-kit";
 import { useParams } from "react-router-dom";
-import AddTask from "../Modal/AddTask";
 import AddUser from "../Modal/AddUser"
 
 const AddUserFlow  = () => {

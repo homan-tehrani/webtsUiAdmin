@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import Sidebar from "../../Sidebar/Sidebar";
-import TaskList from "../Table/TaskList";
+import TaskList from "../Table/task/TaskList";
 import { MDBBtn } from "mdb-react-ui-kit";
 import { useParams } from "react-router-dom";
-import AddTask from "../Modal/AddTask";
+import AddTask from "../Modal/Task/AddTask";
 
 const TaskFlowGroupManager = () => {
   document.title = "مدیریت  تسک ها";

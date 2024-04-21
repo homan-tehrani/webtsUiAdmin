@@ -10,20 +10,18 @@ import {
   MDBInput,
 } from "mdb-react-ui-kit";
 import { useState, useEffect } from "react";
-import { ApiSupervisor } from "../../Api/Api";
+import { ApiSupervisor } from "../../../Api/Api";
 import axios from "axios";
 
 import { toast } from "react-toastify";
 
-import  { useCountState } from '../../../providers/CountProvider'
+import  { useCountState } from '../../../../providers/CountProvider'
 
-const AddCheckList = ({ toggleShow, showModal, setShowModal, workflow_id }) => {
+const AddCheckList = ({ toggleShow, showModal, setShowModal, workflow_id , workFlowName}) => {
 
   const token = localStorage.getItem("TOKEN");
   const [data, setData] = useState({
     name: "",
-    dayDefault: "",
-    functionName: "",
   });
     const { stateLoad } = useCountState()
   const [load, setLoad] = stateLoad 
@@ -33,6 +31,7 @@ const AddCheckList = ({ toggleShow, showModal, setShowModal, workflow_id }) => {
       url: `${ApiSupervisor}v1/checkList/checkListApi/addChecklist/`,
       data: {
         name: data.name,
+        workFlowName: workFlowName ,
         workFlow_id: workflow_id,
       },
       headers: {
@@ -57,7 +56,7 @@ const AddCheckList = ({ toggleShow, showModal, setShowModal, workflow_id }) => {
       <MDBModalDialog centered>
         <MDBModalContent>
           <MDBModalHeader className="bg-primary">
-            <MDBModalTitle>افزودن کاربر</MDBModalTitle>
+            <MDBModalTitle>افزودن گروه</MDBModalTitle>
             <MDBBtn
               className="btn-close btn-close-white"
               color="none"

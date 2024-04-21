@@ -12,15 +12,15 @@ import {
   MDBRow,
   MDBCol,
 } from "mdb-react-ui-kit";
-import { ApiSupervisor } from "../../Api/Api";
+import { ApiSupervisor } from "../../../Api/Api";
 import axios from "axios";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import  { useCountState } from '../../../providers/CountProvider'
+import { useCountState } from "../../../../providers/CountProvider";
 
 const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
-  const { stateLoad } = useCountState()
-  const [load, setLoad] = stateLoad 
+  const { stateLoad } = useCountState();
+  const [load, setLoad] = stateLoad;
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
   const [data, setData] = useState({
@@ -28,7 +28,6 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
     dayDefault: flow.dayDefault,
     functionName: flow.functionName,
   });
-  console.log(flow);
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
@@ -41,8 +40,8 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
         name: data.name,
         functionName: data.functionName,
         dayDefault: parseInt(data.dayDefault),
-        workFlowName: flow.workFlow.name ,
-        workFlow_id: flow.workFlow.id ,
+        workFlowName: flow.workFlow.name,
+        workFlow_id: flow.workFlow.id,
       },
       headers: {
         "Content-Type": "application/json",
@@ -52,7 +51,9 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
     };
 
     axios(config).then((res) => {
-        {toast.success(res.data.message)}
+      {
+        toast.success(res.data.message);
+      }
       setLoad(!load);
       toggleShow();
     });

@@ -3,13 +3,14 @@ import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import Sidebar from "../../Sidebar/Sidebar";
 import { MDBBtn } from "mdb-react-ui-kit";
 import { useParams } from "react-router-dom";
-import CheckList from "../Table/CheckList";
-import AddCheckList from "../Modal/AddCheckList";
+import CheckList from "../Table/checklist/CheckList";
+import AddCheckList from "../Modal/CheckList/AddCheckList";
 const CheckListManagement  = () => {
   document.title = "مدیریت چک لیست ها";
   const [showAddTeamModal, setShowAddTeamModal] = useState(false);
   const addTeamToggleShow = () => setShowAddTeamModal(!showAddTeamModal);
   const { id } = useParams();
+  const [number, name] = id.split("&");
   return (
     <div className="row wrapper_page">
       <div className="col-xl-2 col-lg-3 col-md-12 col-sm-12 pr-0 pl-0">
@@ -21,7 +22,7 @@ const CheckListManagement  = () => {
             Breadcrumb={[
               ["مدیریت گروه جریانی", "/admin/flow-group-management"],
               ["مدیریت جریان", "/admin/flow-group-management"],
-              ["مدیریت چک لیست ها", `/admin/flow-group-management/flow-management/Check-List/${id}`],
+              ["مدیریت چک لیست ها", `/admin/flow-group-management/flow-management/Check-List/${number}&${name}`],
             ]}
           />
           <MDBBtn
@@ -30,11 +31,12 @@ const CheckListManagement  = () => {
           >
             + افزودن گروه
           </MDBBtn>
-          <CheckList workFlow={id}/>
+          <CheckList workFlow={number} />
         </div>
       </div>
       {showAddTeamModal && <AddCheckList
-        workflow_id={id}
+        workflow_id={number}
+        workFlowName={name}
         showModal={showAddTeamModal}
         setShowModal={setShowAddTeamModal}
         toggleShow={addTeamToggleShow}
