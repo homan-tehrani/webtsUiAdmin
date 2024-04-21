@@ -8,21 +8,25 @@ import {
   MDBModalBody,
   MDBModalFooter,
   MDBInput,
+  MDBFile,
+  MDBRow,
+  MDBCol,
 } from "mdb-react-ui-kit";
-import { ApiSupervisor } from "../../Api/Api";
+import { ApiSupervisor } from "../../../Api/Api";
 import axios from "axios";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { useCountState } from "../../../providers/CountProvider";
+import  { useCountState } from '../../../../providers/CountProvider'
 
-const EditCheckList = ({ toggleShow, showModal, setShowModal, flow }) => {
+const EditCheckListItem = ({ toggleShow, showModal, setShowModal, flow }) => {
   const { stateLoad } = useCountState()
   const [load, setLoad] = stateLoad 
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
   const [data, setData] = useState({
     name: flow.name,
-    id: flow._id,
+    content_id: flow.content_id,
+    functionName: flow.functionName,
   });
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
@@ -30,19 +34,22 @@ const EditCheckList = ({ toggleShow, showModal, setShowModal, flow }) => {
   const submitEdit = () => {
     var config = {
       method: "put",
-      url: `${ApiSupervisor}v1/checkList/checkListApi/editCheckList/`,
+      url: `${ApiSupervisor}v1/checkList/checkListApi/editCheckListItem/`,
       data: {
-        id: flow._id,
+        id: flow.id,
+        type: 0 ,
         name: data.name,
+        content_id: data.content_id,
       },
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
     };
+
     axios(config).then((res) => {
         {toast.success(res.data.message)}
-        setLoad(!load);
+      setLoad(!load);
       toggleShow();
     });
   };
@@ -54,7 +61,7 @@ const EditCheckList = ({ toggleShow, showModal, setShowModal, flow }) => {
           <MDBModalContent>
             <MDBModalHeader className={editClicked ? "bg-white" : "bg-primary"}>
               <MDBModalTitle className={editClicked && "text-secondary"}>
-                مشاهده اطلاعات گروه{" "}
+                مشاهده اطلاعات آیتم چک لیست
               </MDBModalTitle>
               {editClicked && (
                 <MDBBtn
@@ -75,10 +82,19 @@ const EditCheckList = ({ toggleShow, showModal, setShowModal, flow }) => {
             <MDBModalBody>
               <MDBInput
                 disabled={editClicked}
-                label="نام  گروه"
+                label="نام آیتم"
                 value={data.name}
                 type="text"
                 name="name"
+                onChange={changeHandler}
+                className="mb-3"
+              />
+              <MDBInput
+                disabled={editClicked}
+                label="content_id"
+                value={data.content_id}
+                type="number"
+                name="content_id"
                 onChange={changeHandler}
                 className="mb-3"
               />
@@ -105,5 +121,4 @@ const EditCheckList = ({ toggleShow, showModal, setShowModal, flow }) => {
     </>
   );
 };
-
-export default EditCheckList;
+export default EditCheckListItem;

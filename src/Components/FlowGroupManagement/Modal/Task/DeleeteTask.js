@@ -8,20 +8,15 @@ import {
   MDBModalBody,
   MDBModalFooter,
 } from "mdb-react-ui-kit";
-import { ApiSupervisor } from "../../Api/Api";
+import { ApiSupervisor } from "../../../Api/Api";
 import axios from "axios";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import  { useCountState } from '../../../providers/CountProvider'
+import { useCountState } from "../../../../providers/CountProvider";
 
-const DeleteTask = ({
-  toggleShow,
-  showModal,
-  setShowModal,
-  flow,
-}) => {
-  const { stateLoad } = useCountState()
-  const [load, setLoad] = stateLoad 
+const DeleteTask = ({ toggleShow, showModal, setShowModal, flow }) => {
+  const { stateLoad } = useCountState();
+  const [load, setLoad] = stateLoad;
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
 
@@ -52,9 +47,7 @@ const DeleteTask = ({
         <MDBModalDialog centered>
           <MDBModalContent>
             <MDBModalHeader className={"bg-primary"}>
-              <MDBModalTitle >
-                حذف گروه
-              </MDBModalTitle>
+              <MDBModalTitle>حذف گروه</MDBModalTitle>
               <MDBBtn
                 className={`btn-close ${!editClicked && "btn-close-white"}`}
                 color="none"
@@ -65,16 +58,10 @@ const DeleteTask = ({
               <span>آیا میخواهید گروه حذف شود ؟</span>
             </MDBModalBody>
             <MDBModalFooter>
-              <MDBBtn
-                className="ml-2"
-                onClick={submitEdit}
-              >
+              <MDBBtn className="ml-2" onClick={submitEdit}>
                 حذف کردن
               </MDBBtn>
-              <MDBBtn
-                color="secondary"
-                onClick={toggleShow}
-              >
+              <MDBBtn color="secondary" onClick={toggleShow}>
                 انصراف
               </MDBBtn>
             </MDBModalFooter>

@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useState , useEffect} from "react";
 import axios from "axios";
-import { useEffect } from "react";
-import { ApiSupervisor } from "../../Api/Api";
+import { ApiSupervisor } from "../../../Api/Api";
 import {
   MDBTable,
   MDBTableHead,
@@ -9,25 +8,27 @@ import {
   MDBBtn,
   MDBSpinner,
 } from "mdb-react-ui-kit";
-import EditCheckList from "../Modal/EditCheckList";
-import DeleteCheckList from "../Modal/DeleetCheckList";
-import { useCountState } from "../../../providers/CountProvider";
-const CheckList = (props) => {
-  const { stateLoad } = useCountState()
-  const [load, setLoad] = stateLoad 
+import DeleteTask from "../../Modal/Task/DeleeteTask";
+import EditTask from "../../Modal/Task/EditTask";
+import { useCountState } from "../../../../providers/CountProvider";
+import AddTaskItem from "../../Modal/Task/AddTaskItem";
+const TaskList = (props) => {
+  const { stateLoad } = useCountState();
+  const [load, setLoad] = stateLoad;
   const token = localStorage.getItem("TOKEN");
   const [list, setList] = useState("");
   const [flow, setFlow] = useState("");
-  // const [edited, setEdited] = useState(false);
+  const [edited, setEdited] = useState(false);
   const [showFlowModal, setShowFlowModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const flowToggleShow = () => setShowFlowModal(!showFlowModal);
+  const [addModal, setAddModal] = useState(false);
   const deletetoggleShow = () => setShowDeleteModal(!showDeleteModal);
+  const addtoggleShow = () => setAddModal(!addModal);
+  const flowToggleShow = () => setShowFlowModal(!showFlowModal);
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${ApiSupervisor}v1/checkList/checkListApi/getCheckLists/?workFlow=${props.workFlow}`,
-      
+      url: `${ApiSupervisor}v1/task/taskApi/getTasks/?${props.number}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -44,6 +45,7 @@ const CheckList = (props) => {
       </MDBBtn>
     );
   }
+
   return (
     <>
       <div className="wrapper__table-operation mt-4 ">
@@ -52,8 +54,10 @@ const CheckList = (props) => {
             <MDBTableHead className="wrapper__thead">
               <tr>
                 <th>#</th>
-                <th scope="col">نام  گروه</th>
-                <th scope="col">workFlow_id</th>
+                <th scope="col">نام تسک</th>
+                <th scope="col">dayDefault</th>
+                <th scope="col">functionName</th>
+                <th scope="col">workFlowName</th>
                 <th scope="col">حذف</th>
                 <th scope="col">عملیات</th>
               </tr>
@@ -65,7 +69,9 @@ const CheckList = (props) => {
                     <tr key={item.id} className="border-bottom">
                       <th scope="row">{index + 1}</th>
                       <td>{item.name}</td>
-                      <td>{item.workFlow_id}</td>
+                      <td>{item.dayDefault}</td>
+                      <td>{item.functionName}</td>
+                      <td>{item.workFlow.name}</td>
                       <td>
                         <MDBBtn
                           onClick={function (e) {
@@ -79,6 +85,16 @@ const CheckList = (props) => {
                         </MDBBtn>
                       </td>
                       <td>
+                        <MDBBtn
+                          onClick={function (e) {
+                            setFlow(item);
+                            // setEdited(false);
+                            addtoggleShow();
+                          }}
+                        >
+                          آیتم ها
+                        </MDBBtn>
+                        {console.log(flow)}
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);
@@ -102,7 +118,7 @@ const CheckList = (props) => {
         </div>
       </div>
       {showFlowModal && (
-        <EditCheckList
+        <EditTask
           showModal={showFlowModal}
           setShowModal={setShowFlowModal}
           toggleShow={flowToggleShow}
@@ -111,7 +127,7 @@ const CheckList = (props) => {
         />
       )}
       {showDeleteModal && (
-        <DeleteCheckList
+        <DeleteTask
           showModal={showDeleteModal}
           setShowModal={setShowDeleteModal}
           toggleShow={deletetoggleShow}
@@ -119,7 +135,17 @@ const CheckList = (props) => {
           // setEdited={setEdited}
         />
       )}
+      {addModal && (
+        <AddTaskItem
+          showModal={addModal}
+          setShowModal={setAddModal}
+          toggleShow={addtoggleShow}
+          flow={flow}
+          // setEdited={setEdited}
+        />
+      )}
     </>
   );
 };
-export default CheckList;
+
+export default TaskList;

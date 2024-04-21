@@ -8,44 +8,45 @@ import {
   MDBModalBody,
   MDBModalFooter,
   MDBInput,
-  MDBFile,
   MDBRow,
   MDBCol,
 } from "mdb-react-ui-kit";
-import { ApiSupervisor } from "../../Api/Api";
+import { ApiSupervisor } from "../../../Api/Api";
 import axios from "axios";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { useCountState } from "../../../providers/CountProvider";
+import { useCountState } from "../../../../providers/CountProvider";
 
-const DeleteCheckList = ({
-  toggleShow,
-  showModal,
-  setShowModal,
-  flow,
-}) => {
-  const { stateLoad } = useCountState()
-  const [load, setLoad] = stateLoad 
+const EditTaskItem = ({ toggleShow, showModal, setShowModal, flow }) => {
+  const { stateLoad } = useCountState();
+  const [load, setLoad] = stateLoad;
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
   const [data, setData] = useState({
-    id: flow._id,
+    name: flow.name,
+    dayDefault: flow.dayDefault,
+    id: flow.id,
   });
+  console.log('ee',flow);
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
   const submitEdit = () => {
     var config = {
-      method: "delete",
-      url: `${ApiSupervisor}v1/checkList/checkListApi/deleteCheckList/`,
+      method: "put",
+      url: `${ApiSupervisor}v1/task/taskApi/editTaskItem/`,
       data: {
-        id: flow._id,
+        id: flow.id,
+        name: data.name,
+        day: data.dayDefault,
       },
       headers: {
         "Content-Type": "application/json",
+
         Authorization: `Bearer ${token}`,
       },
     };
+
     axios(config).then((res) => {
       {
         toast.success(res.data.message);
@@ -60,10 +61,20 @@ const DeleteCheckList = ({
       <MDBModal show={showModal} setShow={setShowModal} tabIndex="-1">
         <MDBModalDialog centered>
           <MDBModalContent>
-            <MDBModalHeader className={"bg-primary"}>
-              <MDBModalTitle >
-                حذف گروه
+            <MDBModalHeader className={editClicked ? "bg-white" : "bg-primary"}>
+              <MDBModalTitle className={editClicked && "text-secondary"}>
+                مشاهده اطلاعات آیتم تسک
               </MDBModalTitle>
+              {editClicked && (
+                <MDBBtn
+                  color="warning"
+                  className="mx-4"
+                  size="sm"
+                  onClick={() => setEditClicked(!editClicked)}
+                >
+                  ویرایش
+                </MDBBtn>
+              )}
               <MDBBtn
                 className={`btn-close ${!editClicked && "btn-close-white"}`}
                 color="none"
@@ -71,18 +82,28 @@ const DeleteCheckList = ({
               ></MDBBtn>
             </MDBModalHeader>
             <MDBModalBody>
-              <span>آیا میخواهید گروه حذف شود ؟</span>
+              <MDBInput
+                disabled={editClicked}
+                label="نام  آیتم"
+                value={data.name}
+                type="text"
+                name="name"
+                onChange={changeHandler}
+                className="mb-3"
+              />
             </MDBModalBody>
             <MDBModalFooter>
               <MDBBtn
                 className="ml-2"
                 onClick={submitEdit}
+                disabled={editClicked}
               >
-                حذف کردن
+                ذخیره کردن
               </MDBBtn>
               <MDBBtn
                 color="secondary"
                 onClick={toggleShow}
+                disabled={editClicked}
               >
                 انصراف
               </MDBBtn>
@@ -93,4 +114,4 @@ const DeleteCheckList = ({
     </>
   );
 };
-export default DeleteCheckList;
+export default EditTaskItem;
