@@ -40,13 +40,19 @@ const EditCheckList = ({ toggleShow, showModal, setShowModal, flow }) => {
         Authorization: `Bearer ${token}`,
       },
     };
-    axios(config).then((res) => {
-      {
-        toast.success(res.data.message);
-      }
-      setLoad(!load);
-      toggleShow();
-    });
+    axios(config)
+      .then((res) => {
+        {
+          toast.success(res.data.message);
+        }
+        setLoad(!load);
+        toggleShow();
+      })
+
+      .catch((error) => {
+        toast.error(error.response.data.message);
+        console.log(error);
+      });
   };
 
   return (

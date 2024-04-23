@@ -25,6 +25,7 @@ const CheckList = (props) => {
   const flowToggleShow = () => setShowFlowModal(!showFlowModal);
   const deletetoggleShow = () => setShowDeleteModal(!showDeleteModal);
   const addtoggleShow = () => setAddModal(!addModal);
+  const [index, setIndex] = useState("");
 
   useEffect(() => {
     var config = {
@@ -37,7 +38,7 @@ const CheckList = (props) => {
     };
     axios(config).then((res) => {
       setList(res.data.data);
-      // setFlow(res.data.data);
+      setFlow(res.data.data[index]);
     });
   }, [load]);
   if (!list) {
@@ -85,6 +86,7 @@ const CheckList = (props) => {
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);
+                            setIndex(index);
                             addtoggleShow();
                           }}
                         >

@@ -58,8 +58,13 @@ const AddCheckListItem = ({
     axios(config).then((res) => {
       toast.success(res.data.message);
       setLoad(!load);
-      // toggleShow();
-    });
+      setData({ name:"" , number:''});
+    })
+    .catch((error) => {
+      toast.error(error.response.data.message);
+      console.log(error);
+    })
+    ;
   };
 
   return (
