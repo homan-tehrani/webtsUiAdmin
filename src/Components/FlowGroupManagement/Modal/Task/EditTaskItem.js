@@ -27,7 +27,7 @@ const EditTaskItem = ({ toggleShow, showModal, setShowModal, flow }) => {
     dayDefault: flow.dayDefault,
     id: flow.id,
   });
-  console.log('ee',flow);
+  console.log("ee", flow);
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
@@ -47,13 +47,18 @@ const EditTaskItem = ({ toggleShow, showModal, setShowModal, flow }) => {
       },
     };
 
-    axios(config).then((res) => {
-      {
-        toast.success(res.data.message);
-      }
-      setLoad(!load);
-      toggleShow();
-    });
+    axios(config)
+      .then((res) => {
+        {
+          toast.success(res.data.message);
+        }
+        setLoad(!load);
+        toggleShow();
+      })
+      .catch((error) => {
+        toast.error(error.response.data.message);
+        console.log(error);
+      });
   };
 
   return (

@@ -41,11 +41,14 @@ const AddCheckList = ({ toggleShow, showModal, setShowModal, workflow_id , workF
     axios(config)
       .then((res) => {
         toast.success(res.data.message);
-        setLoad( !load )
+        setLoad( !load );
+        toggleShow();
       })
 
-      .catch((error) => toast.error("خطا در افزودن  جریان"));
-    toggleShow();
+      .catch((error) => {
+        toast.error(error.response.data.message);
+        console.log(error);
+      })    
   };
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });

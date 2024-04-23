@@ -17,6 +17,7 @@ const TaskList = (props) => {
   const [load, setLoad] = stateLoad;
   const token = localStorage.getItem("TOKEN");
   const [list, setList] = useState("");
+  const [index, setIndex] = useState("");
   const [flow, setFlow] = useState("");
   const [edited, setEdited] = useState(false);
   const [showFlowModal, setShowFlowModal] = useState(false);
@@ -35,8 +36,12 @@ const TaskList = (props) => {
     };
     axios(config).then((res) => {
       setList(res.data.data);
+      setFlow(res.data.data[index]);
     });
   }, [load]);
+  // useEffect(() => {
+  //   setFlow(list.index)
+  // }, [load]);
   if (!list) {
     return (
       <MDBBtn disabled className="d-flex mt-4 bg-info text-black">
@@ -76,7 +81,7 @@ const TaskList = (props) => {
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);
-                            // setEdited(false);
+                            
                             deletetoggleShow();
                           }}
                           color="danger"
@@ -88,17 +93,15 @@ const TaskList = (props) => {
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);
-                            // setEdited(false);
+                            setIndex(index);
                             addtoggleShow();
                           }}
                         >
                           آیتم ها
                         </MDBBtn>
-                        {console.log(flow)}
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);
-                            // setEdited(false);
                             flowToggleShow();
                           }}
                         >
@@ -123,7 +126,6 @@ const TaskList = (props) => {
           setShowModal={setShowFlowModal}
           toggleShow={flowToggleShow}
           flow={flow}
-          // setEdited={setEdited}
         />
       )}
       {showDeleteModal && (
@@ -132,7 +134,6 @@ const TaskList = (props) => {
           setShowModal={setShowDeleteModal}
           toggleShow={deletetoggleShow}
           flow={flow}
-          // setEdited={setEdited}
         />
       )}
       {addModal && (
@@ -141,7 +142,6 @@ const TaskList = (props) => {
           setShowModal={setAddModal}
           toggleShow={addtoggleShow}
           flow={flow}
-          // setEdited={setEdited}
         />
       )}
     </>

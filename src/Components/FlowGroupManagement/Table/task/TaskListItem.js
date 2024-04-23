@@ -25,7 +25,7 @@ const TaskListItem = (props) => {
   const addtoggleShow = () => setAddModal(!addModal);
   const flowToggleShow = () => setShowFlowModal(!showFlowModal);
 
-  console.log(props.flow);
+  console.log('33',props.flow);
 
   return (
     <>

@@ -51,7 +51,12 @@ const EditCheckListItem = ({ toggleShow, showModal, setShowModal, flow }) => {
         {toast.success(res.data.message)}
       setLoad(!load);
       toggleShow();
+    })
+    .catch((error) => {
+      toast.error(error.response.data.message);
+      console.log(error);
     });
+    ;
   };
 
   return (
@@ -87,7 +92,7 @@ const EditCheckListItem = ({ toggleShow, showModal, setShowModal, flow }) => {
                 type="text"
                 name="name"
                 onChange={changeHandler}
-                className="mb-3"
+                className="mb-3 py-2"
               />
               <MDBInput
                 disabled={editClicked}
@@ -96,7 +101,7 @@ const EditCheckListItem = ({ toggleShow, showModal, setShowModal, flow }) => {
                 type="number"
                 name="content_id"
                 onChange={changeHandler}
-                className="mb-3"
+                className="mb-3 py-2"
               />
             </MDBModalBody>
             <MDBModalFooter>
