@@ -28,7 +28,7 @@ const TaskList = (props) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${ApiSupervisor}v1/task/taskApi/getTasks/?${props.number}`,
+      url: `${ApiSupervisor}v1/task/taskApi/getTasks/?workFlow_id=${props.number}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
