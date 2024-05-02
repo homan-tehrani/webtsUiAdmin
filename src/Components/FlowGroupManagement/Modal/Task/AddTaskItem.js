@@ -25,7 +25,7 @@ const AddTaskItem = ({
   const [load, setLoad] = stateLoad;
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
-  const [data, setData] = useState({ name:"" });
+  const [data, setData] = useState({ name:"" , weight:""});
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
@@ -36,6 +36,7 @@ const AddTaskItem = ({
       url: `${ApiSupervisor}v1/task/taskApi/addTaskItem/`,
       data: {
         name: data.name,
+        weight: data.weight,
         id: flow._id,
         day: flow.dayDefault,
       },
@@ -48,7 +49,7 @@ const AddTaskItem = ({
       .then((res) => {
         toast.success(res.data.message);
         setLoad(!load);
-        setData({ name:"" });
+        setData({ name:"" , weight:""});
       })
       .catch((error) => {
         toast.error(error.response.data.message);
@@ -76,6 +77,14 @@ const AddTaskItem = ({
                   value={data?.name}
                   type="text"
                   name="name"
+                  onChange={changeHandler}
+                  className="my-1 w-full"
+                />
+                <MDBInput
+                  label="وزن"
+                  value={data?.weight}
+                  type="number"
+                  name="weight"
                   onChange={changeHandler}
                   className="my-1 w-full"
                 />

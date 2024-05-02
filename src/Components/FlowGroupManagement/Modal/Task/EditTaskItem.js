@@ -24,10 +24,10 @@ const EditTaskItem = ({ toggleShow, showModal, setShowModal, flow }) => {
   const [editClicked, setEditClicked] = useState(true);
   const [data, setData] = useState({
     name: flow.name,
+    weight: flow.weight,
     dayDefault: flow.dayDefault,
     id: flow.id,
   });
-  console.log("ee", flow);
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
@@ -38,6 +38,7 @@ const EditTaskItem = ({ toggleShow, showModal, setShowModal, flow }) => {
       data: {
         id: flow.id,
         name: data.name,
+        weight: data.weight,
         day: data.dayDefault,
       },
       headers: {
@@ -93,6 +94,15 @@ const EditTaskItem = ({ toggleShow, showModal, setShowModal, flow }) => {
                 value={data.name}
                 type="text"
                 name="name"
+                onChange={changeHandler}
+                className="mb-3"
+              />
+              <MDBInput
+                disabled={editClicked}
+                label="وزن"
+                value={data.weight}
+                type="text"
+                name="weight"
                 onChange={changeHandler}
                 className="mb-3"
               />

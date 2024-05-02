@@ -1,4 +1,4 @@
-import { useState , useEffect} from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { ApiSupervisor } from "../../../Api/Api";
 import {
@@ -60,7 +60,10 @@ const TaskList = (props) => {
               <tr>
                 <th>#</th>
                 <th scope="col">نام تسک</th>
+                <th scope="col">وزن</th>
+                <th scope="col">توضیحات</th>
                 <th scope="col">dayDefault</th>
+
                 <th scope="col">functionName</th>
                 <th scope="col">workFlowName</th>
                 <th scope="col">حذف</th>
@@ -74,6 +77,8 @@ const TaskList = (props) => {
                     <tr key={item.id} className="border-bottom">
                       <th scope="row">{index + 1}</th>
                       <td>{item.name}</td>
+                      <td>{item.weight}</td>
+                      <td>{item.description}</td>
                       <td>{item.dayDefault}</td>
                       <td>{item.functionName}</td>
                       <td>{item.workFlow.name}</td>
@@ -81,7 +86,7 @@ const TaskList = (props) => {
                         <MDBBtn
                           onClick={function (e) {
                             setFlow(item);
-                            
+
                             deletetoggleShow();
                           }}
                           color="danger"

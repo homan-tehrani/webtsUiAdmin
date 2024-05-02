@@ -36,6 +36,7 @@ const TaskListItem = (props) => {
               <tr>
                 <th>#</th>
                 <th scope="col">نام آیتم</th>
+                <th scope="col">وزن</th>
                 <th scope="col">عملیات</th>
               </tr>
             </MDBTableHead>
@@ -46,6 +47,7 @@ const TaskListItem = (props) => {
                     <tr key={item.id} className="border-bottom">
                       <th scope="row">{index + 1}</th>
                       <td>{item.name}</td>
+                      <td>{item.weight}</td>
                       <td>
                         <MDBBtn
                           onClick={function (e) {

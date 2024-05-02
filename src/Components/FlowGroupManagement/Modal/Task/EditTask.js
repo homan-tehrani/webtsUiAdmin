@@ -25,6 +25,8 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
   const [editClicked, setEditClicked] = useState(true);
   const [data, setData] = useState({
     name: flow.name,
+    weight: flow.weight,
+    description: flow.description,
     dayDefault: flow.dayDefault,
     functionName: flow.functionName,
   });
@@ -38,6 +40,8 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
       data: {
         id: flow._id,
         name: data.name,
+        description: data.description,
+        weight: data.weight,
         functionName: data.functionName,
         dayDefault: parseInt(data.dayDefault),
         workFlowName: flow.workFlow.name,
@@ -99,6 +103,15 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
                 onChange={changeHandler}
                 className="mb-3"
               />
+              <MDBInput
+                disabled={editClicked}
+                label="توضیحات"
+                value={data.description}
+                type="text"
+                name="description"
+                onChange={changeHandler}
+                className="mb-3"
+              />
               <MDBRow className="mb-3">
                 <MDBCol>
                   <MDBInput
@@ -151,6 +164,15 @@ const EditTask = ({ toggleShow, showModal, setShowModal, flow }) => {
                 value={data.functionName}
                 type="text"
                 name="functionName"
+                onChange={changeHandler}
+                className="mb-3"
+              />
+              <MDBInput
+                disabled={editClicked}
+                label="وزن"
+                value={data.weight}
+                type="number"
+                name="weight"
                 onChange={changeHandler}
                 className="mb-3"
               />

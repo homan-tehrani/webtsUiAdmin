@@ -29,6 +29,8 @@ const AddTask = ({
   const token = localStorage.getItem("TOKEN");
   const [data, setData] = useState({
     name: "",
+    weight: "",
+    description: "",
     dayDefault: "",
     functionName: "",
   });
@@ -37,13 +39,15 @@ const AddTask = ({
   };
   console.log(workFlowName);
   const submitHandler = () => {
-    setData({ name: "", dayDefault: "", functionName: "" });
+    setData({ name: "", dayDefault: "", functionName: "" , weight:"" , description:""});
     console.log(data);
     var config = {
       method: "post",
       url: `${ApiSupervisor}v1/task/taskApi/addTask/`,
       data: {
         name: data.name,
+        weight: data.weight,
+        description: data.description,
         dayDefault: data.dayDefault,
         functionName: data.functionName,
         workFlowName: workFlowName,
@@ -101,6 +105,22 @@ const AddTask = ({
               onChange={changeHandler}
               label="functionName"
               name="functionName"
+              type="text"
+            />
+            <MDBInput
+              className="mb-2"
+              value={data.weight}
+              onChange={changeHandler}
+              label="وزن"
+              name="weight"
+              type="number"
+            />
+            <MDBInput
+              className="mb-2"
+              value={data.description}
+              onChange={changeHandler}
+              label="توضیحات "
+              name="description"
               type="text"
             />
           </MDBModalBody>
