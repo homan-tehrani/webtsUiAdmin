@@ -31,12 +31,13 @@ const AddTaskItem = ({
   };
 
   const submitEdit = () => {
+    const weight = parseInt(data.weight);
     var config = {
       method: "post",
       url: `${ApiSupervisor}v1/task/taskApi/addTaskItem/`,
       data: {
         name: data.name,
-        weight: data.weight,
+        weight: weight,
         id: flow._id,
         day: flow.dayDefault,
       },
