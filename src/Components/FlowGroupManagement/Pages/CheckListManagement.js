@@ -5,7 +5,7 @@ import { MDBBtn } from "mdb-react-ui-kit";
 import { useParams } from "react-router-dom";
 import CheckList from "../Table/checklist/CheckList";
 import AddCheckList from "../Modal/CheckList/AddCheckList";
-const CheckListManagement  = () => {
+const CheckListManagement = () => {
   document.title = "مدیریت چک لیست ها";
   const [showAddTeamModal, setShowAddTeamModal] = useState(false);
   const addTeamToggleShow = () => setShowAddTeamModal(!showAddTeamModal);
@@ -17,12 +17,18 @@ const CheckListManagement  = () => {
         <Sidebar />
       </div>
       <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-        <div className=" bg-white h-full w-full rounded p-3">
+        <div
+          className=" bg-white h-full w-full rounded p-3"
+          style={{ height: "100%" }}
+        >
           <Breadcrumbs
             Breadcrumb={[
               ["مدیریت گروه جریانی", "/admin/flow-group-management"],
               ["مدیریت جریان", "/admin/flow-group-management"],
-              ["مدیریت چک لیست ها", `/admin/flow-group-management/flow-management/Check-List/${number}&${name}`],
+              [
+                "مدیریت چک لیست ها",
+                `/admin/flow-group-management/flow-management/Check-List/${number}&${name}`,
+              ],
             ]}
           />
           <MDBBtn
@@ -34,14 +40,16 @@ const CheckListManagement  = () => {
           <CheckList workFlow={number} />
         </div>
       </div>
-      {showAddTeamModal && <AddCheckList
-        workflow_id={number}
-        workFlowName={name}
-        showModal={showAddTeamModal}
-        setShowModal={setShowAddTeamModal}
-        toggleShow={addTeamToggleShow}
-      />}
+      {showAddTeamModal && (
+        <AddCheckList
+          workflow_id={number}
+          workFlowName={name}
+          showModal={showAddTeamModal}
+          setShowModal={setShowAddTeamModal}
+          toggleShow={addTeamToggleShow}
+        />
+      )}
     </div>
   );
 };
-export default CheckListManagement ;
+export default CheckListManagement;

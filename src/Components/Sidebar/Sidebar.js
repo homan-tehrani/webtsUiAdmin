@@ -11,6 +11,8 @@ import {
   TbArrowBarRight,
   TbHome,
 } from "react-icons/tb";
+import { BsUiChecksGrid } from "react-icons/bs";
+
 
 const Sidebar = () => {
   const location = useLocation();
@@ -73,148 +75,12 @@ const Sidebar = () => {
             <span>مدیریت گروه جریانی</span>
           </div>
         </Link>
-        {/* <Link to={"/admin/portal/portal-management"}>
-          <div className=" d-flex  align-items-center px-2 text-white">
-            <TbColumns3 />
-            <span> مدیریت پورتال </span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2 
-                        ${
-                          location.pathname ===
-                            "/admin/content/content-management" && "action"
-                        } 
-                        ${
-                          location.pathname ===
-                            "/admin/content/first-content" && "action"
-                        } 
-                        ${
-                          location.pathname ===
-                            "/admin/content/content-category" && "action"
-                        } 
-                        ${
-                          location.pathname === "/admin/content/list-content" &&
-                          "action"
-                        }`}
-          to={"/admin/content/list-content"}
-        >
-          <div className={" d-flex  align-items-center"}>
-            <img className={`icon__link_sid `} src={check} alt="" />
-            <span>مدیریت محتوا</span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2 ${
-            location.pathname === "/admin/user/user-management" && "action"
-          }`}
-          to={"/admin/user/user-management"}
-        >
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={userEdit} alt="" />
-            <span>مدیریت کاربران</span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2 ${
-            location.pathname === "/admin/user/role" && "action"
-          }`}
-          to={"/admin/user/role"}
-        >
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={check} alt="" />
-            <span> مدیریت نقش</span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2 ${
-            location.pathname === "/admin/portal/portal-management" && "action"
-          }`}
-          to={"/admin/portal/portal-management"}
-        >
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={check} alt="" />
-            <span>مدیریت پورتال</span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2 
-                    ${location.pathname === "/admin/survey" && "action"}
-                    ${
-                      RemoveParam(location.pathname) ===
-                        "/admin/survey/manage-questions" && "action"
-                    }
-                    ${
-                      RemoveParam(location.pathname) ===
-                        "/admin/survey/manage-User" && "action"
-                    }`}
-          to={"/admin/survey"}
-        >
-          <div className={"d-flex align-items-center"}>
-            <img
-              className={"icon__link_sid"}
-              src={check}
-              alt="مدیریت نظرسنجی ها"
-            />
-            <span>مدیریت نظرسنجی ها</span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2 
-                        ${location.pathname === "/admin/professor" && "action"}
-                        ${
-                          RemoveParam(location.pathname) ===
-                            "/admin/professor/invitations-managment" && "action"
-                        }`}
-          to={"/admin/professor"}
-        >
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={check} alt="" />
-            <span>مدیریت اساتید</span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2
-                      ${location.pathname === "/admin/group" && "action"}
-                      ${
-                        RemoveParam(location.pathname) ===
-                          "/admin/group/ticket" && "action"
-                      }
-                      ${
-                        RemoveParam(location.pathname) ===
-                          "/admin/group/ticket/chat" && "action"
-                      }`}
-          to={"/admin/group"}
-        >
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={check} alt="" />
-            <span>مدیریت تیکتینگ</span>
-          </div>
-        </Link> */}
-        {/* <Link
-          className={`p-2
-                      ${
-                        location.pathname === "/admin/advertising" && "action"
-                      }`}
-          to={"/admin/advertising"}
-        >
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={check} alt="" />
-            <span>مدیریت تبلیغات</span>
+        <Link to={"/admin/manage-skills"} className="rounded">
+          <div className="d-flex align-items-center px-2 text-white">
+            <BsUiChecksGrid />
+            <span>مدیریت مهارت ها</span>
           </div>
         </Link>
-        <div className="p-2 disabled" to={"/admin/portal/portal-management"}>
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={check} alt="" />
-            <span>مدیریت امتیازات</span>
-          </div>
-        </div>
-        <div className="p-2 disabled" to={"/admin/portal/portal-management"}>
-          <div className={" d-flex  align-items-center"}>
-            <img className={"icon__link_sid"} src={seting} alt="" />
-            <span>تنظیمات</span>
-          </div>
-        </div> */}
       </ul>
       <ul
         className={"d-flex flex-column warpper__link_side mt-auto w-100 pr-0"}

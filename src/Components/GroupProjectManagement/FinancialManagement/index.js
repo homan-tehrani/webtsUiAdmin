@@ -21,7 +21,10 @@ const Financialmanagement = () => {
           <Sidebar />
         </div>
         <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-          <div className=" bg-white h-full w-full rounded p-3">
+          <div
+            className=" bg-white h-full w-full rounded p-3"
+            style={{ height: "100%" }}
+          >
             <Breadcrumbs
               Breadcrumb={[
                 ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
@@ -32,7 +35,10 @@ const Financialmanagement = () => {
               ]}
             />
 
-            <AddDepositModal addCounter={addCounter} setAddCounter={setAddCounter}/>
+            <AddDepositModal
+              addCounter={addCounter}
+              setAddCounter={setAddCounter}
+            />
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {
@@ -43,7 +49,7 @@ const Financialmanagement = () => {
               + ثبت واریزی
             </MDBBtn>
             <div className="pt-4">
-              <DepositList addCounter={addCounter}/>
+              <DepositList addCounter={addCounter} />
             </div>
           </div>
         </div>

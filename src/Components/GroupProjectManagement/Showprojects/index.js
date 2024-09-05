@@ -16,7 +16,7 @@ const ShowProject = () => {
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [data, setData] = useState("");
-  const {id} = useParams()
+  const { id } = useParams();
 
   useEffect(() => {
     const config = {
@@ -43,7 +43,10 @@ const ShowProject = () => {
           <Sidebar />
         </div>
         <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-          <div className=" bg-white h-full w-full rounded p-3">
+          <div
+            className=" bg-white h-full w-full rounded p-3"
+            style={{ height: "100%" }}
+          >
             <Breadcrumbs
               Breadcrumb={[
                 ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
@@ -62,7 +65,7 @@ const ShowProject = () => {
               + افزودن پروژه
             </MDBBtn>
             <div className="pt-4">
-              <Table data={data}/>
+              <Table data={data} />
             </div>
           </div>
         </div>

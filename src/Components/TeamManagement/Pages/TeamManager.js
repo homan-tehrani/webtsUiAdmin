@@ -20,7 +20,10 @@ const TeamManager = () => {
       </div>
 
       <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-        <div className=" bg-white h-full w-full rounded p-3">
+        <div
+          className=" bg-white h-full w-full rounded p-3"
+          style={{ height: "100%" }}
+        >
           <Breadcrumbs
             Breadcrumb={[["مدیریت تیم ها", "/admin/team-management"]]}
           />
@@ -31,7 +34,10 @@ const TeamManager = () => {
             + افزودن تیم
           </MDBBtn>
           <div className={"wrapper_table"}>
-            <TeamsList updateCounter={updateCounter} setUpdateCounter={setUpdateCounter}/>
+            <TeamsList
+              updateCounter={updateCounter}
+              setUpdateCounter={setUpdateCounter}
+            />
           </div>
         </div>
       </div>

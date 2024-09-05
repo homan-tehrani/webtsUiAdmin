@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import {toast} from "react-toastify";
+import { toast } from "react-toastify";
 import Sidebar from "../Sidebar/Sidebar";
 import Table from "./Table/table";
 import Breadcrumbs from "../Temp/Breadcrump/Breadcrump";
@@ -30,10 +30,10 @@ const Groupprojectmanagement = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [data , setData] = useState('');
+  const [data, setData] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem('TOKEN')
+    const token = localStorage.getItem("TOKEN");
 
     var config2 = {
       method: "get",
@@ -62,9 +62,14 @@ const Groupprojectmanagement = () => {
           <Sidebar />
         </div>
         <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-          <div className=" bg-white h-full w-full rounded p-3">
+          <div
+            className=" bg-white h-full w-full rounded p-3"
+            style={{ height: "100%" }}
+          >
             <Breadcrumbs
-              Breadcrumb={[["مدیریت گروه پروژه ها", "/admin/group-project-management"]]}
+              Breadcrumb={[
+                ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
+              ]}
             />
 
             <Modal />
@@ -78,7 +83,7 @@ const Groupprojectmanagement = () => {
               + افزودن گروه پروژه
             </MDBBtn>
             <div className="pt-4">
-              <Table data={data}/>
+              <Table data={data} />
             </div>
           </div>
         </div>

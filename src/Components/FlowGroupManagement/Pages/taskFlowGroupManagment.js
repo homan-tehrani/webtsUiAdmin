@@ -19,12 +19,18 @@ const TaskFlowGroupManager = () => {
       </div>
 
       <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-        <div className=" bg-white h-full w-full rounded p-3">
+        <div
+          className=" bg-white h-full w-full rounded p-3"
+          style={{ height: "100%" }}
+        >
           <Breadcrumbs
             Breadcrumb={[
               ["مدیریت گروه جریانی", "/admin/flow-group-management"],
               ["مدیریت جریان", "/admin/flow-group-management"],
-              [" مدیریت تسک ", `/admin/flow-group-management/flow-management/task-management/${number}&${name}`],
+              [
+                " مدیریت تسک ",
+                `/admin/flow-group-management/flow-management/task-management/${number}&${name}`,
+              ],
             ]}
           />
           <MDBBtn
@@ -33,16 +39,18 @@ const TaskFlowGroupManager = () => {
           >
             + افزودن تسک
           </MDBBtn>
-          <TaskList number={number}/>
+          <TaskList number={number} />
         </div>
       </div>
-      {showAddTeamModal && <AddTask
-        workFlow_id={number}
-        workFlowName={name}
-        showModal={showAddTeamModal}
-        setShowModal={setShowAddTeamModal}
-        toggleShow={addTeamToggleShow}
-      />}
+      {showAddTeamModal && (
+        <AddTask
+          workFlow_id={number}
+          workFlowName={name}
+          showModal={showAddTeamModal}
+          setShowModal={setShowAddTeamModal}
+          toggleShow={addTeamToggleShow}
+        />
+      )}
     </div>
   );
 };

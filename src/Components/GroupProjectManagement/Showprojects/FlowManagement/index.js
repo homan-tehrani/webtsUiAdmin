@@ -32,12 +32,10 @@ const Flowmanagement = () => {
   } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [updateCounter,setUpdateCounter] = useState(0)
+  const [updateCounter, setUpdateCounter] = useState(0);
   const { groupId } = useParams();
   const { projectId } = useParams();
   const { catType } = useParams();
-
-
 
   return (
     <>
@@ -46,7 +44,10 @@ const Flowmanagement = () => {
           <Sidebar />
         </div>
         <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-          <div className=" bg-white h-full w-full rounded p-3">
+          <div
+            className=" bg-white h-full w-full rounded p-3"
+            style={{ height: "100%" }}
+          >
             <Breadcrumbs
               Breadcrumb={[
                 ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
@@ -60,7 +61,10 @@ const Flowmanagement = () => {
                 ],
               ]}
             />
-            <Modal updateCounter={updateCounter} setUpdateCounter={setUpdateCounter}/>
+            <Modal
+              updateCounter={updateCounter}
+              setUpdateCounter={setUpdateCounter}
+            />
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {
@@ -71,7 +75,7 @@ const Flowmanagement = () => {
               + افزودن جریان
             </MDBBtn>
             <div className="pt-4">
-              <Table updateCounter={updateCounter}/>
+              <Table updateCounter={updateCounter} />
             </div>
           </div>
         </div>
