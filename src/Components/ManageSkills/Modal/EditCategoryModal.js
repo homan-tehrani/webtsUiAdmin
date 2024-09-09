@@ -16,6 +16,7 @@ const EditCategoryModal = ({
   setOpenModal,
   refreshData,
   category,
+  mainSkillId
 }) => {
   const token = "Bearer " + localStorage.getItem("TOKEN");
 
@@ -43,7 +44,7 @@ const EditCategoryModal = ({
     axios(config)
       .then(function (res) {
         toast.success(res?.data?.message);
-        refreshData(category?.id);
+        refreshData(mainSkillId);
         setOpenModal(false);
       })
       .catch(function (error) {

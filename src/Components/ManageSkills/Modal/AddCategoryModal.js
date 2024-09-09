@@ -30,7 +30,7 @@ const AddCategoryModal = ({
       data: {
         mainSkill_id: mainSkill?.id,
         name: data?.name,
-        weight: data?.weight,
+        weight: parseInt(data?.weight),
       },
       headers: { Authorization: token },
     };

@@ -6,13 +6,15 @@ import EditCategoryModal from "../Modal/EditCategoryModal";
 import AddSkillModal from "../Modal/AddSkillModal";
 import EditLevelModal from "../Modal/EditLevelModal";
 import EditSkillModal from "../Modal/EditSkillModal";
+import AssignSkillModal from "../Modal/AssignSkillModal";
 
-const SkillItemCard = ({ category, refreshData }) => {
+const SkillItemCard = ({ category, refreshData, mainSkillId }) => {
   const [addLevelModalOpen, setAddLevelModalOpen] = useState(false);
   const [addSkillModalOpen, setAddSkillModalOpen] = useState(false);
   const [editCategoryModalOpen, setEditCategoryModalOpen] = useState(false);
   const [editLevelModalOpen, setEditLevelModalOpen] = useState(false);
   const [editSkillModalOpen, setEditSkillModalOpen] = useState(false);
+  const [assignSkillModalOpen, setAsignSkillModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(undefined);
   const [selectedLevel, setSelectedLevel] = useState(undefined);
   const [selectedSkill, setSelectedSkill] = useState(undefined);
@@ -146,10 +148,10 @@ const SkillItemCard = ({ category, refreshData }) => {
                         fas
                         icon="plus"
                         color="secondary"
-                          onClick={() => {
-                            setSelectedLevel(level);
-                            setAddSkillModalOpen(true);
-                          }}
+                        onClick={() => {
+                          setSelectedLevel(level);
+                          setAddSkillModalOpen(true);
+                        }}
                         style={{ cursor: "pointer", fontSize: "12px" }}
                         className="plusBtn"
                       />
@@ -173,10 +175,10 @@ const SkillItemCard = ({ category, refreshData }) => {
                           color: "#2F5AA2",
                           backgroundColor: "transparent",
                         }}
-                          onClick={(e) => {
-                            setSelectedLevel(level)
-                            setEditLevelModalOpen(true);
-                          }}
+                        onClick={(e) => {
+                          setSelectedLevel(level);
+                          setEditLevelModalOpen(true);
+                        }}
                       >
                         <FiEdit2 style={{ color: "#2F5AA2" }} />
                       </MDBBtn>
@@ -189,18 +191,22 @@ const SkillItemCard = ({ category, refreshData }) => {
                     gap: 5,
                     alignItems: "center",
                     flexWrap: "wrap",
+                    justifyContent: "start",
+                    width: "100%",
                   }}
                 >
                   {level?.skill?.map((skill) => {
                     return (
                       <MDBBadge
                         light
-                        pill
-                        color="warning"
                         style={{
                           display: "flex",
-                          gap: 15,
+                          gap: 50,
                           alignItems: "center",
+                          padding: "2px 2px 2px 10px",
+                          borderRadius: "20px 50px 50px 20px",
+                          backgroundColor: "#f2f2f2",
+                          color: "#4f4f4f",
                         }}
                       >
                         <div>{skill?.name}</div>
@@ -215,52 +221,50 @@ const SkillItemCard = ({ category, refreshData }) => {
                             floating
                             className="shadow-0 errorBtn"
                             onMouseOver={(e) => {
-                              e.currentTarget.style.backgroundColor = "#ad8d48";
+                              e.currentTarget.style.backgroundColor = "#E2EAF7";
                               e.currentTarget.querySelector("svg").style.color =
-                                "#FBF0DB";
+                                "#2F5AA2";
                             }}
                             onMouseOut={(e) => {
                               e.currentTarget.style.backgroundColor =
                                 "transparent";
                               e.currentTarget.querySelector("svg").style.color =
-                                "#77560B";
+                                "#4f4f4f";
                             }}
                             style={{
-                              color: "#77560B",
                               backgroundColor: "transparent",
                             }}
-                              onClick={(e) => {
-                                setSelectedSkill(skill);
-                                setEditSkillModalOpen(true);
-                              }}
+                            onClick={(e) => {
+                              setSelectedSkill(skill);
+                              setEditSkillModalOpen(true);
+                            }}
                           >
-                            <FiEdit2 style={{ color: "#77560B" }} />
+                            <FiEdit2 style={{ color: "#4f4f4f" }} />
                           </MDBBtn>
                           <MDBBtn
                             size="sm"
                             floating
                             className="shadow-0 errorBtn"
                             onMouseOver={(e) => {
-                              e.currentTarget.style.backgroundColor = "#ad8d48";
+                              e.currentTarget.style.backgroundColor = "#E2EAF7";
                               e.currentTarget.querySelector("svg").style.color =
-                                "#FBF0DB";
+                                "#2F5AA2";
                             }}
                             onMouseOut={(e) => {
                               e.currentTarget.style.backgroundColor =
                                 "transparent";
                               e.currentTarget.querySelector("svg").style.color =
-                                "#77560B";
+                                "#4f4f4f";
                             }}
                             style={{
-                              color: "#77560B",
                               backgroundColor: "transparent",
                             }}
-                            //   onClick={(e) => {
-                            //     setSelectedClass(classItem);
-                            //     setEditClassModalOpen(true);
-                            //   }}
+                              onClick={(e) => {
+                                setSelectedSkill(skill);
+                                setAsignSkillModalOpen(true);
+                              }}
                           >
-                            <FiUser style={{ color: "#77560B" }} />
+                            <FiUser style={{ color: "#4f4f4f" }} />
                           </MDBBtn>
                         </div>
                       </MDBBadge>
@@ -272,37 +276,43 @@ const SkillItemCard = ({ category, refreshData }) => {
           })}
         </div>
       </div>
-      {addLevelModalOpen && (
-        <AddLevelModal
-          openModal={addLevelModalOpen}
-          setOpenModal={setAddLevelModalOpen}
-          category={selectedCategory}
-          refreshData={refreshData}
-        />
-      )}
+
       {editCategoryModalOpen && (
         <EditCategoryModal
           openModal={editCategoryModalOpen}
           setOpenModal={setEditCategoryModalOpen}
           category={selectedCategory}
           refreshData={refreshData}
+          mainSkillId={mainSkillId}
         />
       )}
-      {addSkillModalOpen && (
-        <AddSkillModal
-          openModal={addSkillModalOpen}
-          setOpenModal={setAddSkillModalOpen}
-          level={selectedLevel}
+
+      {addLevelModalOpen && (
+        <AddLevelModal
+          openModal={addLevelModalOpen}
+          setOpenModal={setAddLevelModalOpen}
+          category={selectedCategory}
           refreshData={refreshData}
+          mainSkillId={mainSkillId}
         />
       )}
-      
       {editLevelModalOpen && (
         <EditLevelModal
           openModal={editLevelModalOpen}
           setOpenModal={setEditLevelModalOpen}
           level={selectedLevel}
           refreshData={refreshData}
+          mainSkillId={mainSkillId}
+        />
+      )}
+
+      {addSkillModalOpen && (
+        <AddSkillModal
+          openModal={addSkillModalOpen}
+          setOpenModal={setAddSkillModalOpen}
+          level={selectedLevel}
+          refreshData={refreshData}
+          mainSkillId={mainSkillId}
         />
       )}
       {editSkillModalOpen && (
@@ -311,6 +321,17 @@ const SkillItemCard = ({ category, refreshData }) => {
           setOpenModal={setEditSkillModalOpen}
           skill={selectedSkill}
           refreshData={refreshData}
+          mainSkillId={mainSkillId}
+        />
+      )}
+
+      {assignSkillModalOpen && (
+        <AssignSkillModal
+          openModal={assignSkillModalOpen}
+          setOpenModal={setAsignSkillModalOpen}
+          skill={selectedSkill}
+          refreshData={refreshData}
+          mainSkillId={mainSkillId}
         />
       )}
     </>

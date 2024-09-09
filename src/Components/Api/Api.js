@@ -33,3 +33,6 @@ export const putEditLevelAPI = "https://projectts.sirafgroup.com/v1/skill/levelA
 
 export const postAddSkillAPI = "https://projectts.sirafgroup.com/v1/skill/skillApi/addSkill/"
 export const putEditSkillAPI = "https://projectts.sirafgroup.com/v1/skill/skillApi/editSkill/"
+
+export const getUsersAPI =  "https://auth.sirafgroup.com/user/users/getUsers/"
+export const postAddUserSkillAPI = "https://projectts.sirafgroup.com/v1/user/userSkillApi/addUserSkill/"
