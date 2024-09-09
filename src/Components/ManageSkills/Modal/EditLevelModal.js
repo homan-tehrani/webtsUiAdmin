@@ -11,7 +11,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { putEditLevelAPI } from "../../Api/Api";
 
-const EditLevelModal = ({ openModal, setOpenModal, refreshData, level }) => {
+const EditLevelModal = ({ openModal, setOpenModal, refreshData, level,mainSkillId }) => {
   const token = "Bearer " + localStorage.getItem("TOKEN");
 
   const [data, setDate] = useState({
@@ -38,7 +38,7 @@ const EditLevelModal = ({ openModal, setOpenModal, refreshData, level }) => {
     axios(config)
       .then(function (res) {
         toast.success(res?.data?.message);
-        refreshData(level?.id);
+        refreshData(mainSkillId);
         setOpenModal(false);
       })
       .catch(function (error) {
@@ -78,7 +78,7 @@ const EditLevelModal = ({ openModal, setOpenModal, refreshData, level }) => {
                 />
               </div>
               <div>
-                <label style={{ marginRight: "5px" }}>وزن</label>
+                <label style={{ marginRight: "5px" }}>تجربه</label>
                 <input
                   name="minExp"
                   onChange={changeHandler}

@@ -8,7 +8,7 @@ import AddCategoryModal from "../Modal/AddCategoryModal";
 import SkillItemCard from "./SkillItemCard";
 import "./style.css";
 
-const Table = (props) => {
+const Table = () => {
   const token = localStorage.getItem("TOKEN");
   const [mainSkills, setMainSkills] = useState(undefined);
   const [skillItems, setSkillItems] = useState(undefined);
@@ -73,10 +73,10 @@ const Table = (props) => {
         <div className="d-flex justify-content-center flex-column">
           <MDBAccordion borderless flush>
             {mainSkills.length !== 0 ? (
-              mainSkills.map((skill) => (
+              mainSkills.map((mainSkill) => (
                 <MDBAccordionItem
                   btnClassName="accBtn"
-                  collapseId={skill.id}
+                  collapseId={mainSkill.id}
                   headerTitle={
                     <div
                       style={{
@@ -87,7 +87,7 @@ const Table = (props) => {
                       }}
                     >
                       <span style={{ width: "97%", textAlign: "left" }}>
-                        {skill.name}
+                        {mainSkill.name}
                       </span>
                       <div>
                         <MDBIcon
@@ -97,7 +97,7 @@ const Table = (props) => {
                           onClick={(e) => {
                             setAddCategoryModalOpen(true);
                             e.stopPropagation();
-                            setSelectedMainSkill(skill);
+                            setSelectedMainSkill(mainSkill);
                           }}
                           style={{ cursor: "pointer", fontSize: "14px" }}
                           className="plusBtn"
@@ -105,11 +105,11 @@ const Table = (props) => {
                       </div>
                     </div>
                   }
-                  key={skill?.id}
+                  key={mainSkill?.id}
                   onClick={() => {
-                    getSkillItems(skill?.id);
+                    getSkillItems(mainSkill?.id);
                   }}
-                  show={activeItem === skill?.id}
+                  show={activeItem === mainSkill?.id}
                   style={{
                     boxShadow: "0px 0px 15px -4px rgba(0,0,0,0.1)",
                     marginTop: "10px",
@@ -118,13 +118,14 @@ const Table = (props) => {
                     height: "auto",
                   }}
                 >
-                  {skillItems && activeItem === skill.id ? (
+                  {skillItems && activeItem === mainSkill.id ? (
                     skillItems.category.length !== 0 ? (
                       skillItems.category.map((category) => (
                         <SkillItemCard
                           category={category}
                           key={category.id}
                           refreshData={getSkillItems}
+                          mainSkillId = {mainSkill.id}
                         />
                       ))
                     ) : (
@@ -153,7 +154,7 @@ const Table = (props) => {
               mainSkill={selectedMainSkill}
               openModal={addCategoryModalOpen}
               setOpenModal={setAddCategoryModalOpen}
-              // refreshData = {getSkillItems}
+              refreshData = {getSkillItems}
             />
           )}
         </div>

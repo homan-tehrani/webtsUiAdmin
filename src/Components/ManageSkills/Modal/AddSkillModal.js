@@ -11,7 +11,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { postAddSkillAPI } from "../../Api/Api";
 
-const AddSkillModal = ({ openModal, setOpenModal, refreshData, level }) => {
+const AddSkillModal = ({ openModal, setOpenModal, refreshData, level,mainSkillId }) => {
   const token = "Bearer " + localStorage.getItem("TOKEN");
   const [data, setDate] = useState({ name: "", weight: "" });
   const changeHandler = (e) => {
@@ -33,7 +33,7 @@ const AddSkillModal = ({ openModal, setOpenModal, refreshData, level }) => {
     axios(config)
       .then(function (res) {
         toast.success(res?.data?.message);
-        refreshData(level?.id);
+        refreshData(mainSkillId);
         setOpenModal(false);
       })
       .catch(function (error) {

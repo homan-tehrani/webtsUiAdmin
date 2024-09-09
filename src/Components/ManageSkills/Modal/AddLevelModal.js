@@ -11,7 +11,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { postAddLevelAPI } from "../../Api/Api";
 
-const AddLevelModal = ({ openModal, setOpenModal, refreshData, category }) => {
+const AddLevelModal = ({ openModal, setOpenModal, refreshData, category,mainSkillId }) => {
   const token = "Bearer " + localStorage.getItem("TOKEN");
   const [data, setDate] = useState({ name: "", minExp: "" });
   const changeHandler = (e) => {
@@ -33,7 +33,7 @@ const AddLevelModal = ({ openModal, setOpenModal, refreshData, category }) => {
     axios(config)
       .then(function (res) {
         toast.success(res?.data?.message);
-        refreshData(category?.id);
+        refreshData(mainSkillId);
         setOpenModal(false);
       })
       .catch(function (error) {

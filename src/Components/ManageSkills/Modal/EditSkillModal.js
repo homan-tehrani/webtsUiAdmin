@@ -11,7 +11,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { putEditSkillAPI } from "../../Api/Api";
 
-const EditSkillModal = ({ openModal, setOpenModal, refreshData, skill }) => {
+const EditSkillModal = ({ openModal, setOpenModal, refreshData, skill,mainSkillId }) => {
   const token = "Bearer " + localStorage.getItem("TOKEN");
 
   const [data, setDate] = useState({
@@ -38,7 +38,7 @@ const EditSkillModal = ({ openModal, setOpenModal, refreshData, skill }) => {
     axios(config)
       .then(function (res) {
         toast.success(res?.data?.message);
-        refreshData(skill?.id);
+        refreshData(mainSkillId);
         setOpenModal(false);
       })
       .catch(function (error) {
