@@ -5,11 +5,13 @@ const CountContext = createContext()
 const CountProvider = ({children}) => {
     const [toggleModal, setToggleModal] = useState(false)
     const [toggleModalContent, setToggleModalContent] = useState(false)
+    const [toggleModalTime, setToggleModalTime] = useState(false)
     const [toggleModalUser, setToggleModalUser] = useState(false)
     const [idOperation, setIdOperation] = useState(false)
     const [loaderStatus, setLoaderStatus] = useState(false)
     // const [currentPage, setCurrentPage] = useState(1);
     const [itemLiset, setItemLiset] = useState([]);
+    const [itemLisetTime, setItemLisetTime] = useState([]);
     const [dataForm, setDataForm] = useState([]);
     const [data, setData] = useState([]);
     const [idData, setIdData] = useState([]);
@@ -45,10 +47,12 @@ const CountProvider = ({children}) => {
             stateLoad: [load, setLoad],
             stateModal: [toggleModal, setToggleModal],
             stateModalContent: [toggleModalContent, setToggleModalContent],
+            stateModalTime: [toggleModalTime, setToggleModalTime],
             stateModalUser: [toggleModalUser, setToggleModalUser],
             stateOperation: [idOperation, setIdOperation],
             // stateCurrentPage: [currentPage, setCurrentPage],
             stateItemLiset: [itemLiset, setItemLiset],
+            stateItemLisetTime: [itemLisetTime, setItemLisetTime],
             stateDataForm: [dataForm, setDataForm],
             stateData: [data, setData],
             stateDataEdit: [dataEdit, setDataEdit],

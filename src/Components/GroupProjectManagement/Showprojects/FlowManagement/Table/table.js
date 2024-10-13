@@ -24,7 +24,6 @@ const Table = ({updateCounter}) => {
 
 
   useEffect(() => {
-    console.log(updateCounter)
     const token = localStorage.getItem("TOKEN");
     var config = {
       method: "get",

@@ -51,14 +51,8 @@ const Flowmanagement = () => {
             <Breadcrumbs
               Breadcrumb={[
                 ["مدیریت گروه پروژه ها", "/admin/group-project-management"],
-                [
-                  "پروژه ها",
-                  `/admin/group-project-management/project/${groupId}`,
-                ],
-                [
-                  "مدیریت جریان  ",
-                  `/admin/group-project-management/project/${groupId}/flow-management/${projectId}/${catType}`,
-                ],
+                ["پروژه ها",`/admin/group-project-management/project/${groupId}`],
+                ["مدیریت جریان  ",`/admin/group-project-management/project/${groupId}/flow-management/${projectId}/${catType}`],
               ]}
             />
             <Modal
