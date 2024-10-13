@@ -6,15 +6,47 @@ import {
   MDBTableBody,
   MDBTableHead,
 } from "mdb-react-ui-kit";
-
+import { ApiWorkFlow } from "../../../../../Api/Api";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { useParams } from "react-router-dom";
+import { useCountState } from "../../../../../../providers/CountProvider";
 
 const Table = ({ data }) => {
 
-  const deleteHandler = () => {
-    console.log("no api")
-  }
+  const { projectId , catType } = useParams();
+  const { stateModalTime, stateItemLisetTime, stateModalUser } = useCountState();
+  const [toggleModalTime, setToggleModalTime] = stateModalTime;
+  const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
 
-  
+
+  const deleteHandler = (uresId) => {
+    var config = {};
+    const token = localStorage.getItem("TOKEN");
+    console.log(uresId)
+    config = {
+      method: "delete",
+      url: `${ApiWorkFlow}v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/deleteUserProjectFlow/`,
+      data: {
+        project_workFlow_id: projectId ,
+        user_id: uresId ,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config)
+      .then((res) => {
+        toast.success(res.data.message);
+        // setUpdateCounter(updateCounter + 1);
+        // setSelectFilter("");
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+  };
+
+
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -36,10 +68,21 @@ const Table = ({ data }) => {
 
                   <td>{item.createAt}</td>
                   <td>
+                    <MDBBtn size="sm" onClick={function (event) {
+                        setToggleModalTime(!toggleModalTime);
+                        setItemLisetTime([
+                          "Time-assignment",
+                          // item.id,
+                          // item.teams,
+                          // item.workFlow_id.id,
+                        ]);
+                      }}>
+                      مدیریت زمان بندی
+                    </MDBBtn>
                     <MDBBtn
-                    size="sm"
+                      size="sm"
                       className="bg-danger"
-                      onClick={deleteHandler}
+                      onClick={() => deleteHandler(item.members[0].id)}
                     >
                       حذف
                     </MDBBtn>
