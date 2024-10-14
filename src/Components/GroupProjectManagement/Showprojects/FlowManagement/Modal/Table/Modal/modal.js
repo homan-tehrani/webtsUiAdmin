@@ -56,10 +56,10 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
 
-    if (itemLiset.includes("Team-assignment")) {
+    if (itemLisetTime.includes("Team-assignment")) {
       var config2 = {
         method: "get",
-        url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
+        url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLisetTime[3]}`,
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -73,7 +73,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           toast.error(error.response?.data?.message);
         });
     }
-  }, [itemLiset]);
+  }, [itemLisetTime]);
 
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
@@ -82,7 +82,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const sendData = () => {
     var config = {};
     const token = localStorage.getItem("TOKEN");
-    if (itemLiset[0] === "add-flow") {
+    if (itemLisetTime[0] === "add-flow") {
       config = {
         method: "post",
         url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/addProjectWorkFlow/`,
@@ -95,12 +95,12 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           Authorization: `Bearer ${token}`,
         },
       };
-    } else if (itemLiset[0] === "Team-assignment") {
+    } else if (itemLisetTime[0] === "Team-assignment") {
       config = {
         method: "post",
         url: `${ApiWorkFlow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
         data: {
-          PworkFlow_id: itemLiset[1],
+          PworkFlow_id: itemLisetTime[1],
           team_id: parseInt(selectFilter),
         },
         headers: {
