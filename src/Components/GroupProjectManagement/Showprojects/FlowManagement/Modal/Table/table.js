@@ -11,25 +11,24 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { useParams } from "react-router-dom";
 import { useCountState } from "../../../../../../providers/CountProvider";
-
+import Modal from "./Modal/modal";
 const Table = ({ data }) => {
-
-  const { projectId , catType } = useParams();
-  const { stateModalTime, stateItemLisetTime, stateModalUser } = useCountState();
+  const { projectId, catType } = useParams();
+  const { stateModalTime, stateItemLisetTime, stateModalUser } =
+    useCountState();
   const [toggleModalTime, setToggleModalTime] = stateModalTime;
   const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
-
 
   const deleteHandler = (uresId) => {
     var config = {};
     const token = localStorage.getItem("TOKEN");
-    console.log(uresId)
+    console.log(uresId);
     config = {
       method: "delete",
       url: `${ApiWorkFlow}v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/deleteUserProjectFlow/`,
       data: {
-        project_workFlow_id: projectId ,
-        user_id: uresId ,
+        project_workFlow_id: projectId,
+        user_id: uresId,
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -45,7 +44,6 @@ const Table = ({ data }) => {
         console.log(error);
       });
   };
-
 
   return (
     <div className={"wrapper__table-operation"}>
@@ -68,21 +66,39 @@ const Table = ({ data }) => {
 
                   <td>{item.createAt}</td>
                   <td>
-                    <MDBBtn size="sm" onClick={function (event) {
+                    <MDBBtn
+                      size="sm"
+                      onClick={function (event) {
                         setToggleModalTime(!toggleModalTime);
                         setItemLisetTime([
-                          "Time-assignment",
+                          "Time-management",
                           // item.id,
                           // item.teams,
                           // item.workFlow_id.id,
                         ]);
-                      }}>
+                      }}
+                    >
                       مدیریت زمان بندی
                     </MDBBtn>
-                    <MDBBtn
+                    {/* <MDBBtn
                       size="sm"
                       className="bg-danger"
                       onClick={() => deleteHandler(item.members[0].id)}
+                    >
+                      حذف
+                    </MDBBtn> */}
+                    <MDBBtn
+                      size="sm"
+                      className="bg-danger"
+                      onClick={function (event) {
+                        setToggleModalTime(!toggleModalTime);
+                        setItemLisetTime([
+                          "delete",
+                          // item.id,
+                          // item.teams,
+                          // item.workFlow_id.id,
+                        ]);
+                      }}
                     >
                       حذف
                     </MDBBtn>
@@ -96,6 +112,7 @@ const Table = ({ data }) => {
             )}
           </MDBTableBody>
         </MDBTable>
+        <Modal />
       </div>
     </div>
   );
