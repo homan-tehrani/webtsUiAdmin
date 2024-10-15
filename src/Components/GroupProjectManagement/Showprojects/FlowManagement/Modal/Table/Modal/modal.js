@@ -14,12 +14,16 @@ import {
   MDBInput,
   MDBTextArea,
 } from "mdb-react-ui-kit";
-import { useCountState } from "../../../../../providers/CountProvider";
-import { ApiWorkFlow } from "../../../../Api/Api";
+import { useCountState } from "../../../../../../../providers/CountProvider";
+import { ApiWorkFlow } from "../../../../../../Api/Api";
 import { useParams } from "react-router-dom";
 // import Table from "./Table/table";
 import DatePicker, { DateObject, Value } from "react-multi-date-picker";
 import TimePicker from "react-multi-date-picker/plugins/time_picker";
+import Toolbar from "react-multi-date-picker/plugins/toolbar";
+import persian from "react-date-object/calendars/persian";
+import persian_fa from "react-date-object/locales/persian_fa";
+import weekends from "react-multi-date-picker/plugins/highlight_weekends";
 
 const Modal = ({ updateCounter, setUpdateCounter }) => {
   const { stateModalTime, stateItemLisetTime } = useCountState();
@@ -135,22 +139,20 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
               }`}
             >
               <MDBModalTitle>
-                {itemLisetTime[0] === "Team-assignment"
-                  ? " مدیریت تیم"
-                  : itemLisetTime[0] === "add-flow"
-                  ? " افزودن جریان "
+                {itemLisetTime[0] === "Time-management"
+                  ? " مدیریت زمان بندی"
                   : "حذف جریان"}
               </MDBModalTitle>
               <MDBBtn
                 className="btn-close btn-close-white"
                 color="none"
-                onClick={() => setToggleModalContent(!toggleModalContent)}
+                onClick={() => setToggleModalTime(!toggleModalTime)}
               ></MDBBtn>
             </MDBModalHeader>
             <MDBModalBody>
-              {itemLisetTime[0] === "Team-assignment" && (
+              {itemLisetTime[0] === "Time-management" && (
                 <>
-                  <div className="d-flex col-6 mb-4">
+                  {/* <div className="d-flex col-6 mb-4">
                     <select
                       onChange={SelectFil}
                       className="form-select"
@@ -172,23 +174,59 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                     <MDBBtn className=" mx-2 rounded-3 " onClick={sendData}>
                       افزودن
                     </MDBBtn>
-                  </div>
-                  {/* <Table data={itemLiset[2]} updateCounter={updateCounter}/> */}
+                  </div> */}
                   <DatePicker
                     id="datePicker"
-                    value={value}
-                    onChange={(date) => setValue(date?.toString())}
+                    // value={value}
+                    // onChange={(date) => setValue(date?.toString())}
                     inputClass="custom-input"
                     ref={datePickerRef}
                     editable={false}
                     onOpenPickNewDate={false}
-                    placeholder={placeholder}
-                    minDate={minDate}
-                    maxDate={maxDate}
+                    placeholder={"شروع"}
+                    // minDate={minDate}
+                    // maxDate={maxDate}
                     calendar={persian}
-                    format={format}
+                    format={"YYYY-MM-DD,HH:mm:ss"}
                     style={{ fontFamily: "IRANSans" }}
-                    locale={locale}
+                    locale={persian_fa}
+                    calendarPosition="bottom-center"
+                    monthYearSeparator="|"
+                    plugins={[
+                      weekends([6]),
+                      <Toolbar
+                        position="bottom"
+                        sort={["deselect", "today"]}
+                        names={{
+                          today: "امروز",
+                          deselect: "حذف",
+                          close: "بستن",
+                        }}
+                        onClick={() => datePickerRef.current.closeCalendar()}
+                      />,
+                      <TimePicker
+                        position="bottom"
+                        hStep={2}
+                        mStep={3}
+                        sStep={4}
+                      />,
+                    ]}
+                  />
+                  <DatePicker
+                    id="datePicker"
+                    // value={value}
+                    // onChange={(date) => setValue(date?.toString())}
+                    inputClass="custom-input"
+                    ref={datePickerRef}
+                    editable={false}
+                    onOpenPickNewDate={false}
+                    placeholder={"پایان"}
+                    // minDate={minDate}
+                    // maxDate={maxDate}
+                    calendar={persian}
+                    format={"YYYY-MM-DD,HH:mm:ss"}
+                    style={{ fontFamily: "IRANSans" }}
+                    locale={persian_fa}
                     calendarPosition="bottom-center"
                     monthYearSeparator="|"
                     plugins={[
@@ -213,56 +251,13 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                   />
                 </>
               )}
-              {itemLisetTime[0] === "add-flow" && (
-                <div className="pt-3">
-                  <select
-                    onChange={(e) => SelectFil(e)}
-                    className="form-select mb-3"
-                    aria-label="Default select example"
-                    defaultValue={selectFilter}
-                    value={selectFilter}
-                  >
-                    <option value={"DEFAULT"} disabled="disabled" hidden>
-                      جریان
-                    </option>
-                    {optionFlow &&
-                      optionFlow?.map((item, index) => (
-                        <>
-                          <option
-                            key={index}
-                            value={item.id}
-                            disabled="disabled"
-                            className="bg-secondary text-dark"
-                          >
-                            {item.name}
-                          </option>
-
-                          {item.items.map((itemm, indexx) => (
-                            <>
-                              <option key={indexx} value={itemm.id}>
-                                {itemm.name}
-                              </option>
-                            </>
-                          ))}
-                        </>
-                      ))}
-                  </select>
-                  <MDBInput
-                    onChange={(e) => setWhight(e.target.value)}
-                    value={whight}
-                    label="وزن"
-                    id="name"
-                    type="number"
-                  />
-                </div>
-              )}
               {itemLisetTime[0] === "delete" && (
                 <span>آیا از حذف کردن این جریان مطمعن هستید ؟</span>
               )}
             </MDBModalBody>
             <MDBModalFooter>
               <>
-                {itemLisetTime[0] === "add-flow" && (
+                {itemLisetTime[0] === "Time-management" && (
                   <MDBBtn onClick={() => sendData()}> ثبت </MDBBtn>
                 )}
                 {itemLisetTime[0] === "delete" && (
@@ -272,14 +267,12 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                 )}
               </>
 
-              {itemLisetTime[0] != "Team-assignment" && (
-                <MDBBtn
-                  color="secondary"
-                  onClick={() => setToggleModalContent(!toggleModalContent)}
-                >
-                  انصراف
-                </MDBBtn>
-              )}
+              <MDBBtn
+                color="secondary"
+                onClick={() => setToggleModalTime(!toggleModalTime)}
+              >
+                انصراف
+              </MDBBtn>
             </MDBModalFooter>
           </MDBModalContent>
         </MDBModalDialog>
