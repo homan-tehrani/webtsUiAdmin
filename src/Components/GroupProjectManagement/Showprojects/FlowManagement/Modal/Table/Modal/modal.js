@@ -13,8 +13,11 @@ import {
   MDBIcon,
   MDBInput,
   MDBTextArea,
+  MDBTableBody,
   MDBAccordion,
   MDBAccordionItem,
+  MDBTableHead,
+  MDBTable,
 } from "mdb-react-ui-kit";
 import { useCountState } from "../../../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../../../Api/Api";
@@ -40,6 +43,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [endTime, setEndTime] = useState("02:15");
   const [selectedDays, setSelectedDays] = useState([]); // لیست روزهای انتخاب‌شده
   const [inputValue, setInputValue] = useState("");
+  const [getTimeUser, setGetTimeUser] = useState("");
+  const [status, setStatus] = useState(false);
 
   const daysOfWeek = [
     { name: "شنبه", value: 0 },
@@ -54,19 +59,18 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [selectedItem, setSelectedItem] = useState({
     id: "",
     name: "",
-  }); 
+  });
   const { catType } = useParams();
   const { projectId } = useParams();
   const handleSelect = (value) => {
     setSelectedItem({
-      id: value.id, 
-      name: value.name, 
+      id: value.id,
+      name: value.name,
     });
   };
   const handleInputChange = (e) => {
     setInputValue(e.target.value);
   };
-
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
@@ -130,6 +134,28 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     }
   }, [itemLisetTime]);
 
+  useEffect(() => {
+    if (itemLisetTime[0] === "Time-management") {
+      const token = localStorage.getItem("TOKEN");
+
+      var config = {
+        method: "get",
+        url: `${ApiWorkFlow}v1/userSchedule/userScheduleApi/userScheduleByProjectFlow/?user_project_workFlow_id=${itemLisetTime[1]}`,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+      axios(config)
+        .then(function (res) {
+          setGetTimeUser(res.data.data);
+        })
+        .catch(function (error) {
+          console.log(error);
+          toast.error(error.response?.data?.message);
+        });
+    }
+  }, [itemLisetTime, status]);
+
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
   };
@@ -152,8 +178,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         data: {
           startTime: startTime,
           endTime: endTime,
-          scheduleCategory_id: selectedItem.id ,
-          name: inputValue ? inputValue : selectedItem.name ,
+          scheduleCategory_id: selectedItem.id,
+          name: inputValue ? inputValue : selectedItem.name,
           weekDays: selectedDays,
           UserProjectWorkFlow_id: itemLisetTime[1],
         },
@@ -177,6 +203,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     axios(config)
       .then((res) => {
         toast.success(res.data.message);
+        setStatus(!status);
         setUpdateCounter(updateCounter + 1);
         setSelectFilter("");
       })
@@ -184,8 +211,21 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         console.log(error);
       });
   };
-
   const datePickerRef = useRef();
+  const daysOfWeek2 = [
+    "شنبه",
+    "یکشنبه",
+    "دوشنبه",
+    "سه‌شنبه",
+    "چهارشنبه",
+    "پنج‌شنبه",
+    "جمعه",
+  ];
+  const convertWeekDaysToNames = (weekDays) => {
+    const daysArray = JSON.parse(weekDays); // تبدیل رشته به آرایه
+    return daysArray.map((day) => daysOfWeek2[day]).join(", ");
+  };
+
   return (
     <>
       <MDBModal tabIndex="-1" show={toggleModalTime}>
@@ -193,7 +233,9 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           size={`${itemLisetTime[0] === "Time-management" && "lg"}`}
           centered={itemLisetTime[0] === "Team-assignment" ? false : true}
         >
-          <MDBModalContent style={{ zIndex: 1050, position: "relative" }}>
+          <MDBModalContent
+            style={{ zIndex: 1050, position: "relative", height: "75vh" }}
+          >
             <MDBModalHeader
               className={`${
                 itemLisetTime[0] === "delete" ? "bg-danger" : "bg-primary"
@@ -210,7 +252,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                 onClick={() => setToggleModalTime(!toggleModalTime)}
               ></MDBBtn>
             </MDBModalHeader>
-            <MDBModalBody>
+            <MDBModalBody style={{ overflow: "auto" }}>
               {itemLisetTime[0] === "Time-management" && (
                 <>
                   <TimePicker
@@ -295,6 +337,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       </div>
                     ))}
                   </div>
+
                   <div
                     style={{
                       display: "flex",
@@ -309,10 +352,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                         style={{ marginTop: "1px", padding: "15px" }}
                       />
                     </div>
-                    <MDBAccordion
-                      initialActive={1}
-                      style={{ width: "50%", padding: "0" }}
-                    >
+                    <MDBAccordion style={{ width: "50%", padding: "0" }}>
                       <MDBAccordionItem collapseId={1} headerTitle="دسته بندی">
                         {schedule.length !== 0 &&
                           schedule?.map((item, index) => (
@@ -327,7 +367,9 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                                     ? "#3472ce63"
                                     : "transparent",
                               }}
-                              onClick={() => handleSelect({ id: item.id, name: item.name })}
+                              onClick={() =>
+                                handleSelect({ id: item.id, name: item.name })
+                              }
                             >
                               {item.name}
                             </div>
@@ -335,6 +377,110 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       </MDBAccordionItem>
                     </MDBAccordion>
                   </div>
+                  <MDBTable
+                    align="middle"
+                    style={{
+                      marginTop: "30px",
+                    }}
+                  >
+                    <MDBTableHead className={"wrapper__thead"}>
+                      <tr>
+                        <th scope="col"> شماره</th>
+                        <th scope="col"> نام</th>
+                        <th scope="col"> زمان شروع </th>
+                        <th scope="col"> زمان پایان</th>
+                        <th scope="col"> روز ها </th>
+                        <th scope="col">عملیات</th>
+                      </tr>
+                    </MDBTableHead>
+                    <MDBTableBody>
+                      {getTimeUser &&
+                      getTimeUser !== "" &&
+                      getTimeUser.length !== 0 ? (
+                        getTimeUser?.map((item, index) => (
+                          <tr
+                            className={"wrapper__tbody-body border-bottom"}
+                            key={index}
+                          >
+                            <td>{index + 1}-</td>
+                            <td>{item.name}</td>
+                            <td>{item.startTime}</td>
+
+                            <td>{item.endTime}</td>
+                            <td>{convertWeekDaysToNames(item.weekDays)}</td>
+
+                            <td style={{display:"flex"}}>
+                              <MDBBtn size="sm">ویرایش</MDBBtn>
+                              <MDBBtn size="sm" className="bg-danger">
+                                حذف
+                              </MDBBtn>
+                            </td>
+                          </tr>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan={4}>ایتیمی یافت نشد</td>
+                        </tr>
+                      )}
+                    </MDBTableBody>
+                  </MDBTable>
+
+                  {/* <div
+                    style={{
+                      margin: " 15px  0px",
+                    }}
+                  >
+                    {getTimeUser &&
+                      getTimeUser !== "" &&
+                      getTimeUser.length !== 0 &&
+                      getTimeUser?.map((item, index) => (
+                        <div
+                          style={{
+                            display: "flex",
+                            margin: "10px 0",
+                          }}
+                        >
+                          <p
+                            style={{
+                              margin: " 0px  4px",
+                            }}
+                          >
+                            {index + 1}-
+                          </p>
+                          <p>{item.name}</p>
+                          <div
+                            style={{
+                              display: "flex",
+                              margin: "0px 5px",
+                            }}
+                          >
+                            <p
+                              style={{
+                                margin: " 0px  5px",
+                              }}
+                            >
+                              تاریخ شروع
+                            </p>
+                            <p
+                              style={{
+                                margin: " 0px  5px",
+                              }}
+                            >
+                              {item.startTime}
+                            </p>
+                          </div>
+                          <div
+                            style={{
+                              display: "flex",
+                              margin: "0px 5px",
+                            }}
+                          >
+                            <p>تاریخ پایان</p>
+                            <p>{item.endTime}</p>
+                          </div>
+                        </div>
+                      ))}
+                  </div> */}
                 </>
               )}
               {itemLisetTime[0] === "delete" && (

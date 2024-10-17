@@ -27,6 +27,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [selectFilter, setSelectFilter] = useState("");
   const [whight, setWhight] = useState("");
   const [data, setData] = useState("");
+  
 
   const { catType } = useParams();
   const { projectId } = useParams();
@@ -72,6 +73,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         });
     }
   }, [itemLiset]);
+
 
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
@@ -128,6 +130,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         console.log(error);
       });
   };
+
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>

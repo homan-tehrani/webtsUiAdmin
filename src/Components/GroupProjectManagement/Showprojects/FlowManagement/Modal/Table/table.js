@@ -1,4 +1,4 @@
-import React from "react";
+import React , {useEffect , useState} from "react";
 import {
   MDBBtn,
   MDBIcon,
@@ -44,6 +44,8 @@ const Table = ({ data }) => {
         console.log(error);
       });
   };
+
+
 
   return (
     <div className={"wrapper__table-operation"}>
