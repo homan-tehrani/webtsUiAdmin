@@ -36,16 +36,50 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [toggleModalTime, setToggleModalTime] = stateModalTime;
   const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
   const [optionFlow, setOptionFlow] = useState("");
-  const [selectFilter, setSelectFilter] = useState("");
   const [schedule, setSchedule] = useState("");
   const [data, setData] = useState("");
-  const [startTime, setStartTime] = useState("00:30"); // مقدار پیش‌فرض زمان شروع
-  const [endTime, setEndTime] = useState("02:15");
-  const [selectedDays, setSelectedDays] = useState([]); // لیست روزهای انتخاب‌شده
+  const [startTime, setStartTime] = useState("00:00");
+  const [endTime, setEndTime] = useState("00:00");
+  const [selectedDays, setSelectedDays] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [getTimeUser, setGetTimeUser] = useState("");
   const [status, setStatus] = useState(false);
+  const [openConfirm, setOpenConfirm] = useState(null);
+  const [editItem, setEditItem] = useState(null);
 
+  const { catType } = useParams();
+  const { projectId } = useParams();
+  const handleDeleteClick = (index) => {
+    setOpenConfirm(index);
+  };
+  const handleDelete = (id) => {
+    const token = localStorage.getItem("TOKEN");
+
+    var config = {};
+    config = {
+      method: "delete",
+      url: `${ApiWorkFlow}v1/userSchedule/userScheduleApi/deleteUserSchedule/`,
+      data: {
+        id: id,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config)
+      .then(function (res) {
+        toast.success(res.data.message);
+        setStatus(!status);
+        setOpenConfirm(!openConfirm);
+      })
+      .catch(function (error) {
+        console.log(error);
+        toast.error(error.response?.data?.message);
+      });
+  };
+  const handleCancelDelete = () => {
+    setOpenConfirm(!openConfirm);
+  };
   const daysOfWeek = [
     { name: "شنبه", value: 0 },
     { name: "یکشنبه", value: 1 },
@@ -55,13 +89,23 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     { name: "پنج‌شنبه", value: 5 },
     { name: "جمعه", value: 6 },
   ];
-
+  const daysOfWeek2 = [
+    "شنبه",
+    "یکشنبه",
+    "دوشنبه",
+    "سه‌شنبه",
+    "چهارشنبه",
+    "پنج‌شنبه",
+    "جمعه",
+  ];
+  const convertWeekDaysToNames = (weekDays) => {
+    const daysArray = JSON.parse(weekDays); // تبدیل رشته به آرایه
+    return daysArray.map((day) => daysOfWeek2[day]).join(", ");
+  };
   const [selectedItem, setSelectedItem] = useState({
     id: "",
     name: "",
   });
-  const { catType } = useParams();
-  const { projectId } = useParams();
   const handleSelect = (value) => {
     setSelectedItem({
       id: value.id,
@@ -70,6 +114,22 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   };
   const handleInputChange = (e) => {
     setInputValue(e.target.value);
+  };
+  const handleEditClick = (item) => {
+    setEditItem(item);
+    setStartTime(item.startTime);
+    setEndTime(item.endTime);
+    setSelectedItem({ id: item.category.id, name: item.category.name });
+    setInputValue(item.name);
+    setSelectedDays(JSON.parse(item.weekDays));
+  };
+  const handleCancelEdit = () => {
+    setEditItem(null); 
+    setStartTime("00:00"); 
+    setEndTime("00:00"); 
+    setSelectedItem({ id: "", name: "" }); 
+    setInputValue("");
+    setSelectedDays([]); 
   };
 
   useEffect(() => {
@@ -91,7 +151,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         toast.error(error.response?.data?.message);
       });
   }, [catType]);
-
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
 
@@ -111,7 +170,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         toast.error(error.response?.data?.message);
       });
   }, [catType, projectId]);
-
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
 
@@ -133,7 +191,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         });
     }
   }, [itemLisetTime]);
-
   useEffect(() => {
     if (itemLisetTime[0] === "Time-management") {
       const token = localStorage.getItem("TOKEN");
@@ -155,11 +212,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         });
     }
   }, [itemLisetTime, status]);
-
-  const SelectFil = (e) => {
-    setSelectFilter(e.target.value);
-  };
-
   const handleDayChange = (value) => {
     // بررسی اضافه یا حذف شدن روز از لیست
     if (selectedDays.includes(value)) {
@@ -193,7 +245,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         url: `${ApiWorkFlow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
         data: {
           PworkFlow_id: itemLisetTime[1],
-          team_id: parseInt(selectFilter),
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -204,26 +255,61 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
       .then((res) => {
         toast.success(res.data.message);
         setStatus(!status);
+        resetForm();
         setUpdateCounter(updateCounter + 1);
-        setSelectFilter("");
       })
       .catch(function (error) {
         console.log(error);
       });
   };
-  const datePickerRef = useRef();
-  const daysOfWeek2 = [
-    "شنبه",
-    "یکشنبه",
-    "دوشنبه",
-    "سه‌شنبه",
-    "چهارشنبه",
-    "پنج‌شنبه",
-    "جمعه",
-  ];
-  const convertWeekDaysToNames = (weekDays) => {
-    const daysArray = JSON.parse(weekDays); // تبدیل رشته به آرایه
-    return daysArray.map((day) => daysOfWeek2[day]).join(", ");
+  const handleUpdateSubmit = () => {
+    const token = localStorage.getItem("TOKEN");
+
+    const config = {
+      method: "put",
+      url: `${ApiWorkFlow}v1/userSchedule/userScheduleApi/editUserSchedule/`,
+      data: {
+        id: editItem.id,
+        startTime: startTime,
+        endTime: endTime,
+        scheduleCategory_id: selectedItem.id,
+        name: inputValue ? inputValue : selectedItem.name,
+        weekDays: selectedDays,
+        UserProjectWorkFlow_id:itemLisetTime[1],
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    axios(config)
+      .then((res) => {
+        toast.success(res.data.message);
+        setStatus(!status); 
+        setEditItem(null); 
+        resetForm();
+        setUpdateCounter(updateCounter + 1);
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error(error.response?.data?.message);
+      });
+  };
+
+ 
+  const toggleModal = () => {
+    setToggleModalTime(!toggleModalTime);
+    
+      resetForm(); 
+  };
+   const resetForm = () => {
+    setStartTime("00:00"); // Reset start time
+    setEndTime("00:00"); // Reset end time
+    setSelectedItem({ id: "", name: "" }); // Clear selected item
+    setInputValue(""); // Clear input value
+    setSelectedDays([]); // Clear selected days
+    setEditItem(null); // Clear edit state if used
+    setOpenConfirm(null); // Close any confirmation modals
   };
 
   return (
@@ -249,53 +335,56 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
               <MDBBtn
                 className="btn-close btn-close-white"
                 color="none"
-                onClick={() => setToggleModalTime(!toggleModalTime)}
+                onClick={toggleModal}
               ></MDBBtn>
             </MDBModalHeader>
             <MDBModalBody style={{ overflow: "auto" }}>
               {itemLisetTime[0] === "Time-management" && (
                 <>
-                  <TimePicker
-                    label="زمان شروع"
-                    value={startTime}
-                    step={60 * 15}
-                    style={{
-                      margin: "0px 15px",
-                      borderColor: startTime > endTime ? "red" : "initial",
-                      borderWidth: startTime > endTime ? "2px" : "1px",
-                      borderStyle: startTime > endTime ? "solid" : "none",
-                      borderRadius: "10px",
-                      padding: "3px",
-                    }}
-                    onChange={(e) => setStartTime(e.target.value)}
-                  />
-                  <TimePicker
-                    label="زمان پایان"
-                    value={endTime}
-                    step={60 * 15}
-                    style={{
-                      borderColor: startTime > endTime ? "red" : "initial",
-                      borderWidth: startTime > endTime ? "2px" : "1px",
-                      borderStyle: startTime > endTime ? "solid" : "none",
-                      borderRadius: "10px",
-                      padding: "3px",
-                    }}
-                    onChange={(e) => setEndTime(e.target.value)}
-                  />
+                  {/*    time    */}
                   <div>
-                    {startTime > endTime && (
-                      <>
-                        <p
-                          style={{
-                            color: "red",
-                          }}
-                        >
-                          زمان شروع نباید از زمان پایان بزرگتر باشد
-                        </p>
-                      </>
-                    )}
+                    <TimePicker
+                      label="زمان شروع"
+                      value={startTime}
+                      step={60 * 15}
+                      style={{
+                        margin: "0px 15px",
+                        borderColor: startTime > endTime ? "red" : "initial",
+                        borderWidth: startTime > endTime ? "2px" : "1px",
+                        borderStyle: startTime > endTime ? "solid" : "none",
+                        borderRadius: "10px",
+                        padding: "3px",
+                      }}
+                      onChange={(e) => setStartTime(e.target.value)}
+                    />
+                    <TimePicker
+                      label="زمان پایان"
+                      value={endTime}
+                      step={60 * 15}
+                      style={{
+                        borderColor: startTime > endTime ? "red" : "initial",
+                        borderWidth: startTime > endTime ? "2px" : "1px",
+                        borderStyle: startTime > endTime ? "solid" : "none",
+                        borderRadius: "10px",
+                        padding: "3px",
+                      }}
+                      onChange={(e) => setEndTime(e.target.value)}
+                    />
+                    <div>
+                      {startTime > endTime && (
+                        <>
+                          <p
+                            style={{
+                              color: "red",
+                            }}
+                          >
+                            زمان شروع نباید از زمان پایان بزرگتر باشد
+                          </p>
+                        </>
+                      )}
+                    </div>
                   </div>
-
+                  {/*    days   */}
                   <div
                     style={{
                       display: "flex",
@@ -328,16 +417,15 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                           style={{
                             width: "100%",
                             height: "100%",
-                            // display: "inline-block", // برای نمایش خطی چک‌باکس
-                            verticalAlign: "middle", // وسط‌چین کردن چک‌باکس به صورت عمودی
-                            margin: "0 4px ", // فاصله از سمت راست چک‌باکس
+                            verticalAlign: "middle",
+                            margin: "0 4px ",
                           }}
                         />
                         <label htmlFor={`day-${day.value}`}>{day.name}</label>
                       </div>
                     ))}
                   </div>
-
+                  {/*    name & cat    */}
                   <div
                     style={{
                       display: "flex",
@@ -377,6 +465,19 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       </MDBAccordionItem>
                     </MDBAccordion>
                   </div>
+                  {editItem && (
+                    <div style={{ marginTop: "15px" }}>
+                      <MDBBtn onClick={handleUpdateSubmit}>ثبت</MDBBtn>
+                      <MDBBtn
+                        color="secondary"
+                        onClick={handleCancelEdit}
+                        style={{ marginLeft: "10px" }}
+                      >
+                        انصراف
+                      </MDBBtn>
+                    </div>
+                  )}
+
                   <MDBTable
                     align="middle"
                     style={{
@@ -405,82 +506,65 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                             <td>{index + 1}-</td>
                             <td>{item.name}</td>
                             <td>{item.startTime}</td>
-
                             <td>{item.endTime}</td>
                             <td>{convertWeekDaysToNames(item.weekDays)}</td>
-
-                            <td style={{display:"flex"}}>
-                              <MDBBtn size="sm">ویرایش</MDBBtn>
-                              <MDBBtn size="sm" className="bg-danger">
+                            <td
+                              style={{ display: "flex", position: "relative" }}
+                            >
+                              <MDBBtn
+                                size="sm"
+                                onClick={() => handleEditClick(item)}
+                              >
+                                ویرایش
+                              </MDBBtn>
+                              <MDBBtn
+                                size="sm"
+                                className="bg-danger"
+                                onClick={() => handleDeleteClick(index)}
+                              >
                                 حذف
                               </MDBBtn>
+                              {openConfirm === index && (
+                                <div
+                                  style={{
+                                    position: "absolute",
+                                    backgroundColor: "white",
+                                    padding: "10px",
+                                    border: "1px solid #ccc",
+                                    borderRadius: "5px",
+                                    top: "35px",
+                                    zIndex: 1,
+                                  }}
+                                >
+                                  آیا از حذف کردن مطمئن هستید؟
+                                  <div style={{ marginTop: "10px" }}>
+                                    <MDBBtn
+                                      size="sm"
+                                      className="bg-danger"
+                                      onClick={() => handleDelete(item.id)}
+                                    >
+                                      بله
+                                    </MDBBtn>
+                                    <MDBBtn
+                                      size="sm"
+                                      color="secondary"
+                                      onClick={handleCancelDelete}
+                                    >
+                                      خیر
+                                    </MDBBtn>
+                                  </div>
+                                </div>
+                              )}
                             </td>
                           </tr>
                         ))
                       ) : (
                         <tr>
-                          <td colSpan={4}>ایتیمی یافت نشد</td>
+                          <td colSpan={6}>آیتمی یافت نشد</td>
                         </tr>
                       )}
                     </MDBTableBody>
                   </MDBTable>
-
-                  {/* <div
-                    style={{
-                      margin: " 15px  0px",
-                    }}
-                  >
-                    {getTimeUser &&
-                      getTimeUser !== "" &&
-                      getTimeUser.length !== 0 &&
-                      getTimeUser?.map((item, index) => (
-                        <div
-                          style={{
-                            display: "flex",
-                            margin: "10px 0",
-                          }}
-                        >
-                          <p
-                            style={{
-                              margin: " 0px  4px",
-                            }}
-                          >
-                            {index + 1}-
-                          </p>
-                          <p>{item.name}</p>
-                          <div
-                            style={{
-                              display: "flex",
-                              margin: "0px 5px",
-                            }}
-                          >
-                            <p
-                              style={{
-                                margin: " 0px  5px",
-                              }}
-                            >
-                              تاریخ شروع
-                            </p>
-                            <p
-                              style={{
-                                margin: " 0px  5px",
-                              }}
-                            >
-                              {item.startTime}
-                            </p>
-                          </div>
-                          <div
-                            style={{
-                              display: "flex",
-                              margin: "0px 5px",
-                            }}
-                          >
-                            <p>تاریخ پایان</p>
-                            <p>{item.endTime}</p>
-                          </div>
-                        </div>
-                      ))}
-                  </div> */}
                 </>
               )}
               {itemLisetTime[0] === "delete" && (
@@ -501,7 +585,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
 
               <MDBBtn
                 color="secondary"
-                onClick={() => setToggleModalTime(!toggleModalTime)}
+                onClick={toggleModal}
               >
                 انصراف
               </MDBBtn>
