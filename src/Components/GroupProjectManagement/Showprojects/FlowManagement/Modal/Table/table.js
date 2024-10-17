@@ -72,7 +72,7 @@ const Table = ({ data }) => {
                         setToggleModalTime(!toggleModalTime);
                         setItemLisetTime([
                           "Time-management",
-                          // item.id,
+                          item.id,
                           // item.teams,
                           // item.workFlow_id.id,
                         ]);
@@ -94,7 +94,7 @@ const Table = ({ data }) => {
                         setToggleModalTime(!toggleModalTime);
                         setItemLisetTime([
                           "delete",
-                          // item.id,
+                          item.id,
                           // item.teams,
                           // item.workFlow_id.id,
                         ]);

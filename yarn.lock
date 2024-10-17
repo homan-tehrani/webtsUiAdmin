@@ -2403,6 +2403,23 @@
   resolved "https://registry.npmjs.org/@leichtgewicht/ip-codec/-/ip-codec-2.0.5.tgz"
   integrity sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw==
 
+"@lit-labs/ssr-dom-shim@^1.2.0":
+  version "1.2.1"
+  resolved "https://registry.yarnpkg.com/@lit-labs/ssr-dom-shim/-/ssr-dom-shim-1.2.1.tgz#2f3a8f1d688935c704dbc89132394a41029acbb8"
+  integrity sha512-wx4aBmgeGvFmOKucFKY+8VFJSYZxs9poN3SDNQFF6lT6NrQUnHiPB2PWz2sc4ieEcAaYYzN+1uWahEeTq2aRIQ==
+
+"@lit/react@^1.0.0":
+  version "1.0.6"
+  resolved "https://registry.yarnpkg.com/@lit/react/-/react-1.0.6.tgz#9518ba471157becd1a3e6fb7ddc16bcef16be64e"
+  integrity sha512-QIss8MPh6qUoFJmuaF4dSHts3qCsA36S3HcOLiNPShxhgYPr4XJRnCBKPipk85sR9xr6TQrOcDMfexwbNdJHYA==
+
+"@lit/reactive-element@^2.0.4":
+  version "2.0.4"
+  resolved "https://registry.yarnpkg.com/@lit/reactive-element/-/reactive-element-2.0.4.tgz#8f2ed950a848016383894a26180ff06c56ae001b"
+  integrity sha512-GFn91inaUa2oHLak8awSIigYz0cU0Payr1rcFsrkf5OJ5eSPxElyZfKh0f2p9FsTiZWXQdWGJeXZICEfXXYSXQ==
+  dependencies:
+    "@lit-labs/ssr-dom-shim" "^1.2.0"
+
 "@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1":
   version "5.1.1-v1"
   resolved "https://registry.npmjs.org/@nicolo-ribaudo/eslint-scope-5-internals/-/eslint-scope-5-internals-5.1.1-v1.tgz"
@@ -2431,6 +2448,11 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
+"@open-wc/dedupe-mixin@^1.3.0":
+  version "1.4.0"
+  resolved "https://registry.yarnpkg.com/@open-wc/dedupe-mixin/-/dedupe-mixin-1.4.0.tgz#b3c58f8699b197bb5e923d624c720e67c9f324d6"
+  integrity sha512-Sj7gKl1TLcDbF7B6KUhtvr+1UCxdhMbNY5KxdU5IfMFWqL8oy1ZeAcCANjoB1TL0AJTcPmcCFsCbHf8X2jGDUA==
+
 "@pkgjs/parseargs@^0.11.0":
   version "0.11.0"
   resolved "https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz"
@@ -2450,6 +2472,13 @@
     loader-utils "^2.0.4"
     schema-utils "^3.0.0"
     source-map "^0.7.3"
+
+"@polymer/polymer@^3.0.0", "@polymer/polymer@^3.2.0":
+  version "3.5.2"
+  resolved "https://registry.yarnpkg.com/@polymer/polymer/-/polymer-3.5.2.tgz#af0e7e13976df53ace6728e841121c36aca351de"
+  integrity sha512-fWwImY/UH4bb2534DVSaX+Azs2yKg8slkMBHOyGeU2kKx7Xmxp6Lee0jP8p6B3d7c1gFUPB2Z976dTUtX81pQA==
+  dependencies:
+    "@webcomponents/shadycss" "^1.9.1"
 
 "@popperjs/core@2.11.5":
   version "2.11.5"
@@ -3157,6 +3186,1287 @@
   resolved "https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.2.0.tgz"
   integrity sha512-zuVdFrMJiuCDQUMCzQaD6KL28MjnqqN8XnAqiEq9PNm/hCPTSGfrXCOfwj1ow4LFb/tNymJPwsNbVePc1xFqrQ==
 
+"@vaadin/a11y-base@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/a11y-base/-/a11y-base-24.4.4.tgz#34fa574b6a0b86e6cc2ddb1184dac2622a4567ef"
+  integrity sha512-vBlpP7tZ5G9GOGWNOLolBD3F53o4u8AA8Dxtqs9rfJfrBeUOkLQl4JwQf+tn3jjIPhaUmr/OSEhthb034mTztA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/a11y-base@~24.4.11", "@vaadin/a11y-base@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/a11y-base/-/a11y-base-24.4.11.tgz#b262455a3278975266b1c61909722901e472a051"
+  integrity sha512-B0rnkfwRAe5A/QBsj6t5yzQrg423GxNPkXUKw0Gz/bCwK4n3Jg77A6jn9+ej1BFaex3jpfc4xtF0yevPSDY9tg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/accordion@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/accordion/-/accordion-24.4.4.tgz#4b595202cf46b0217e61325fce2114530a4432b9"
+  integrity sha512-0lASrGvvRE0b7ghQ9r598ae5dPEKK+pQr7IqCFVTFG8uUz9BWMlsPe/wMFKPY999QVhwHheszCYNb2ae4UalJA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/details" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/app-layout@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/app-layout/-/app-layout-24.4.4.tgz#02d3eaebb3f1b64f7474eb774b631599ec63fe71"
+  integrity sha512-NEinCvl8hOlHFHtV/1/ajeYCdRQ2Zp012pPJiKXGx2QgOfSqnkqTtMDI5W02qxDbx6HqobYWYrhR2jGKy6bORA==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/avatar-group@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/avatar-group/-/avatar-group-24.4.4.tgz#1e2596b47ca791133061b292162a9eb97a8e3408"
+  integrity sha512-pDxMx1bOZR/oQcSy1eKYwgbsmrYlF0BJcCITzqsvfeCL6VfVLt7DGgudD6xX4xKf1ThlVnqROLvOmnNpWcZ+xQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/avatar" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/list-box" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/avatar@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/avatar/-/avatar-24.4.4.tgz#858c278b7d4713039d24501dc7668ecfab431179"
+  integrity sha512-SHQu5kmaDptuhd+YYx9xsxzhkwCFYvhrHhcq2j+XENe5VCVU6nY5d9jgimD8upcXkyJkU9uukuHIrhE9L7/hBg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/tooltip" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/avatar@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/avatar/-/avatar-24.4.11.tgz#8f2d19d597692c22ba438c6abf0bd2f165834b64"
+  integrity sha512-hBSHdRY51sHNIsiLuwRDF6uOam6Z+1YYh8mF8gSZ0hAT1gDl4ybsUeCfmHbsvY1zGjuS52svTPvujOIkRii8fw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/tooltip" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/button@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/button/-/button-24.4.4.tgz#f91d1f194037d6be607cf2a9bfee21446d40e4f0"
+  integrity sha512-CftlXgcYTPIqvQRec/3luTq/sDcIivCTNVAL3B97IPVtQn5L+QILCgoStTHeQfxKDgK9CLHo7RCoKEeEdXf9Aw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/button@~24.4.11", "@vaadin/button@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/button/-/button-24.4.11.tgz#2271bd0d1dd51056dc32ff1f35122b7a94e6d6f0"
+  integrity sha512-CE6H88+m6plU1Y6srn3AFFVttrxF90Ao5DJZs6wP5ABJuyThAy8rqaJf8QE9GXupOM2C6Av3zUGn6iggMGxNEA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/checkbox-group@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/checkbox-group/-/checkbox-group-24.4.4.tgz#ae4c81a3ca42fb8c00793f3fa493e55caab672a4"
+  integrity sha512-FME2W/VrUxTFGQLM9IpWVQvN6qvJSoNQlgiyxRF7NbCYT9lG9lIAAXCWY4VG9iYdeUjafGj9bMmzt32s0H//pw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/checkbox" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/checkbox@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/checkbox/-/checkbox-24.4.4.tgz#d5260cec8e5fcbb435c64c983e352d28db4ac532"
+  integrity sha512-qZhZPeluZfU6apmYzGFqzW+dlHawzgS1xq0pNN1PGuhR8LS/XtTyP2AgOfsOUosimBYjX/6a/Ct5X75lXoN6Rw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/checkbox@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/checkbox/-/checkbox-24.4.11.tgz#e63b759661ddc9bba830845cd7ea1b8c1081151d"
+  integrity sha512-QgKhhPfR6Y+x1TLnoAptV7RICkl+RH1MYCZpALHeGPn5PAbBpajArLehRLjkoBTZD4k8v+3NkT3SWE8RV5KhhA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/combo-box@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/combo-box/-/combo-box-24.4.4.tgz#b937d4df755c87feb98d6c524b5186742e567ffb"
+  integrity sha512-YdvqnpBQDU6fgeI7oqiab1gBuLV2Tr2kKVrq78hyMbFU0s1DX6PrR5pnhETD1xPnWl2YntHTNYPRMChbWeL1sA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/combo-box@~24.4.11", "@vaadin/combo-box@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/combo-box/-/combo-box-24.4.11.tgz#7c9b2cb0c5b2b1089a15db82a7cd89fd353b4fe1"
+  integrity sha512-rQBm4RpNnYEZTT0ljPdH9KcBiwXW9bMc0ZoIOrat4tKXBmKnU1JFJcdyA6+bvX5WYT6YhV1zkfGU/JLPDDUggQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/input-container" "~24.4.11"
+    "@vaadin/item" "~24.4.11"
+    "@vaadin/lit-renderer" "~24.4.11"
+    "@vaadin/overlay" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/component-base@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/component-base/-/component-base-24.4.4.tgz#1510652e35fb44e782006275f8890da5c7003518"
+  integrity sha512-EGaOrM/EeUc8slIwPDKfFtNcvOEqgb+6iKK/U5RjlDLg95YlFzIXP9RzCRp3hqX0kAPK8ZYus4HLwVKZpYdZeA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/vaadin-development-mode-detector" "^2.0.0"
+    "@vaadin/vaadin-usage-statistics" "^2.1.0"
+    lit "^3.0.0"
+
+"@vaadin/component-base@~24.4.11", "@vaadin/component-base@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/component-base/-/component-base-24.4.11.tgz#4a4da5411e62e1dbdb563e2a48489ef8b46e6b69"
+  integrity sha512-QVxhA+WkKkwPkfJWcmtpG+H1pVPxIf4RJ4rgzUA6lAZKZyBWlG+wfOWyqT4XozRg0wsEXSzni7NzstrAAdnc7Q==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/vaadin-development-mode-detector" "^2.0.0"
+    "@vaadin/vaadin-usage-statistics" "^2.1.0"
+    lit "^3.0.0"
+
+"@vaadin/confirm-dialog@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/confirm-dialog/-/confirm-dialog-24.4.4.tgz#4844e67fed505d752c796e0843a63128b0cd73f4"
+  integrity sha512-V2Ly+xWuNGWm2Dr3pDMxIi54eMVcB/Yt6Hhe0Wt58dt3mTseholnAGFl/XElYXEl2D3RvOxMwV9VZnZH4fpRTA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/dialog" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/context-menu@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/context-menu/-/context-menu-24.4.4.tgz#2b7bf98ba42df2e3747c74fd645942f38e5aaf77"
+  integrity sha512-UWOFxwkiSvWHXlnvwTPnN5WHZMx3+9PA2IhGXOEombCVzcL4ZyQRy0vvdCX1XM5IaLi+ySxlAP9NGpM6DGa1Rg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/list-box" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/context-menu@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/context-menu/-/context-menu-24.4.11.tgz#2d88d15bad42e11bd118ab1f13008a06729c82c4"
+  integrity sha512-xIDvjQVwloOjpNd3Sny7ta704xmTzm3GGseSsf8/MELNqGEdR1TmVnrrcx45CMwR0iwuVFJ4J9y/8koUdAh7+A==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/item" "~24.4.11"
+    "@vaadin/list-box" "~24.4.11"
+    "@vaadin/lit-renderer" "~24.4.11"
+    "@vaadin/overlay" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/custom-field@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/custom-field/-/custom-field-24.4.4.tgz#2653b1775298efcb4bf081b3c31bd94283b86576"
+  integrity sha512-01g8iV0aJ5brmWWKMdjNaHgsAQHEZ1zNqlKuev8sCCmNkdYk9lxSOo2+SBp59ZovS8hlPgZ38GyvwMREK618Wg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/custom-field@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/custom-field/-/custom-field-24.4.11.tgz#d94eafff77efa79e50a8cc1b3e836f4bbfeb001c"
+  integrity sha512-36tUhRTeTF/rD+whF38BU9EwJio7cWqvV5UZs/P0TjNVbM0zgvH4rHdZ2OGBn0CeeUkC0LplQcEDSukFAocdyw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/date-picker@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/date-picker/-/date-picker-24.4.4.tgz#6642514cdf2824f8d5718fa2378e09cc2a3a998c"
+  integrity sha512-tsjMy+Ey15/Wo73+qUQVIA/L3afxKdzom+8kYORkHubphfZX1ZBlA1lEZd9QqtpIEPEM3e55mHjjFxpWjze+nA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.2.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/date-picker@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/date-picker/-/date-picker-24.4.11.tgz#bbe206bbfd20f96da49eca9d95361dea5f12ee6f"
+  integrity sha512-PTq2P5vqhtTR/SlsrLVDLpo5/7PvPkmxc4g0/GWg6aOvxiWm4JP9lb7fq3WXukLWWpU9cDCS23leolLpWHhgeg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.2.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/button" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/input-container" "~24.4.11"
+    "@vaadin/overlay" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/date-time-picker@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/date-time-picker/-/date-time-picker-24.4.4.tgz#654c5d095311d5b3e0aa82cafc6061eba184dabd"
+  integrity sha512-57z9S74VUV90EOI0D5AzZlM7wkt/eJ+nSOvSgfivoyCehyt0BeCX+gjWvdOXxeD2TgVWsvpQ34e6UOc1BoA5Hg==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/custom-field" "~24.4.4"
+    "@vaadin/date-picker" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/time-picker" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/details@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/details/-/details-24.4.4.tgz#2b1049e9af68a9ef62a3a6f6b2716ab779ab9f8f"
+  integrity sha512-mb8MmDJhHjbnA//aS5nDShVLNuut+fk3nOyKYXU/Qckohpbby1f9tONRPKOsMqwZQrQ0vb0Im3Cf9rM++4t1yg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/details@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/details/-/details-24.4.11.tgz#a772b2ef4a0c104d3240357dd939162b3f31435b"
+  integrity sha512-cDX6gaAEfV772sAtTFV79HXx7E0GkSNeRrzjNFg+OwulCs2I5eSu00OHRPvG3nx2Dl9om41Z4gQeym/dD9EZzA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/button" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/dialog@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/dialog/-/dialog-24.4.4.tgz#b4857cd65b63c393e3a1c78a7511348a46af5e0e"
+  integrity sha512-IM2eAWQgclUbsJ/7kKwMdwQnnq4HUZwxeygQFPcYFVySWdPm9uNfebaq/XHp2FDQ5IMzkrG5kN/UpBaivleI+g==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/dialog@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/dialog/-/dialog-24.4.11.tgz#93f1fe5791c0296094cc76b33ed1e357c58dece7"
+  integrity sha512-zhQJAwdB+oqW66FyPbFKpZhxkVQF58ll2oQjUcxCXH/N8GcylLsYEuJVMxWIBcH7ktA6AJ1EzAMrQziCQ5FOTg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/lit-renderer" "~24.4.11"
+    "@vaadin/overlay" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/email-field@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/email-field/-/email-field-24.4.4.tgz#ad07b75b452fb740bb1b0a570688959f195bae8b"
+  integrity sha512-CO06X+AEU7Mer6ipVlnBJ4REXvMOSipU0CJjM79eRMy82HdTa8UIIeMVC5ZaSNlo3vlnrKrkw9mAed1Ls/X11Q==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/text-field" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/field-base@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/field-base/-/field-base-24.4.4.tgz#e6fa89c5a80d3ecc007cc8561951568da5d30e34"
+  integrity sha512-+OiUNsSYjydEQBS545s3EGazsW9o1UWOPoqDl4f2r6F1eHNXkiG0nmxBw5Jw581k/BIR8qeREZbdAYb8Uc9EVw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/field-base@~24.4.11", "@vaadin/field-base@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/field-base/-/field-base-24.4.11.tgz#546c383d8eee41be822d8258c76685d66f1dbf04"
+  integrity sha512-DcJSA6v6CE9lAYXsCph4mkWr01aTRzX2uGiNHQssZOYjD/oXmOYUyrfv1ZSbYPklldOG/wrjQZflUmgo1kbojg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/field-highlighter@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/field-highlighter/-/field-highlighter-24.4.4.tgz#2ac59c27b75aad19d61ab55b19dcf0b76b677a18"
+  integrity sha512-9duA2SMXKm0veCup0bGjJgRBWsrh0PyS7A2Y5EbOyHLYGuVkR+UZqbtJ4Gh39NuqyTVgy9/31i4K4nIaFeEkhQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/form-layout@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/form-layout/-/form-layout-24.4.4.tgz#8f14a37fac624d738139d438f76c40aabdb0b6ca"
+  integrity sha512-eYForCGx6kTGDFvlTcVL0a7WHfSHQpgclB7E+pXv1MrLmDzJ9ARYTTaR7cvZfqpCAVUBOC8B5o5OH5kAA0EwcA==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/grid@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/grid/-/grid-24.4.4.tgz#2d14bd69324e15bde4b3d05b08559618829586a6"
+  integrity sha512-/I1LqaJtPg4TTeszWL5+Ahyy6K+FBllVQwV4U/koqmUH282CH8kqIiNwp+ILPwZjruEx+B1RdouCCkBz64eNoA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/checkbox" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/text-field" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/horizontal-layout@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/horizontal-layout/-/horizontal-layout-24.4.4.tgz#8dc3557b7d344bcad327abd9a6f6ddd7529540fe"
+  integrity sha512-6FvbjDnsKG+3tcLTuK236zcbc8mH8FTz3E4e8jEPzhxp5E5vfxuVAy9+phEKu5z6/PyOeSte5DaSg0qRxq0EIg==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/icon@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/icon/-/icon-24.4.4.tgz#b0be1be64a6822e7809f4f366ee8aac3688fab96"
+  integrity sha512-o5GJM/CDffEFTyWzTgM6D2tWFClKlZBzWAycE0CZsAfZa1SVJwDya+vuRzCnYacHLuNJB2wqwgo0Ju/pPDl69A==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/icon@~24.4.11", "@vaadin/icon@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/icon/-/icon-24.4.11.tgz#8f2b0531062fe6250606d3059c0e1264e2fd3ccc"
+  integrity sha512-ecCxTU55+fI0smn2COXTA/tBKOJ6B3Swc3IshfWoLFFoJ5aVStvRgU4/AtW5CAsqnZFGuGvuqD8TAF+XCecf8g==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/icons@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/icons/-/icons-24.4.4.tgz#1822598a9fc35f26551d8afb0ab54f898375b6a1"
+  integrity sha512-aTTSzGyO7gamzOsNphuO76euhGe5xbNabAJpdxUHSYw5YA+AkhxJAj4GJeP/3pV/Zdb298bl2sMnrEBJF8Z+7g==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/icon" "~24.4.4"
+
+"@vaadin/input-container@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/input-container/-/input-container-24.4.4.tgz#3f5ad111c599c23af816d52ca3483a2b8906204d"
+  integrity sha512-eH6olYVlNaF4e47GwbnFUXYmHCewZohRFek+GomUPOp1B0lPXhya0sDiCPSSsIbDji7VhnEtjmpeHW00CGKsWQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/input-container@~24.4.11", "@vaadin/input-container@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/input-container/-/input-container-24.4.11.tgz#7e842f42a3db0648a5d8a2dfc0ace68ea458e234"
+  integrity sha512-LuLNsGfxS1FNbNI0+Ukkm9ueKCBEK7Hp920woCf5/VrNevAhW9Hpgjc/ffPpn2RnJrpsvEgn8c6NP1L/0aX9cQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/integer-field@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/integer-field/-/integer-field-24.4.4.tgz#9927fbfb2138393d185455d8c1b26b119b0d3c79"
+  integrity sha512-wRV9sZA9zwn4qDgPnDoucBavFm1bXtvno8TOHy6LWZosbwAAGw1WbSIMmR6You0rkJMf114/wozwJVTp9Q7gxw==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/number-field" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+
+"@vaadin/item@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/item/-/item-24.4.4.tgz#254a4aadef76df9d2059910961fb70741382f05d"
+  integrity sha512-EEOORAt83FEcWzFJuvQSjyD8sndb3mIF/m4vR8a5G6AnLzaZKmhuZwlpJAI9F/Zmae8MfDjoQyKRbKH40l+Eqw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/item@~24.4.11", "@vaadin/item@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/item/-/item-24.4.11.tgz#40d4271e76af978fa48013c36c34cf14707c8a12"
+  integrity sha512-hfTW1GwaQ3BsEAzrdctcEIXlJhi39g/o+tMAz3ZpwbxfoBYUDVCE/QtSyW2DPzKW1M8i18dLv1BbhmkxoPK/lQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/list-box@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/list-box/-/list-box-24.4.4.tgz#f3066051c9999e6db96122c141f2156c2df6928c"
+  integrity sha512-N+vlo2oCbDxxWeqcSL83QW7iis7DVOUtX7d1Dg0acZzmNKmFICoopfJi0dkkIx/O6fTXVFo2M6osHruj4x1pew==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/list-box@~24.4.11", "@vaadin/list-box@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/list-box/-/list-box-24.4.11.tgz#d9413990951c49bf864fb65314d94acf573f0d7a"
+  integrity sha512-XBeTTSY5B10X17OsNhNSl4Npmxyn7UZIxm266OIWnSNY2yFzSdXT+VX/KKfRhRbBAYziz6CmH4GVWRod1AwzDw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/item" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/lit-renderer@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/lit-renderer/-/lit-renderer-24.4.4.tgz#aef1945411469aa028883ce23fb46cea0c82991e"
+  integrity sha512-qRq2IKL1Wq/F64xILyTcueWnM2Xgu53ZB7ki6F9wE73Kn2j8WOLWOgAOCSTWLtAs0t8yTmkbHiuJrU85MXerDQ==
+  dependencies:
+    lit "^3.0.0"
+
+"@vaadin/lit-renderer@~24.4.11", "@vaadin/lit-renderer@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/lit-renderer/-/lit-renderer-24.4.11.tgz#737e5de6f28e625ea6ef434e0b22612593d663f6"
+  integrity sha512-YtNnP46mmEoEB2hcek/IeFgc5v0NIUiLTu2OPXRzIy0qmEK1stx7+EVIvzL2pUdlaLgnGvtTRkqWHlLW3eRbCA==
+  dependencies:
+    lit "^3.0.0"
+
+"@vaadin/login@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/login/-/login-24.4.4.tgz#a6ea0bb61b034a87a297cdda29488d42546ca652"
+  integrity sha512-h04Zu+nydI7geeCJu54kMSEjKVMt/Gjd8A7Jd99NoG/mll2iS/hWVZ5yu6OVbnxJyJu9Oox1AQPX1IwS+0OSiA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/password-field" "~24.4.4"
+    "@vaadin/text-field" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/menu-bar@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/menu-bar/-/menu-bar-24.4.4.tgz#6ba6de7e224cbdff7596f9ea61e9b36c17d102f7"
+  integrity sha512-E1RgjhrwMvCFFaLeTtQ0bZGN7v4R9+VYtnHsoC8fDYTz93udho7QGAHfKfgsOEfBen3k46oy2Wd/KDTjiLSuXA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/context-menu" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/list-box" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/message-input@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/message-input/-/message-input-24.4.4.tgz#52c4dd3a1eaabcb56a8ffd795ac9e51d9dc9ccb0"
+  integrity sha512-6N01paBuTMroU+Nt4yCHyHTENLK1nNvEjpXIBRuzw5Geq/ptWzqQloAERRcsx7UpUhXD9ogKQ9z1h0X2fP+moQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/text-area" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/message-list@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/message-list/-/message-list-24.4.4.tgz#e3a8aa280567470075cebe9a231348ece1c3d490"
+  integrity sha512-6ypJxFypV2wVVqGv/AHcDGWpkZ/GzMMr3ZAlm92svVbSyYD4bwy3eZel5k9cFu0P1/WHIRKVYkj9a/xQP7tnXw==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/avatar" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/multi-select-combo-box@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/multi-select-combo-box/-/multi-select-combo-box-24.4.4.tgz#a925a87717c4acade78f8ab3b156b1bd48bb90de"
+  integrity sha512-fV5OkwsrBezos1nX/wcdxCJdWQTo/2iEFpusK6eRV2h6UIKji4HhI5eIdM7tAyhsOFmBN2rFyKOQhYVd3R6A5g==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/combo-box" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/notification@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/notification/-/notification-24.4.4.tgz#f9d7d84fbd5a6e2db7d626f0e24b8bdb6a4d6f5a"
+  integrity sha512-wMKxjg9WwvBfPjhwl8MimjBpsaal55k/AC8peTylINAbh4eJ/9H6DfPptd+h1j6JYGT7viOX3JgOyiy4io6wHQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/number-field@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/number-field/-/number-field-24.4.4.tgz#06e386f7a06d4d2a64113ca084f9de0cc3581cf5"
+  integrity sha512-lUQzFv7goHxKVXMoKIpeMEYxcxymlPxNGyB14vmCAm2NELp9Qf2WIdP8DeT1pHkP7Z1RTD7NqyogZ2O4GDsydQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/number-field@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/number-field/-/number-field-24.4.11.tgz#71700b202f0aa1da3e313f0645e41507ea82d49f"
+  integrity sha512-gjkmjjJdhQDNCRggSwrIoVsE1IXOL7D8Un6Z/K7bs0LKWd2/qvbmxQyvNod4keZnkr88mBuohA0g1k4eyTIXvQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/input-container" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/overlay@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/overlay/-/overlay-24.4.4.tgz#7b6fe6822737fe0b45a7c4a4bb16228a469cdfed"
+  integrity sha512-fqS2rM2NgZ4yDoofEMQNHZ32HzgeVrcrCqMp+GcCq8RSvPpttSaJeps5Q1eNO6FQi7RRyAqrFjgwO1PtkUHPpg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/overlay@~24.4.11", "@vaadin/overlay@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/overlay/-/overlay-24.4.11.tgz#703f305e05262fe9d6a7bfde54e069d51898d4ca"
+  integrity sha512-mW68eYvUf1Hco9ebdQEtctIpLybrdg5jIECrGlJIvoLvot/tXkfcFbM3UftWTctNEkGyllpK9XcVf6CL30B8MQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/password-field@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/password-field/-/password-field-24.4.4.tgz#2d8b177d733d68846fa3001a954d85c5a17fb952"
+  integrity sha512-z6G2s18S5ynBXTtY6i//e/ZS6Ds1pRow029j8/6nbanm/MQWslEt4FGxDKubcEsCnOh1mscMGpuq/N6C85DC4Q==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/text-field" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/password-field@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/password-field/-/password-field-24.4.11.tgz#6ebaa325518f601e58b9094663281cb912a90463"
+  integrity sha512-KY7JAuo7DXISWGK12Pu8L6JiW2+xwcQ49+0nlpSuXfdIaDkCh7SIRZkxIuebaAkxBV4Zkj96mSrZMBnd1GiVOQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/button" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/text-field" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/progress-bar@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/progress-bar/-/progress-bar-24.4.4.tgz#0696cc5881cab4a20461e5e199d6ad872e651448"
+  integrity sha512-fIbgdZxMbPYf5T/jjro5xhNg01KcSAvWOTYciAF+ehWjcmaUsblDawo1qD/mSb2yxLROsY7r9zMXbGTbIAXAHg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/progress-bar@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/progress-bar/-/progress-bar-24.4.11.tgz#0a4b410bc0071a0998e954f7619efa10884e2862"
+  integrity sha512-PxuHthWk3+9+KSvJaRkuK9UphXPA1Bb1elCLuRnUNgCUqKm9HRSp+HnutvEkHRyNT87O1ZeIMqgeqgzyfY3OXA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/radio-group@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/radio-group/-/radio-group-24.4.4.tgz#ca4ba09b20a993f4a2b4671fbe9038a49568eeef"
+  integrity sha512-AZReGcF6NJnVvE3IKc7ZXXPN2TNJ/G1T1n9SG/TIuYizzVUTfdR0oZ5UZk1ROmIqzllyE9G1Lk7M4RxvbDuvoA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/react-components@^24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/react-components/-/react-components-24.4.4.tgz#788e81c3db2b7e21ce4799422a2a11fc2823a23f"
+  integrity sha512-JWnK6AEy2c9JCZvfNL9DAYc2k4ZtirrQSwz/RYIfEptqBkTCzg6Et0E97mgBfftkthuuqYG+R/hXu+wTKNPzcQ==
+  dependencies:
+    "@lit/react" "^1.0.0"
+    "@vaadin/a11y-base" "24.4.4"
+    "@vaadin/accordion" "24.4.4"
+    "@vaadin/app-layout" "24.4.4"
+    "@vaadin/avatar" "24.4.4"
+    "@vaadin/avatar-group" "24.4.4"
+    "@vaadin/button" "24.4.4"
+    "@vaadin/checkbox" "24.4.4"
+    "@vaadin/checkbox-group" "24.4.4"
+    "@vaadin/combo-box" "24.4.4"
+    "@vaadin/component-base" "24.4.4"
+    "@vaadin/confirm-dialog" "24.4.4"
+    "@vaadin/context-menu" "24.4.4"
+    "@vaadin/custom-field" "24.4.4"
+    "@vaadin/date-picker" "24.4.4"
+    "@vaadin/date-time-picker" "24.4.4"
+    "@vaadin/details" "24.4.4"
+    "@vaadin/dialog" "24.4.4"
+    "@vaadin/email-field" "24.4.4"
+    "@vaadin/field-base" "24.4.4"
+    "@vaadin/field-highlighter" "24.4.4"
+    "@vaadin/form-layout" "24.4.4"
+    "@vaadin/grid" "24.4.4"
+    "@vaadin/horizontal-layout" "24.4.4"
+    "@vaadin/icon" "24.4.4"
+    "@vaadin/icons" "24.4.4"
+    "@vaadin/input-container" "24.4.4"
+    "@vaadin/integer-field" "24.4.4"
+    "@vaadin/item" "24.4.4"
+    "@vaadin/list-box" "24.4.4"
+    "@vaadin/lit-renderer" "24.4.4"
+    "@vaadin/login" "24.4.4"
+    "@vaadin/menu-bar" "24.4.4"
+    "@vaadin/message-input" "24.4.4"
+    "@vaadin/message-list" "24.4.4"
+    "@vaadin/multi-select-combo-box" "24.4.4"
+    "@vaadin/notification" "24.4.4"
+    "@vaadin/number-field" "24.4.4"
+    "@vaadin/overlay" "24.4.4"
+    "@vaadin/password-field" "24.4.4"
+    "@vaadin/progress-bar" "24.4.4"
+    "@vaadin/radio-group" "24.4.4"
+    "@vaadin/scroller" "24.4.4"
+    "@vaadin/select" "24.4.4"
+    "@vaadin/side-nav" "24.4.4"
+    "@vaadin/split-layout" "24.4.4"
+    "@vaadin/tabs" "24.4.4"
+    "@vaadin/tabsheet" "24.4.4"
+    "@vaadin/text-area" "24.4.4"
+    "@vaadin/text-field" "24.4.4"
+    "@vaadin/time-picker" "24.4.4"
+    "@vaadin/tooltip" "24.4.4"
+    "@vaadin/upload" "24.4.4"
+    "@vaadin/vaadin-lumo-styles" "24.4.4"
+    "@vaadin/vaadin-material-styles" "24.4.4"
+    "@vaadin/vaadin-themable-mixin" "24.4.4"
+    "@vaadin/vertical-layout" "24.4.4"
+    "@vaadin/virtual-list" "24.4.4"
+
+"@vaadin/scroller@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/scroller/-/scroller-24.4.4.tgz#7c9b2762988006077416c777cca2f570cd5083bb"
+  integrity sha512-gS94scEEcqGRfjbBndTlATMwxKe1WHoZ+ft8pqIZoIvlwTaTIW/8Yx8Zr+8fkPyCZU6Q6Iq/HB8k2UfokDe91g==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/scroller@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/scroller/-/scroller-24.4.11.tgz#c0230b92a98bac722815dd9a64e06ba9fd975e50"
+  integrity sha512-fgP+3lojrtXxx2nenAN4WnrvNQQDi82OSAvY4LBTDiJN14cl9s8IvArYZpCVkMdQxNpAGJ99pWkEO+f6kmdRDw==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/select@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/select/-/select-24.4.4.tgz#31cc144cd05a3c642ec633293be6c83b06f077e1"
+  integrity sha512-/b4SoLF2/7BaO1pV4Aipa0B9+8Qtm/mnMmxCGb5IRWjTX5J+CLNodxmslGJqvvV+u//r+Udw6VtCn4cxdryvrA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.2.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/list-box" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/side-nav@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/side-nav/-/side-nav-24.4.4.tgz#f1b5eaeb45e4dfaea57c6484b6c6b1056a62a37d"
+  integrity sha512-m+/4QN/fNvB+RFCClI8T5glBTTkWrg0+kAsTVezQdniCu7vrJ4lF1ziJ4KqdoEU4L+ndqNOa8HQLssE4KrslYA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/split-layout@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/split-layout/-/split-layout-24.4.4.tgz#9d2761ef176d632a74987a82c9d2b88c6db90b96"
+  integrity sha512-Jgauf5T0Cwo3lrfgrBhESCbmSw5WK9DK0iMpjhtSX89oh4n3T9ObwKv9NbwpESPooYx0FqtelTMFhC+Rez698w==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/tabs@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/tabs/-/tabs-24.4.4.tgz#15fc9ffaaf3b1dd196a191d542414a9c9296c776"
+  integrity sha512-k0DWNEBSJIZ9GMtyJMrIJLPmSyUPWzC8qHwSeiVl9tUoHxaqwQLDpwMfJgByabKS3kpcWx3TveWZ3doAl5cf8A==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/tabs@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/tabs/-/tabs-24.4.11.tgz#7d4dd07ce87167c174e2e55ab8075d53f4428ebf"
+  integrity sha512-mQEkS3QzTOzRCdF6OFAPqFtM46KBQR0NQGq1kyezQA8amGi9ysqA9Tq2m0p8yyjXituiSt4OJgMFpqAtT2/nPA==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/item" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/tabsheet@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/tabsheet/-/tabsheet-24.4.4.tgz#d883d64f498c6974877d3ec4bfea833ca91d2b8a"
+  integrity sha512-6898NMuf2F4SoBD8i7zkPBb05fPf0NDH077rquP3h2KSoudIEI9b9gBMS852qaBShOo1M6dBR3Sw4AFMt73piQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/scroller" "~24.4.4"
+    "@vaadin/tabs" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/text-area@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/text-area/-/text-area-24.4.4.tgz#f55991c6fc52c7a2e96b9e283d595567aa0f0d90"
+  integrity sha512-f0NMadqUgpkTYOqhIa36o6eYtbq1kKf6LXCj1Mrx+LlYFc+nxN3Bz4G3qiRTbJ1NWRU/EbU99BntkRw2Y2L/QQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/text-area@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/text-area/-/text-area-24.4.11.tgz#3d311b84a80f7407885c9c0144c0c6309cf5ce8a"
+  integrity sha512-JzKb7kICkwmWeHgFOjVO2CzF/nzlFwbanJNo615DDcZn2NjdV8XJMuEDirPC2a2jWT6Uv4qkOmwiXM50zuvEyg==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/input-container" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/text-field@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/text-field/-/text-field-24.4.4.tgz#5181af69c586ce6c48487ddb8eaa9646c22dd550"
+  integrity sha512-4d2CkJDwR1MUIwAbTIiC35Lt7nc4j+uXjJSd+uKLHQ1+VuzJk8v3FpVMWEKZe18tA1zptCvUyWJsv3FeClsa0Q==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/text-field@~24.4.11", "@vaadin/text-field@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/text-field/-/text-field-24.4.11.tgz#3a51f99cc3aeb9663001fc122507ddde3a125891"
+  integrity sha512-oD7p/RkaiZAEd9zSxkZgvYHGcox0Dz0uXMjUqJtxuzHkf3e3tx8zPJ8mDq2qt2fno9jaEqlwufV/Xll0F3mNtQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/input-container" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+    lit "^3.0.0"
+
+"@vaadin/time-picker@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/time-picker/-/time-picker-24.4.4.tgz#0ac4544f24b256360fb13503d12a714b4f453d02"
+  integrity sha512-qGxpIfu2drWyQg/zShO55a1dgs8B+r9X4PeNbHJ6fhP6cvNe+qNYOKZR7BoTmR/7/YBr6wS71q2VCK0m2ZnZqw==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/combo-box" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/field-base" "~24.4.4"
+    "@vaadin/input-container" "~24.4.4"
+    "@vaadin/item" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/time-picker@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/time-picker/-/time-picker-24.4.11.tgz#f9e98e8c82104e766c105b14e8247463a7e73f9f"
+  integrity sha512-XG11gpmnTPdvmCqXdMa4+LGCWA0BsLLJlRFBCMZrDkWnEq812gdZPCEgYxJ9PACdCueE9e8WAoRGw/TMNrguaQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/combo-box" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/field-base" "~24.4.11"
+    "@vaadin/input-container" "~24.4.11"
+    "@vaadin/item" "~24.4.11"
+    "@vaadin/overlay" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/tooltip@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/tooltip/-/tooltip-24.4.4.tgz#d471e08d5aaa1ca0e1a069d98a30bfae6276af79"
+  integrity sha512-t+ByoVD8oj9CfuCVdy4YGWABa8tHOwPKy4ih1ZlUsU/uQGIsNLEXKI1G+mnfuZZGNfoB9EQzwITCSj+RJ+OD4A==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/overlay" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/tooltip@~24.4.11", "@vaadin/tooltip@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/tooltip/-/tooltip-24.4.11.tgz#bd685c94f5c39aa3d6190a88131f9fe7570349f5"
+  integrity sha512-xj1//1DUCLtZKkjj/mA6EzvsOydGTt1Gad4lHJXu2lQMD++j6CVR3m1lTMK2zkuieG3srPPDy/dBs/JvvsKASQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.11"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/overlay" "~24.4.11"
+    "@vaadin/vaadin-lumo-styles" "~24.4.11"
+    "@vaadin/vaadin-material-styles" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/upload@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/upload/-/upload-24.4.4.tgz#5424247eaf1a26ddd978887e3d936ce8d1669368"
+  integrity sha512-R8aXHvunc8UMLMLHqQZEMBWCE2Z/iHsW2AChT49/wdzx3fRK7qGhPceKYG6INjb4OxTEQFtnoerA/4wWVECXfw==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/a11y-base" "~24.4.4"
+    "@vaadin/button" "~24.4.4"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/progress-bar" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
+"@vaadin/vaadin-development-mode-detector@^2.0.0":
+  version "2.0.7"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-development-mode-detector/-/vaadin-development-mode-detector-2.0.7.tgz#fea2f6c8cd8e16a312a28d5d1acfb5206892a752"
+  integrity sha512-9FhVhr0ynSR3X2ao+vaIEttcNU5XfzCbxtmYOV8uIRnUCtNgbvMOIcyGBvntsX9I5kvIP2dV3cFAOG9SILJzEA==
+
+"@vaadin/vaadin-lumo-styles@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-lumo-styles/-/vaadin-lumo-styles-24.4.4.tgz#0255cad46ccacdc7d9269953046f49da22a4c861"
+  integrity sha512-0ueGWMUK2ioWVj014npYoMrXex7A1fulAdBNJp8YHm1tUESdXD0BaXxFImEP1QbJeBs60ubljqt8teYyRDulwg==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/icon" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/vaadin-lumo-styles@~24.4.11", "@vaadin/vaadin-lumo-styles@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-lumo-styles/-/vaadin-lumo-styles-24.4.11.tgz#cb9f743db5b1f1734b40329b3f75568e3e9ac0c3"
+  integrity sha512-3VQzVNWjtwTXvXF/yOsSb/wUeX8DxfOtALhyrDB0tb6oHO1OHteCuiBMAIyYmaRDxUYJmU5alOksvxw8DceNhQ==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/icon" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/vaadin-material-styles@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-material-styles/-/vaadin-material-styles-24.4.4.tgz#76bf5d1cbd0ab815e9cb16afb32f04014b2cf2e4"
+  integrity sha512-jsIw4jAw/OGIYTg/Y74sP90E1MDPyVWN5lQdESLvvLA0GL388ChVeOPSl5Fca6WDL8Ct8QHAfnlmVFBAF2ie6A==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/vaadin-material-styles@~24.4.11", "@vaadin/vaadin-material-styles@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-material-styles/-/vaadin-material-styles-24.4.11.tgz#34fe39789d51fc31c36efd78b13561bb199a3bf4"
+  integrity sha512-Tl41hxIYIkuJ03F0mYpTP2hK93LU4S2A2FpiRcG+tuLxH+FqpjCSfDGiZQMzaAP0Rw5zgQRICRs63DhE0rV8iw==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.11"
+    "@vaadin/vaadin-themable-mixin" "~24.4.11"
+
+"@vaadin/vaadin-themable-mixin@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-themable-mixin/-/vaadin-themable-mixin-24.4.4.tgz#715af25df0b8e1155546c99b230917fe14ffeb6f"
+  integrity sha512-Ky8W27ZwjyNjECUhU1LMIPG6/rv4azrb7TJrMh6Iuf/+1M35Wu9/2dFAKaPRCa8+VKfIhR99Z3pi1zd0eIWK8A==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    lit "^3.0.0"
+
+"@vaadin/vaadin-themable-mixin@~24.4.11", "@vaadin/vaadin-themable-mixin@~24.4.4":
+  version "24.4.11"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-themable-mixin/-/vaadin-themable-mixin-24.4.11.tgz#8b661d06d9ec6f32c789bf9480ea28a13d42a73c"
+  integrity sha512-QuRk7vNx1phC1ZBOGu0H5bqxktAm3dsJlJIj9KQ/tC4fG7MMTlhebrvveawkdyZe4q4lSm6LGy3hhIu94m0B/Q==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    lit "^3.0.0"
+
+"@vaadin/vaadin-usage-statistics@^2.1.0":
+  version "2.1.3"
+  resolved "https://registry.yarnpkg.com/@vaadin/vaadin-usage-statistics/-/vaadin-usage-statistics-2.1.3.tgz#e75aa5c9d33fbbaf87a5f10ff3148d427bb6da37"
+  integrity sha512-8r4TNknD7OJQADe3VygeofFR7UNAXZ2/jjBFP5dgI8+2uMfnuGYgbuHivasKr9WSQ64sPej6m8rDoM1uSllXjQ==
+  dependencies:
+    "@vaadin/vaadin-development-mode-detector" "^2.0.0"
+
+"@vaadin/vertical-layout@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/vertical-layout/-/vertical-layout-24.4.4.tgz#50793040ba5ca24d3ddcd4f0e674287fe0bb2c69"
+  integrity sha512-iLbZGpi2bWbpSain9SAtuoPFaC5/CYfckWPzmgFwM26Wl8DEFSgepB/V/b6OH+/Qxti4rj93CEwpP2rgz8Y+tw==
+  dependencies:
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+
+"@vaadin/virtual-list@24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@vaadin/virtual-list/-/virtual-list-24.4.4.tgz#051a97111429786a964996da0a18521457baec08"
+  integrity sha512-fOnKb3nonc9CbETygscwZTUTBz40VokaNKpTmlK0GvEoC3Bm/qm1C3vkA5r4SGMIpHqPJLOqL0R4/IITJJW9LQ==
+  dependencies:
+    "@open-wc/dedupe-mixin" "^1.3.0"
+    "@polymer/polymer" "^3.0.0"
+    "@vaadin/component-base" "~24.4.4"
+    "@vaadin/lit-renderer" "~24.4.4"
+    "@vaadin/vaadin-lumo-styles" "~24.4.4"
+    "@vaadin/vaadin-material-styles" "~24.4.4"
+    "@vaadin/vaadin-themable-mixin" "~24.4.4"
+    lit "^3.0.0"
+
 "@webassemblyjs/ast@1.12.1", "@webassemblyjs/ast@^1.12.1":
   version "1.12.1"
   resolved "https://registry.npmjs.org/@webassemblyjs/ast/-/ast-1.12.1.tgz"
@@ -3277,6 +4587,11 @@
   dependencies:
     "@webassemblyjs/ast" "1.12.1"
     "@xtuc/long" "4.2.2"
+
+"@webcomponents/shadycss@^1.9.1":
+  version "1.11.2"
+  resolved "https://registry.yarnpkg.com/@webcomponents/shadycss/-/shadycss-1.11.2.tgz#7539b0ad29598aa2eafee8b341059e20ac9e1006"
+  integrity sha512-vRq+GniJAYSBmTRnhCYPAPq6THYqovJ/gzGThWbgEZUQaBccndGTi1hdiUP15HzEco0I6t4RCtXyX0rsSmwgPw==
 
 "@xtuc/ieee754@^1.2.0":
   version "1.2.0"
@@ -7563,6 +8878,31 @@ lines-and-columns@^1.1.6:
   version "1.2.4"
   resolved "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.2.4.tgz"
   integrity sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==
+
+lit-element@^4.1.0:
+  version "4.1.1"
+  resolved "https://registry.yarnpkg.com/lit-element/-/lit-element-4.1.1.tgz#07905992815076e388cf6f1faffc7d6866c82007"
+  integrity sha512-HO9Tkkh34QkTeUmEdNYhMT8hzLid7YlMlATSi1q4q17HE5d9mrrEHJ/o8O2D0cMi182zK1F3v7x0PWFjrhXFew==
+  dependencies:
+    "@lit-labs/ssr-dom-shim" "^1.2.0"
+    "@lit/reactive-element" "^2.0.4"
+    lit-html "^3.2.0"
+
+lit-html@^3.2.0:
+  version "3.2.1"
+  resolved "https://registry.yarnpkg.com/lit-html/-/lit-html-3.2.1.tgz#8fc49e3531ee5947e4d93e8a5aa642ab1649833b"
+  integrity sha512-qI/3lziaPMSKsrwlxH/xMgikhQ0EGOX2ICU73Bi/YHFvz2j/yMCIrw4+puF2IpQ4+upd3EWbvnHM9+PnJn48YA==
+  dependencies:
+    "@types/trusted-types" "^2.0.2"
+
+lit@^3.0.0:
+  version "3.2.1"
+  resolved "https://registry.yarnpkg.com/lit/-/lit-3.2.1.tgz#d6dd15eac20db3a098e81e2c85f70a751ff55592"
+  integrity sha512-1BBa1E/z0O9ye5fZprPtdqnc0BFzxIxTTOO/tQFmyC/hj1O3jL4TfmLBw0WEwjAokdLwpclkvGgDJwTIh0/22w==
+  dependencies:
+    "@lit/reactive-element" "^2.0.4"
+    lit-element "^4.1.0"
+    lit-html "^3.2.0"
 
 load-script@^1.0.0:
   version "1.0.0"
