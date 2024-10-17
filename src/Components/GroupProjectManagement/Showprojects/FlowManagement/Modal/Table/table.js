@@ -1,4 +1,4 @@
-import React from "react";
+import React , {useEffect , useState} from "react";
 import {
   MDBBtn,
   MDBIcon,
@@ -45,6 +45,8 @@ const Table = ({ data }) => {
       });
   };
 
+
+
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -72,7 +74,7 @@ const Table = ({ data }) => {
                         setToggleModalTime(!toggleModalTime);
                         setItemLisetTime([
                           "Time-management",
-                          // item.id,
+                          item.id,
                           // item.teams,
                           // item.workFlow_id.id,
                         ]);
@@ -94,7 +96,7 @@ const Table = ({ data }) => {
                         setToggleModalTime(!toggleModalTime);
                         setItemLisetTime([
                           "delete",
-                          // item.id,
+                          item.id,
                           // item.teams,
                           // item.workFlow_id.id,
                         ]);
