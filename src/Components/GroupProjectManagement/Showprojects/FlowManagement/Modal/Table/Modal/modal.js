@@ -1,35 +1,24 @@
-import React, { useEffect, useState, useRef } from "react";
+import { TimePicker } from "@vaadin/react-components/TimePicker.js";
 import axios from "axios";
-import { toast } from "react-toastify";
 import {
   MDBBtn,
+  MDBInput,
   MDBModal,
-  MDBModalDialog,
+  MDBModalBody,
   MDBModalContent,
+  MDBModalDialog,
+  MDBModalFooter,
   MDBModalHeader,
   MDBModalTitle,
-  MDBModalBody,
-  MDBModalFooter,
-  MDBIcon,
-  MDBInput,
-  MDBTextArea,
-  MDBTableBody,
-  MDBAccordion,
-  MDBAccordionItem,
-  MDBTableHead,
   MDBTable,
+  MDBTableBody,
+  MDBTableHead,
 } from "mdb-react-ui-kit";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useCountState } from "../../../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../../../Api/Api";
-import { useParams } from "react-router-dom";
-// import Table from "./Table/table";
-import DatePicker, { DateObject, Value } from "react-multi-date-picker";
-// import TimePicker from "react-multi-date-picker/plugins/time_picker";
-import Toolbar from "react-multi-date-picker/plugins/toolbar";
-import persian from "react-date-object/calendars/persian";
-import persian_fa from "react-date-object/locales/persian_fa";
-import weekends from "react-multi-date-picker/plugins/highlight_weekends";
-import { TimePicker } from "@vaadin/react-components/TimePicker.js";
 
 const Modal = ({ updateCounter, setUpdateCounter }) => {
   const { stateModalTime, stateItemLisetTime } = useCountState();
@@ -38,15 +27,18 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [optionFlow, setOptionFlow] = useState("");
   const [schedule, setSchedule] = useState("");
   const [data, setData] = useState("");
-  const [startTime, setStartTime] = useState("00:00");
-  const [endTime, setEndTime] = useState("00:00");
+  const [startTime, setStartTime] = useState("07:00");
+  const [endTime, setEndTime] = useState("07:00");
   const [selectedDays, setSelectedDays] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [getTimeUser, setGetTimeUser] = useState("");
   const [status, setStatus] = useState(false);
   const [openConfirm, setOpenConfirm] = useState(null);
   const [editItem, setEditItem] = useState(null);
-
+  const [selectedItem, setSelectedItem] = useState({
+    id: "",
+    name: "",
+  });
   const { catType } = useParams();
   const { projectId } = useParams();
   const handleDeleteClick = (index) => {
@@ -54,7 +46,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   };
   const handleDelete = (id) => {
     const token = localStorage.getItem("TOKEN");
-
     var config = {};
     config = {
       method: "delete",
@@ -102,10 +93,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     const daysArray = JSON.parse(weekDays); // تبدیل رشته به آرایه
     return daysArray.map((day) => daysOfWeek2[day]).join(", ");
   };
-  const [selectedItem, setSelectedItem] = useState({
-    id: "",
-    name: "",
-  });
+
   const handleSelect = (value) => {
     setSelectedItem({
       id: value.id,
@@ -124,17 +112,16 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     setSelectedDays(JSON.parse(item.weekDays));
   };
   const handleCancelEdit = () => {
-    setEditItem(null); 
-    setStartTime("00:00"); 
-    setEndTime("00:00"); 
-    setSelectedItem({ id: "", name: "" }); 
+    setEditItem(null);
+    setStartTime("07:00");
+    setEndTime("07:00");
+    setSelectedItem({ id: "", name: "" });
     setInputValue("");
-    setSelectedDays([]); 
+    setSelectedDays([]);
   };
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
-
     var config = {
       method: "get",
       url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${catType}&isStart=0`,
@@ -153,7 +140,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   }, [catType]);
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
-
     var config = {
       method: "get",
       url: `${ApiWorkFlow}v1/userSchedule/scheduleCategoryApi/getScheduleCategory/`,
@@ -172,7 +158,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   }, [catType, projectId]);
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
-
     if (itemLisetTime.includes("Team-assignment")) {
       var config2 = {
         method: "get",
@@ -194,7 +179,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   useEffect(() => {
     if (itemLisetTime[0] === "Time-management") {
       const token = localStorage.getItem("TOKEN");
-
       var config = {
         method: "get",
         url: `${ApiWorkFlow}v1/userSchedule/userScheduleApi/userScheduleByProjectFlow/?user_project_workFlow_id=${itemLisetTime[1]}`,
@@ -213,7 +197,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     }
   }, [itemLisetTime, status]);
   const handleDayChange = (value) => {
-    // بررسی اضافه یا حذف شدن روز از لیست
     if (selectedDays.includes(value)) {
       setSelectedDays(selectedDays.filter((day) => day !== value));
     } else {
@@ -242,9 +225,10 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     } else if (itemLisetTime[0] === "delete") {
       config = {
         method: "post",
-        url: `${ApiWorkFlow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
+        url: `${ApiWorkFlow}v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/deleteUserProjectFlow/`,
         data: {
-          PworkFlow_id: itemLisetTime[1],
+          project_workFlow_id: itemLisetTime[1],
+          user_id: itemLisetTime[2],
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -275,7 +259,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         scheduleCategory_id: selectedItem.id,
         name: inputValue ? inputValue : selectedItem.name,
         weekDays: selectedDays,
-        UserProjectWorkFlow_id:itemLisetTime[1],
+        UserProjectWorkFlow_id: itemLisetTime[1],
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -285,8 +269,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     axios(config)
       .then((res) => {
         toast.success(res.data.message);
-        setStatus(!status); 
-        setEditItem(null); 
+        setStatus(!status);
+        setEditItem(null);
         resetForm();
         setUpdateCounter(updateCounter + 1);
       })
@@ -295,21 +279,19 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         toast.error(error.response?.data?.message);
       });
   };
-
- 
   const toggleModal = () => {
     setToggleModalTime(!toggleModalTime);
-    
-      resetForm(); 
+
+    resetForm();
   };
-   const resetForm = () => {
-    setStartTime("00:00"); // Reset start time
-    setEndTime("00:00"); // Reset end time
-    setSelectedItem({ id: "", name: "" }); // Clear selected item
-    setInputValue(""); // Clear input value
-    setSelectedDays([]); // Clear selected days
-    setEditItem(null); // Clear edit state if used
-    setOpenConfirm(null); // Close any confirmation modals
+  const resetForm = () => {
+    setStartTime("07:00");
+    setEndTime("07:00");
+    setSelectedItem({});
+    setInputValue("");
+    setSelectedDays([]);
+    setEditItem(null);
+    setOpenConfirm(null);
   };
 
   return (
@@ -346,6 +328,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                     <TimePicker
                       label="زمان شروع"
                       value={startTime}
+                      min="07:00"
                       step={60 * 15}
                       style={{
                         margin: "0px 15px",
@@ -360,6 +343,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                     <TimePicker
                       label="زمان پایان"
                       value={endTime}
+                      min="07:00"
                       step={60 * 15}
                       style={{
                         borderColor: startTime > endTime ? "red" : "initial",
@@ -437,33 +421,46 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                         label="نام"
                         value={inputValue}
                         onChange={handleInputChange}
-                        style={{ marginTop: "1px", padding: "15px" }}
+                        style={{ marginTop: "1px", padding: "5px" }}
                       />
                     </div>
-                    <MDBAccordion style={{ width: "50%", padding: "0" }}>
-                      <MDBAccordionItem collapseId={1} headerTitle="دسته بندی">
-                        {schedule.length !== 0 &&
-                          schedule?.map((item, index) => (
-                            <div
-                              key={index}
-                              style={{
-                                borderRadius: "18px",
-                                padding: "4px",
-                                cursor: "pointer",
-                                backgroundColor:
-                                  selectedItem.id === item.id
-                                    ? "#3472ce63"
-                                    : "transparent",
-                              }}
-                              onClick={() =>
-                                handleSelect({ id: item.id, name: item.name })
-                              }
-                            >
-                              {item.name}
-                            </div>
-                          ))}
-                      </MDBAccordionItem>
-                    </MDBAccordion>
+                    <select
+                      style={{
+                        width: "50%",
+                        padding: "0",
+                        position: "relative",
+                        borderRadius: "6px",
+                      }}
+                      value={selectedItem.id || ""} // تنظیم مقدار انتخاب شده
+
+                      onChange={(e) => {
+                        const selectedItem = schedule.find(
+                          (item) => item.id === parseInt(e.target.value, 10)
+                        );
+                        handleSelect(selectedItem);
+                      }}
+                    >
+                      <option hidden selected>
+                        انتخاب کنید
+                      </option>
+                      {schedule.length !== 0 &&
+                        schedule.map((item, index) => (
+                          <option
+                            key={index}
+                            style={{
+                              borderRadius: "10px",
+                              cursor: "pointer",
+                              backgroundColor:
+                                selectedItem.id === item.id
+                                  ? "#3472ce63"
+                                  : "transparent",
+                            }}
+                            value={item.id} // مقدار value را به id آیتم تنظیم کنید
+                          >
+                            {item.name}
+                          </option>
+                        ))}
+                    </select>
                   </div>
                   {editItem && (
                     <div style={{ marginTop: "15px" }}>
@@ -503,10 +500,10 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                             className={"wrapper__tbody-body border-bottom"}
                             key={index}
                           >
-                            <td>{index + 1}-</td>
+                            <td>{index + 1}</td>
                             <td>{item.name}</td>
-                            <td>{item.startTime}</td>
-                            <td>{item.endTime}</td>
+                            <td>{item.startTime.match(/^(\d{2}:\d{2})/)[1]}</td>
+                            <td>{item.endTime.match(/^(\d{2}:\d{2})/)[1]}</td>
                             <td>{convertWeekDaysToNames(item.weekDays)}</td>
                             <td
                               style={{ display: "flex", position: "relative" }}
@@ -583,10 +580,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                 )}
               </>
 
-              <MDBBtn
-                color="secondary"
-                onClick={toggleModal}
-              >
+              <MDBBtn color="secondary" onClick={toggleModal}>
                 انصراف
               </MDBBtn>
             </MDBModalFooter>
