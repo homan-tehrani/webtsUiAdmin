@@ -1,24 +1,22 @@
-import { useEffect, useState } from "react";
+import axios from "axios";
 import {
   MDBBtn,
-  MDBIcon,
+  MDBSpinner,
   MDBTable,
   MDBTableBody,
-  MDBTableHead,
-  MDBSpinner,
+  MDBTableHead
 } from "mdb-react-ui-kit";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useCountState } from "../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../Api/Api";
-import axios from "axios";
-import { toast } from "react-toastify";
-import { useParams } from "react-router-dom";
 
 const Table = ({updateCounter}) => {
   const { stateModalContent, stateItemLiset, stateModalUser } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [data, setData] = useState("");
-
   const {projectId} = useParams()
 
 

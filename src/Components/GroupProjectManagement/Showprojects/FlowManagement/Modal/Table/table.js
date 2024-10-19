@@ -1,18 +1,17 @@
-import React , {useEffect , useState} from "react";
+import axios from "axios";
 import {
   MDBBtn,
-  MDBIcon,
   MDBTable,
   MDBTableBody,
-  MDBTableHead,
+  MDBTableHead
 } from "mdb-react-ui-kit";
-import { ApiWorkFlow } from "../../../../../Api/Api";
-import axios from "axios";
-import { toast } from "react-toastify";
+import React from "react";
 import { useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useCountState } from "../../../../../../providers/CountProvider";
+import { ApiWorkFlow } from "../../../../../Api/Api";
 import Modal from "./Modal/modal";
-const Table = ({ data }) => {
+const Table = ({ data , workFlow_id }) => {
   const { projectId, catType } = useParams();
   const { stateModalTime, stateItemLisetTime, stateModalUser } =
     useCountState();
@@ -37,8 +36,6 @@ const Table = ({ data }) => {
     axios(config)
       .then((res) => {
         toast.success(res.data.message);
-        // setUpdateCounter(updateCounter + 1);
-        // setSelectFilter("");
       })
       .catch(function (error) {
         console.log(error);
@@ -75,20 +72,11 @@ const Table = ({ data }) => {
                         setItemLisetTime([
                           "Time-management",
                           item.id,
-                          // item.teams,
-                          // item.workFlow_id.id,
                         ]);
                       }}
                     >
                       مدیریت زمان بندی
                     </MDBBtn>
-                    {/* <MDBBtn
-                      size="sm"
-                      className="bg-danger"
-                      onClick={() => deleteHandler(item.members[0].id)}
-                    >
-                      حذف
-                    </MDBBtn> */}
                     <MDBBtn
                       size="sm"
                       className="bg-danger"
@@ -96,9 +84,8 @@ const Table = ({ data }) => {
                         setToggleModalTime(!toggleModalTime);
                         setItemLisetTime([
                           "delete",
-                          item.id,
-                          // item.teams,
-                          // item.workFlow_id.id,
+                          workFlow_id,
+                          item.members[0].id,
                         ]);
                       }}
                     >

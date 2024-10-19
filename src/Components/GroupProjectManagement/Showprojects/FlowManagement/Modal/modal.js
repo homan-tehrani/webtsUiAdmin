@@ -186,7 +186,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       افزودن
                     </MDBBtn>
                   </div>
-                  <Table data={itemLiset[2]} updateCounter={updateCounter}/>
+                  <Table data={itemLiset[2]} workFlow_id={itemLiset[1]} updateCounter={updateCounter}/>
                 </>
               )}
               {itemLiset[0] === "add-flow" && (
