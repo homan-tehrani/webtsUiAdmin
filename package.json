@@ -13,6 +13,7 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "@vaadin/react-components": "^24.4.4",
+    "ajv": "^8.17.1",
     "axios": "^1.2.5",
     "chart.js": "^4.4.0",
     "ckeditor5-custom-build": "file:ckeditor",
