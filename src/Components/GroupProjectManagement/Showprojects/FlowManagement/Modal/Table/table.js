@@ -1,47 +1,49 @@
 import axios from "axios";
-import {
-  MDBBtn,
-  MDBTable,
-  MDBTableBody,
-  MDBTableHead
-} from "mdb-react-ui-kit";
-import React from "react";
+import { MDBBtn, MDBTable, MDBTableBody, MDBTableHead } from "mdb-react-ui-kit";
+import React, { useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useCountState } from "../../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../../Api/Api";
-import ModalDel from "./Modal/ModalDel";
-const Table = ({ data , workFlow_id }) => {
+const Table = ({ data, workFlow_id , setUpdateCounter ,  updateCounter}) => {
   const { projectId, catType } = useParams();
-  const { stateModalTime, stateItemLisetTime, stateModalUser } =
-    useCountState();
-  const [toggleModalTime, setToggleModalTime] = stateModalTime;
+  const { stateItemLisetTime, stateModalUser } = useCountState();
   const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
+  const [openConfirm, setOpenConfirm] = useState(null);
 
-  const deleteHandler = (uresId) => {
-    var config = {};
+
+  const handleDeleteClick = (index) => {
+    setOpenConfirm(index);
+  };
+  const handleDelete = (id) => {
     const token = localStorage.getItem("TOKEN");
-    console.log(uresId);
+    var config = {};
     config = {
       method: "delete",
       url: `${ApiWorkFlow}v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/deleteUserProjectFlow/`,
       data: {
-        project_workFlow_id: projectId,
-        user_id: uresId,
+        project_workFlow_id: workFlow_id,
+        user_id: id,
       },
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
     axios(config)
-      .then((res) => {
+      .then(function (res) {
         toast.success(res.data.message);
+        setUpdateCounter(updateCounter + 1);
+        setOpenConfirm(!openConfirm);
       })
       .catch(function (error) {
         console.log(error);
+        setOpenConfirm(!openConfirm);
+        toast.error(error.response?.data?.message);
       });
   };
-
+  const handleCancelDelete = () => {
+    setOpenConfirm(!openConfirm);
+  };
 
 
   return (
@@ -68,17 +70,41 @@ const Table = ({ data , workFlow_id }) => {
                     <MDBBtn
                       size="sm"
                       className="bg-danger"
-                      onClick={function (event) {
-                        setToggleModalTime(!toggleModalTime);
-                        setItemLisetTime([
-                          "delete",
-                          workFlow_id,
-                          item.team.members[0].id,
-                        ]);
-                      }}
+                      onClick={() => handleDeleteClick(index)}
                     >
-                      حذف 
+                      حذف
                     </MDBBtn>
+                    {openConfirm === index && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          backgroundColor: "white",
+                          padding: "10px",
+                          border: "1px solid #ccc",
+                          borderRadius: "5px",
+                          top: "35px",
+                          zIndex: 1,
+                        }}
+                      >
+                        آیا از حذف کردن مطمئن هستید؟
+                        <div style={{ marginTop: "10px" }}>
+                          <MDBBtn
+                            size="sm"
+                            className="bg-danger"
+                            onClick={() => handleDelete( item.team.members[0].id)}
+                          >
+                            بله
+                          </MDBBtn>
+                          <MDBBtn
+                            size="sm"
+                            color="secondary"
+                            onClick={handleCancelDelete}
+                          >
+                            خیر
+                          </MDBBtn>
+                        </div>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))
@@ -89,7 +115,6 @@ const Table = ({ data , workFlow_id }) => {
             )}
           </MDBTableBody>
         </MDBTable>
-        <ModalDel />
       </div>
     </div>
   );

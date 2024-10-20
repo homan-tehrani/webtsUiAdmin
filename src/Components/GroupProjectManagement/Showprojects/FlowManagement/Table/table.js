@@ -13,12 +13,10 @@ import { useCountState } from "../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../Api/Api";
 import ModalTime from "../Modal/Modal/ModalTime";
 const Table = ({ updateCounter }) => {
-  const {
-    stateModalContent,
-    stateItemLiset,
-    stateModalUser,
-  } = useCountState();
+  const { stateModalContent, stateItemLiset, stateModalUser, stateModalTime } =
+    useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
+  const [toggleModalTime, setToggleModalTime] = stateModalTime;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [data, setData] = useState("");
   const { projectId } = useParams();
@@ -47,7 +45,6 @@ const Table = ({ updateCounter }) => {
       </MDBBtn>
     );
   }
-
 
   return (
     <div className={"wrapper__table-operation"}>
@@ -80,10 +77,11 @@ const Table = ({ updateCounter }) => {
                         <p>
                           {itemm?.team?.members.map((itemN, indexN) => (
                             <span
-                              className="badge badge-success mx-1 p-2"
+                              className="badge badge-success mx-1 p-2 "
+                              style={{ cursor: "pointer" }}
                               onClick={function (event) {
-                                setToggleModalContent(!toggleModalContent);
-                                setItemLiset(["Time-management", item.id]);
+                                setToggleModalTime(!toggleModalTime);
+                                setItemLiset(["Time-management", itemN.id]);
                               }}
                             >
                               {itemN?.name}
@@ -125,7 +123,7 @@ const Table = ({ updateCounter }) => {
             )}
           </MDBTableBody>
         </MDBTable>
-        <ModalTime/>
+        {toggleModalTime && <ModalTime />}
       </div>
     </div>
   );

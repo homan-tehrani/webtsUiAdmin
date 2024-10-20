@@ -8,7 +8,6 @@ import Sidebar from "../../../Sidebar/Sidebar";
 import Breadcrumbs from "../../../Temp/Breadcrump/Breadcrump";
 import Modal from "./Modal/modal.js";
 import Table from "./Table/table";
-import ModalTime from "./Modal/Modal/ModalTime.js";
 const Flowmanagement = () => {
   const {
     stateDataForm,
