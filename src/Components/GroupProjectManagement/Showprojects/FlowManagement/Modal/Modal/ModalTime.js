@@ -21,8 +21,8 @@ import { useCountState } from "../../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../../Api/Api";
 
 const ModalTime = ({ }) => {
-  const { stateModalContent, stateItemLiset } = useCountState();
-  const [toggleModalContent, setToggleModalContent] = stateModalContent;
+  const { stateModalTime, stateItemLiset } = useCountState();
+  const [toggleModalTime, setToggleModalTime] = stateModalTime;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [optionFlow, setOptionFlow] = useState("");
   const [schedule, setSchedule] = useState("");
@@ -277,7 +277,7 @@ const ModalTime = ({ }) => {
       });
   };
   const toggleModal = () => {
-    setToggleModalContent(!toggleModalContent);
+    setToggleModalTime(!toggleModalTime);
 
     resetForm();
   };
@@ -290,11 +290,11 @@ const ModalTime = ({ }) => {
     setEditItem(null);
     setOpenConfirm(null);
   };
-  console.log('1',toggleModalContent)
+  console.log('1',toggleModalTime)
 
   return (
     <>
-      <MDBModal tabIndex="-1" show={toggleModalContent}>
+      <MDBModal tabIndex="-1" show={toggleModalTime}>
         <MDBModalDialog
           size={`${itemLiset[0] === "Time-management" && "lg"}`}
           centered={itemLiset[0] === "Team-assignment" ? false : true}
@@ -309,8 +309,8 @@ const ModalTime = ({ }) => {
             >
               <MDBModalTitle>
                 {itemLiset[0] === "Time-management"
-                  ? " مدیریت زمان بندی"
-                  : "حذف جریان"}
+                  && " مدیریت زمان بندی"
+                  }
               </MDBModalTitle>
               <MDBBtn
                 className="btn-close btn-close-white"
@@ -562,9 +562,7 @@ const ModalTime = ({ }) => {
                   </MDBTable>
                 </>
               )}
-              {itemLiset[0] === "delete" && (
-                <span>آیا از حذف کردن این جریان مطمعن هستید ؟</span>
-              )}
+              
             </MDBModalBody>
             <MDBModalFooter>
               <>
