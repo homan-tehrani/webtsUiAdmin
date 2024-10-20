@@ -4,22 +4,24 @@ import {
   MDBSpinner,
   MDBTable,
   MDBTableBody,
-  MDBTableHead
+  MDBTableHead,
 } from "mdb-react-ui-kit";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useCountState } from "../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../Api/Api";
-
-const Table = ({updateCounter}) => {
-  const { stateModalContent, stateItemLiset, stateModalUser } = useCountState();
+import ModalTime from "../Modal/Modal/ModalTime";
+const Table = ({ updateCounter }) => {
+  const {
+    stateModalContent,
+    stateItemLiset,
+    stateModalUser,
+  } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
   const [data, setData] = useState("");
-  const {projectId} = useParams()
-
-
+  const { projectId } = useParams();
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
@@ -37,7 +39,6 @@ const Table = ({updateCounter}) => {
       });
   }, [updateCounter]);
 
-
   if (!data) {
     return (
       <MDBBtn disabled className="d-flex mt-4 bg-info text-black">
@@ -46,6 +47,7 @@ const Table = ({updateCounter}) => {
       </MDBBtn>
     );
   }
+
 
   return (
     <div className={"wrapper__table-operation"}>
@@ -63,20 +65,28 @@ const Table = ({updateCounter}) => {
           </MDBTableHead>
           <MDBTableBody>
             {data && data !== "" && data.length !== 0 ? (
-              data.map((item, index) => (
+              data?.map((item, index) => (
                 <tr className={"wrapper__tbody-body border-bottom"} key={index}>
                   <td>{index + 1}</td>
                   <td>{item.workFlow_id.name}</td>
                   <td>{item.workFlow_id.workFlowCategory.name}</td>
                   <td>{item.workFlow_id.weight}</td>
                   <td>
-                    {item.teams.map((itemm, indexx) => (
+                    {item?.teamProjectWorkFlows?.map((itemm, indexx) => (
                       <div className="d-flex">
-                        <p className="badge badge-danger p-2 ">{itemm.name}</p>
+                        <p className="badge badge-danger p-2 ">
+                          {itemm?.team?.name}
+                        </p>
                         <p>
-                          {itemm.members.map((itemN, indexN) => (
-                            <span className="badge badge-success mx-1 p-2">
-                              {itemN.name}
+                          {itemm?.team?.members.map((itemN, indexN) => (
+                            <span
+                              className="badge badge-success mx-1 p-2"
+                              onClick={function (event) {
+                                setToggleModalContent(!toggleModalContent);
+                                setItemLiset(["Time-management", item.id]);
+                              }}
+                            >
+                              {itemN?.name}
                             </span>
                           ))}
                         </p>
@@ -90,7 +100,7 @@ const Table = ({updateCounter}) => {
                         setItemLiset([
                           "Team-assignment",
                           item.id,
-                          item.teams,
+                          item.teamProjectWorkFlows,
                           item.workFlow_id.id,
                         ]);
                       }}
@@ -115,6 +125,7 @@ const Table = ({updateCounter}) => {
             )}
           </MDBTableBody>
         </MDBTable>
+        <ModalTime/>
       </div>
     </div>
   );

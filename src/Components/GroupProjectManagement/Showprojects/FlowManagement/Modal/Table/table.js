@@ -10,7 +10,7 @@ import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useCountState } from "../../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../../Api/Api";
-import Modal from "./Modal/modal";
+import ModalDel from "./Modal/ModalDel";
 const Table = ({ data , workFlow_id }) => {
   const { projectId, catType } = useParams();
   const { stateModalTime, stateItemLisetTime, stateModalUser } =
@@ -60,23 +60,11 @@ const Table = ({ data , workFlow_id }) => {
             {data && data !== "" && data.length !== 0 ? (
               data?.map((item, index) => (
                 <tr className={"wrapper__tbody-body border-bottom"} key={index}>
-                  <td>{item.name}</td>
+                  <td>{item.team.name}</td>
                   <td>{item.description}</td>
 
-                  <td>{item.createAt}</td>
+                  <td>{item.team.createAt}</td>
                   <td>
-                    <MDBBtn
-                      size="sm"
-                      onClick={function (event) {
-                        setToggleModalTime(!toggleModalTime);
-                        setItemLisetTime([
-                          "Time-management",
-                          item.id,
-                        ]);
-                      }}
-                    >
-                      مدیریت زمان بندی
-                    </MDBBtn>
                     <MDBBtn
                       size="sm"
                       className="bg-danger"
@@ -85,11 +73,11 @@ const Table = ({ data , workFlow_id }) => {
                         setItemLisetTime([
                           "delete",
                           workFlow_id,
-                          item.members[0].id,
+                          item.team.members[0].id,
                         ]);
                       }}
                     >
-                      حذف
+                      حذف 
                     </MDBBtn>
                   </td>
                 </tr>
@@ -101,7 +89,7 @@ const Table = ({ data , workFlow_id }) => {
             )}
           </MDBTableBody>
         </MDBTable>
-        <Modal />
+        <ModalDel />
       </div>
     </div>
   );

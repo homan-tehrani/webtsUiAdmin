@@ -17,13 +17,13 @@ import {
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useCountState } from "../../../../../../../providers/CountProvider";
-import { ApiWorkFlow } from "../../../../../../Api/Api";
+import { useCountState } from "../../../../../../providers/CountProvider";
+import { ApiWorkFlow } from "../../../../../Api/Api";
 
-const Modal = ({ updateCounter, setUpdateCounter }) => {
-  const { stateModalTime, stateItemLisetTime } = useCountState();
-  const [toggleModalTime, setToggleModalTime] = stateModalTime;
-  const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
+const ModalTime = ({ }) => {
+  const { stateModalContent, stateItemLiset } = useCountState();
+  const [toggleModalContent, setToggleModalContent] = stateModalContent;
+  const [itemLiset, setItemLiset] = stateItemLiset;
   const [optionFlow, setOptionFlow] = useState("");
   const [schedule, setSchedule] = useState("");
   const [data, setData] = useState("");
@@ -41,6 +41,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   });
   const { catType } = useParams();
   const { projectId } = useParams();
+
   const handleDeleteClick = (index) => {
     setOpenConfirm(index);
   };
@@ -93,7 +94,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     const daysArray = JSON.parse(weekDays); // تبدیل رشته به آرایه
     return daysArray.map((day) => daysOfWeek2[day]).join(", ");
   };
-
   const handleSelect = (value) => {
     setSelectedItem({
       id: value.id,
@@ -119,7 +119,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     setInputValue("");
     setSelectedDays([]);
   };
-
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
     var config = {
@@ -158,10 +157,10 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   }, [catType, projectId]);
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
-    if (itemLisetTime.includes("Team-assignment")) {
+    if (itemLiset.includes("Team-assignment")) {
       var config2 = {
         method: "get",
-        url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLisetTime[3]}`,
+        url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -175,13 +174,13 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           toast.error(error.response?.data?.message);
         });
     }
-  }, [itemLisetTime]);
+  }, [itemLiset]);
   useEffect(() => {
-    if (itemLisetTime[0] === "Time-management") {
+    if (itemLiset[0] === "Time-management") {
       const token = localStorage.getItem("TOKEN");
       var config = {
         method: "get",
-        url: `${ApiWorkFlow}v1/userSchedule/userScheduleApi/userScheduleByProjectFlow/?user_project_workFlow_id=${itemLisetTime[1]}`,
+        url: `${ApiWorkFlow}v1/userSchedule/userScheduleApi/userScheduleByProjectFlow/?user_project_workFlow_id=${itemLiset[1]}`,
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -195,7 +194,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           toast.error(error.response?.data?.message);
         });
     }
-  }, [itemLisetTime, status]);
+  }, [itemLiset, status]);
   const handleDayChange = (value) => {
     if (selectedDays.includes(value)) {
       setSelectedDays(selectedDays.filter((day) => day !== value));
@@ -206,7 +205,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const sendData = () => {
     var config = {};
     const token = localStorage.getItem("TOKEN");
-    if (itemLisetTime[0] === "Time-management") {
+    if (itemLiset[0] === "Time-management") {
       config = {
         method: "post",
         url: `${ApiWorkFlow}v1/userSchedule/userScheduleApi/addUserSchedule/`,
@@ -216,19 +215,19 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           scheduleCategory_id: selectedItem.id,
           name: inputValue ? inputValue : selectedItem.name,
           weekDays: selectedDays,
-          UserProjectWorkFlow_id: itemLisetTime[1],
+          UserProjectWorkFlow_id: itemLiset[1],
         },
         headers: {
           Authorization: `Bearer ${token}`,
         },
       };
-    } else if (itemLisetTime[0] === "delete") {
+    } else if (itemLiset[0] === "delete") {
       config = {
         method: "post",
         url: `${ApiWorkFlow}v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/deleteUserProjectFlow/`,
         data: {
-          project_workFlow_id: itemLisetTime[1],
-          user_id: itemLisetTime[2],
+          project_workFlow_id: itemLiset[1],
+          user_id: itemLiset[2],
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -240,7 +239,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         toast.success(res.data.message);
         setStatus(!status);
         resetForm();
-        setUpdateCounter(updateCounter + 1);
       })
       .catch(function (error) {
         console.log(error);
@@ -259,7 +257,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         scheduleCategory_id: selectedItem.id,
         name: inputValue ? inputValue : selectedItem.name,
         weekDays: selectedDays,
-        UserProjectWorkFlow_id: itemLisetTime[1],
+        UserProjectWorkFlow_id: itemLiset[1],
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -272,7 +270,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         setStatus(!status);
         setEditItem(null);
         resetForm();
-        setUpdateCounter(updateCounter + 1);
       })
       .catch((error) => {
         console.log(error);
@@ -280,7 +277,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
       });
   };
   const toggleModal = () => {
-    setToggleModalTime(!toggleModalTime);
+    setToggleModalContent(!toggleModalContent);
 
     resetForm();
   };
@@ -293,24 +290,25 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     setEditItem(null);
     setOpenConfirm(null);
   };
+  console.log('1',toggleModalContent)
 
   return (
     <>
-      <MDBModal tabIndex="-1" show={toggleModalTime}>
+      <MDBModal tabIndex="-1" show={toggleModalContent}>
         <MDBModalDialog
-          size={`${itemLisetTime[0] === "Time-management" && "lg"}`}
-          centered={itemLisetTime[0] === "Team-assignment" ? false : true}
+          size={`${itemLiset[0] === "Time-management" && "lg"}`}
+          centered={itemLiset[0] === "Team-assignment" ? false : true}
         >
           <MDBModalContent
             style={{ zIndex: 1050, position: "relative", height: "75vh" }}
           >
             <MDBModalHeader
               className={`${
-                itemLisetTime[0] === "delete" ? "bg-danger" : "bg-primary"
+                itemLiset[0] === "delete" ? "bg-danger" : "bg-primary"
               }`}
             >
               <MDBModalTitle>
-                {itemLisetTime[0] === "Time-management"
+                {itemLiset[0] === "Time-management"
                   ? " مدیریت زمان بندی"
                   : "حذف جریان"}
               </MDBModalTitle>
@@ -321,7 +319,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
               ></MDBBtn>
             </MDBModalHeader>
             <MDBModalBody style={{ overflow: "auto" }}>
-              {itemLisetTime[0] === "Time-management" && (
+              {itemLiset[0] === "Time-management" && (
                 <>
                   {/*    time    */}
                   <div>
@@ -564,16 +562,16 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                   </MDBTable>
                 </>
               )}
-              {itemLisetTime[0] === "delete" && (
+              {itemLiset[0] === "delete" && (
                 <span>آیا از حذف کردن این جریان مطمعن هستید ؟</span>
               )}
             </MDBModalBody>
             <MDBModalFooter>
               <>
-                {itemLisetTime[0] === "Time-management" && (
+                {itemLiset[0] === "Time-management" && (
                   <MDBBtn onClick={() => sendData()}> ثبت </MDBBtn>
                 )}
-                {itemLisetTime[0] === "delete" && (
+                {itemLiset[0] === "delete" && (
                   <MDBBtn className="bg-danger" onClick={() => sendData()}>
                     حذف
                   </MDBBtn>
@@ -591,4 +589,4 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   );
 };
 
-export default Modal;
+export default ModalTime;

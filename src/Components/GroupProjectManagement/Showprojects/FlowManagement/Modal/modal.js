@@ -131,6 +131,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
       });
   };
 
+  console.log('2',toggleModalContent)
+
   return (
     <>
       <MDBModal staticBackdrop tabIndex="-1" show={toggleModalContent}>
