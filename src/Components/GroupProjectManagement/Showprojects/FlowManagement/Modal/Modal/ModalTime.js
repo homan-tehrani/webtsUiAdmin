@@ -20,7 +20,7 @@ import { toast } from "react-toastify";
 import { useCountState } from "../../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../../Api/Api";
 
-const ModalTime = ({ }) => {
+const ModalTime = ({}) => {
   const { stateModalTime, stateItemLiset } = useCountState();
   const [toggleModalTime, setToggleModalTime] = stateModalTime;
   const [itemLiset, setItemLiset] = stateItemLiset;
@@ -290,7 +290,7 @@ const ModalTime = ({ }) => {
     setEditItem(null);
     setOpenConfirm(null);
   };
-  console.log('1',toggleModalTime)
+  console.log("1", toggleModalTime);
 
   return (
     <>
@@ -308,9 +308,7 @@ const ModalTime = ({ }) => {
               }`}
             >
               <MDBModalTitle>
-                {itemLiset[0] === "Time-management"
-                  && " مدیریت زمان بندی"
-                  }
+                {itemLiset[0] === "Time-management" && " مدیریت زمان بندی"}
               </MDBModalTitle>
               <MDBBtn
                 className="btn-close btn-close-white"
@@ -430,7 +428,6 @@ const ModalTime = ({ }) => {
                         borderRadius: "6px",
                       }}
                       value={selectedItem.id || ""} // تنظیم مقدار انتخاب شده
-
                       onChange={(e) => {
                         const selectedItem = schedule.find(
                           (item) => item.id === parseInt(e.target.value, 10)
@@ -472,97 +469,109 @@ const ModalTime = ({ }) => {
                       </MDBBtn>
                     </div>
                   )}
-
-                  <MDBTable
-                    align="middle"
+                  <div
                     style={{
-                      marginTop: "30px",
+                      maxHeight: "300px",
+                      overflowY: "auto",
+                      width: "100%",
                     }}
                   >
-                    <MDBTableHead className={"wrapper__thead"}>
-                      <tr>
-                        <th scope="col"> شماره</th>
-                        <th scope="col"> نام</th>
-                        <th scope="col"> زمان شروع </th>
-                        <th scope="col"> زمان پایان</th>
-                        <th scope="col"> روز ها </th>
-                        <th scope="col">عملیات</th>
-                      </tr>
-                    </MDBTableHead>
-                    <MDBTableBody>
-                      {getTimeUser &&
-                      getTimeUser !== "" &&
-                      getTimeUser.length !== 0 ? (
-                        getTimeUser?.map((item, index) => (
-                          <tr
-                            className={"wrapper__tbody-body border-bottom"}
-                            key={index}
-                          >
-                            <td>{index + 1}</td>
-                            <td>{item.name}</td>
-                            <td>{item.startTime.match(/^(\d{2}:\d{2})/)[1]}</td>
-                            <td>{item.endTime.match(/^(\d{2}:\d{2})/)[1]}</td>
-                            <td>{convertWeekDaysToNames(item.weekDays)}</td>
-                            <td
-                              style={{ display: "flex", position: "relative" }}
-                            >
-                              <MDBBtn
-                                size="sm"
-                                onClick={() => handleEditClick(item)}
-                              >
-                                ویرایش
-                              </MDBBtn>
-                              <MDBBtn
-                                size="sm"
-                                className="bg-danger"
-                                onClick={() => handleDeleteClick(index)}
-                              >
-                                حذف
-                              </MDBBtn>
-                              {openConfirm === index && (
-                                <div
-                                  style={{
-                                    position: "absolute",
-                                    backgroundColor: "white",
-                                    padding: "10px",
-                                    border: "1px solid #ccc",
-                                    borderRadius: "5px",
-                                    top: "35px",
-                                    zIndex: 1,
-                                  }}
-                                >
-                                  آیا از حذف کردن مطمئن هستید؟
-                                  <div style={{ marginTop: "10px" }}>
-                                    <MDBBtn
-                                      size="sm"
-                                      className="bg-danger"
-                                      onClick={() => handleDelete(item.id)}
-                                    >
-                                      بله
-                                    </MDBBtn>
-                                    <MDBBtn
-                                      size="sm"
-                                      color="secondary"
-                                      onClick={handleCancelDelete}
-                                    >
-                                      خیر
-                                    </MDBBtn>
-                                  </div>
-                                </div>
-                              )}
-                            </td>
-                          </tr>
-                        ))
-                      ) : (
+                    <MDBTable
+                      align="middle"
+                      style={{
+                        marginTop: "30px",
+                      }}
+                    >
+                      <MDBTableHead className={"wrapper__thead"}>
                         <tr>
-                          <td colSpan={6}>آیتمی یافت نشد</td>
+                          <th scope="col"> شماره</th>
+                          <th scope="col"> نام</th>
+                          <th scope="col"> زمان شروع </th>
+                          <th scope="col"> زمان پایان</th>
+                          <th scope="col"> روز ها </th>
+                          <th scope="col">عملیات</th>
                         </tr>
-                      )}
-                    </MDBTableBody>
-                  </MDBTable>
+                      </MDBTableHead>
+
+                      <MDBTableBody  style={{ overflowY: "auto" }} >
+                        {getTimeUser &&
+                        getTimeUser !== "" &&
+                        getTimeUser.length !== 0 ? (
+                          getTimeUser?.map((item, index) => (
+                            <tr
+                              className={"wrapper__tbody-body border-bottom"}
+                              key={index}
+                            >
+                              <td>{index + 1}</td>
+                              <td>{item.name}</td>
+                              <td>
+                                {item.startTime.match(/^(\d{2}:\d{2})/)[1]}
+                              </td>
+                              <td>{item.endTime.match(/^(\d{2}:\d{2})/)[1]}</td>
+                              <td>{convertWeekDaysToNames(item.weekDays)}</td>
+                              <td
+                                style={{
+                                  display: "flex",
+                                  position: "relative",
+                                }}
+                              >
+                                <MDBBtn
+                                  size="sm"
+                                  onClick={() => handleEditClick(item)}
+                                >
+                                  ویرایش
+                                </MDBBtn>
+                                <MDBBtn
+                                  size="sm"
+                                  className="bg-danger"
+                                  onClick={() => handleDeleteClick(index)}
+                                >
+                                  حذف
+                                </MDBBtn>
+                                {openConfirm === index && (
+                                  <div
+                                    style={{
+                                      position: "absolute",
+                                      backgroundColor: "white",
+                                      padding: "10px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "5px",
+                                      top: "35px",
+                                      zIndex: 1,
+                                    }}
+                                  >
+                                    آیا از حذف کردن مطمئن هستید؟
+                                    <div style={{ marginTop: "10px" }}>
+                                      <MDBBtn
+                                        size="sm"
+                                        className="bg-danger"
+                                        onClick={() => handleDelete(item.id)}
+                                      >
+                                        بله
+                                      </MDBBtn>
+                                      <MDBBtn
+                                        size="sm"
+                                        color="secondary"
+                                        onClick={handleCancelDelete}
+                                      >
+                                        خیر
+                                      </MDBBtn>
+                                    </div>
+                                  </div>
+                                )}
+                              </td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan={6}>آیتمی یافت نشد</td>
+                          </tr>
+                        )}
+                      </MDBTableBody>
+                    </MDBTable>
+                  </div>
                 </>
               )}
-              
             </MDBModalBody>
             <MDBModalFooter>
               <>
