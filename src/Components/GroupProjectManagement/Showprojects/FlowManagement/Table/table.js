@@ -81,7 +81,7 @@ const Table = ({ updateCounter }) => {
                               style={{ cursor: "pointer" }}
                               onClick={function (event) {
                                 setToggleModalTime(!toggleModalTime);
-                                setItemLiset(["Time-management", itemN.id]);
+                                setItemLiset(["Time-management", itemN.userProjectWorkFlow]);
                               }}
                             >
                               {itemN?.name}
