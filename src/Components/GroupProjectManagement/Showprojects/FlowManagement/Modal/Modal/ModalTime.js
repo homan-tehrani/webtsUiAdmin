@@ -409,7 +409,7 @@ const ModalTime = ({}) => {
                   <div
                     style={{
                       display: "flex",
-                      marginTop: "40px",
+                      marginTop: "20px",
                     }}
                   >
                     <div style={{ width: "50%", margin: "0 0 0 5px" }}>
@@ -493,13 +493,14 @@ const ModalTime = ({}) => {
                         </tr>
                       </MDBTableHead>
 
-                      <MDBTableBody  style={{ overflowY: "auto" }} >
+                      <MDBTableBody  style={{ overflowY: "auto" , }} >
                         {getTimeUser &&
                         getTimeUser !== "" &&
                         getTimeUser.length !== 0 ? (
                           getTimeUser?.map((item, index) => (
                             <tr
                               className={"wrapper__tbody-body border-bottom"}
+                              style={{ backgroundColor: `${item.status === false && "#dedede"} `,}}
                               key={index}
                             >
                               <td>{index + 1}</td>
