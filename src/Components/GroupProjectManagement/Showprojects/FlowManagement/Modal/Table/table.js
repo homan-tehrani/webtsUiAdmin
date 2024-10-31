@@ -66,10 +66,13 @@ const Table = ({ data, workFlow_id , setUpdateCounter ,  updateCounter}) => {
                   <td>{item.description}</td>
 
                   <td>{item.team.createAt}</td>
-                  <td>
+                  <td style={{
+                        position: "relative",
+                      }} >
                     <MDBBtn
                       size="sm"
                       className="bg-danger"
+                      
                       onClick={() => handleDeleteClick(index)}
                     >
                       حذف
@@ -82,7 +85,7 @@ const Table = ({ data, workFlow_id , setUpdateCounter ,  updateCounter}) => {
                           padding: "10px",
                           border: "1px solid #ccc",
                           borderRadius: "5px",
-                          top: "35px",
+                          top: "55px",
                           zIndex: 1,
                         }}
                       >
