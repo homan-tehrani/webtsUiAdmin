@@ -438,21 +438,21 @@ const ModalTime = ({}) => {
                       <option hidden selected>
                         انتخاب کنید
                       </option>
-                      {schedule.length !== 0 &&
-                        schedule.map((item, index) => (
+                      {schedule?.length !== 0 &&
+                        schedule?.map((item, index) => (
                           <option
                             key={index}
                             style={{
                               borderRadius: "10px",
                               cursor: "pointer",
                               backgroundColor:
-                                selectedItem.id === item.id
+                                selectedItem?.id === item?.id
                                   ? "#3472ce63"
                                   : "transparent",
                             }}
-                            value={item.id} // مقدار value را به id آیتم تنظیم کنید
+                            value={item?.id} // مقدار value را به id آیتم تنظیم کنید
                           >
-                            {item.name}
+                            {item?.name}
                           </option>
                         ))}
                     </select>
@@ -489,6 +489,7 @@ const ModalTime = ({}) => {
                           <th scope="col"> زمان شروع </th>
                           <th scope="col"> زمان پایان</th>
                           <th scope="col"> روز ها </th>
+                          <th scope="col"> دسته بندی</th>
                           <th scope="col">عملیات</th>
                         </tr>
                       </MDBTableHead>
@@ -496,7 +497,7 @@ const ModalTime = ({}) => {
                       <MDBTableBody  style={{ overflowY: "auto" , }} >
                         {getTimeUser &&
                         getTimeUser !== "" &&
-                        getTimeUser.length !== 0 ? (
+                        getTimeUser?.length !== 0 ? (
                           getTimeUser?.map((item, index) => (
                             <tr
                               className={"wrapper__tbody-body border-bottom"}
@@ -506,10 +507,14 @@ const ModalTime = ({}) => {
                               <td>{index + 1}</td>
                               <td>{item.name}</td>
                               <td>
-                                {item.startTime.match(/^(\d{2}:\d{2})/)[1]}
+                                {item?.startTime.match(/^(\d{2}:\d{2})/)[1]}
                               </td>
-                              <td>{item.endTime.match(/^(\d{2}:\d{2})/)[1]}</td>
-                              <td>{convertWeekDaysToNames(item.weekDays)}</td>
+                              <td>{item?.endTime.match(/^(\d{2}:\d{2})/)[1]}</td>
+                              <td>{convertWeekDaysToNames(item?.weekDays)}</td>
+                              <td>{schedule?.find(s=>s?.id === item?.category?.id)?.name}</td>
+{/* <td>
+  {console.log("first",schedule,item)}dsfdfds
+</td> */}
                               <td
                                 style={{
                                   display: "flex",
