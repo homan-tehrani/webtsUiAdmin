@@ -1,16 +1,13 @@
 import axios from "axios";
 import { MDBBtn, MDBTable, MDBTableBody, MDBTableHead } from "mdb-react-ui-kit";
 import React, { useState } from "react";
-import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useCountState } from "../../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../../Api/Api";
-const Table = ({ data, workFlow_id , setUpdateCounter ,  updateCounter}) => {
-  const { projectId, catType } = useParams();
+const Table = ({ data, workFlow_id, setUpdateCounter, updateCounter }) => {
   const { stateItemLisetTime, stateModalUser } = useCountState();
   const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
   const [openConfirm, setOpenConfirm] = useState(null);
-
 
   const handleDeleteClick = (index) => {
     setOpenConfirm(index);
@@ -45,7 +42,6 @@ const Table = ({ data, workFlow_id , setUpdateCounter ,  updateCounter}) => {
     setOpenConfirm(!openConfirm);
   };
 
-
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -66,13 +62,14 @@ const Table = ({ data, workFlow_id , setUpdateCounter ,  updateCounter}) => {
                   <td>{item.description}</td>
 
                   <td>{item.team.createAt}</td>
-                  <td style={{
-                        position: "relative",
-                      }} >
+                  <td
+                    style={{
+                      position: "relative",
+                    }}
+                  >
                     <MDBBtn
                       size="sm"
                       className="bg-danger"
-                      
                       onClick={() => handleDeleteClick(index)}
                     >
                       حذف
@@ -94,7 +91,9 @@ const Table = ({ data, workFlow_id , setUpdateCounter ,  updateCounter}) => {
                           <MDBBtn
                             size="sm"
                             className="bg-danger"
-                            onClick={() => handleDelete( item.team.members[0].id)}
+                            onClick={() =>
+                              handleDelete(item.team.members[0].id)
+                            }
                           >
                             بله
                           </MDBBtn>

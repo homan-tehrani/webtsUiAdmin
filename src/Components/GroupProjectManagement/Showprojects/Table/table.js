@@ -100,7 +100,7 @@ const Table = ({data}) => {
                   <td>{item.modifiedAt}</td>
                   <td>
                     <Link
-                      to={`/admin/group-project-management/project/${id}/flow-management/${item.id}/${item.categoryType}`}
+                      to={`/admin/group-project-management/project/${id}/flow-management/${item.id}/${item.type}`}
                     >
                       <MDBBtn> مدیریت جریان</MDBBtn>
                     </Link>
