@@ -14,6 +14,7 @@ import {
   MDBInput,
   MDBTextArea,
 } from "mdb-react-ui-kit";
+import { CgCheck } from "react-icons/cg";
 import { useCountState } from "../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../Api/Api";
 import { useParams } from "react-router-dom";
@@ -26,8 +27,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [optionFlow, setOptionFlow] = useState("");
   const [selectFilter, setSelectFilter] = useState("");
   const [whight, setWhight] = useState("");
-  const [data, setData] = useState("");
-  
+  const [data, setData] = useState([]);
+  const [typecheck,setTypecheck] = useState("implementation")
 
   const { catType } = useParams();
   const { projectId } = useParams();
@@ -37,20 +38,28 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
 
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${catType}&isStart=0`,
+      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${
+        typecheck === "analysis"
+          ? 3
+          : catType === "3"
+          ? 4
+          : catType === "4"
+          ? 2
+          : 1
+      }&isStart=0`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
     axios(config)
       .then(function (res) {
-        setOptionFlow(res.data.data);
+        setOptionFlow(res?.data?.data);
       })
       .catch(function (error) {
         console.log(error);
         toast.error(error.response?.data?.message);
       });
-  }, [catType]);
+  }, [catType, typecheck]);
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
@@ -73,7 +82,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         });
     }
   }, [itemLiset]);
-
 
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
@@ -131,7 +139,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
       });
   };
 
-  console.log('2',toggleModalContent)
 
   return (
     <>
@@ -150,7 +157,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                 {itemLiset[0] === "Team-assignment"
                   ? " مدیریت تیم"
                   : itemLiset[0] === "add-flow"
-                  ? " افزودن جریان "
+                  ? " افزودن جریان"
                   : "حذف جریان"}
               </MDBModalTitle>
               <MDBBtn
@@ -181,18 +188,116 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                           </>
                         ))}
                     </select>
-                    <MDBBtn
-                      className=" mx-2 rounded-3 "
-                      onClick={sendData}
-                    >
+                    <MDBBtn className=" mx-2 rounded-3 " onClick={sendData}>
                       افزودن
                     </MDBBtn>
                   </div>
-                  <Table data={itemLiset[2]} workFlow_id={itemLiset[1]} updateCounter={updateCounter} setUpdateCounter={setUpdateCounter}/>
+                  <Table
+                    data={itemLiset[2]}
+                    workFlow_id={itemLiset[1]}
+                    updateCounter={updateCounter}
+                    setUpdateCounter={setUpdateCounter}
+                  />
                 </>
               )}
               {itemLiset[0] === "add-flow" && (
                 <div className="pt-3">
+                  <div
+                    style={{
+                      userSelect: "none",
+                      direction: "rtl",
+                      display: "flex",
+                      gap: "10px",
+                      marginTop: "10px",
+                      width: "100%",
+                      marginBottom:"10px"
+                    }}
+                  >
+                    {/* دکمه پیاده‌سازی */}
+                    <div
+                      onClick={() => setTypecheck("implementation")}
+                      style={{
+                        cursor: "pointer",
+                        border: "2px solid #e2dddd",
+                        borderRadius: "12px",
+                        padding: "5px 10px",
+                        fontSize: "14px",
+                        textAlign: "center",
+                        display: "flex",
+                        alignItems: "center",
+                        width: "100%",
+                        gap: 5,
+                        backgroundColor: "#fff",
+                        color: "#000",
+                      }}
+                    >
+                      {typecheck === "implementation" ? (
+                        <CgCheck
+                          className="rounded-3"
+                          style={{
+                            width: "17px",
+                            height: "17px",
+                            backgroundColor: "#4ade80",
+                            color: "#fff",
+                            cursor: "pointer",
+                          }}
+                        />
+                      ) : (
+                        <div
+                          className="rounded-3"
+                          style={{
+                            width: "17px",
+                            height: "17px",
+                            backgroundColor: "#d4d4d8",
+                            cursor: "pointer",
+                          }}
+                        />
+                      )}
+                      <span>پیاده‌سازی</span>
+                    </div>
+                    {/* دکمه تحلیل */}
+                    <div
+                      onClick={() => setTypecheck("analysis")}
+                      style={{
+                        cursor: "pointer",
+                        border: "2px solid #e2dddd",
+                        borderRadius: "12px",
+                        padding: "5px 10px",
+                        fontSize: "14px",
+                        textAlign: "center",
+                        display: "flex",
+                        alignItems: "center",
+                        width: "100%",
+                        gap: 5,
+                        backgroundColor: "#fff",
+                        color: "#000",
+                      }}
+                    >
+                      {typecheck === "analysis" ? (
+                        <CgCheck
+                          className="rounded-3"
+                          style={{
+                            width: "17px",
+                            height: "17px",
+                            backgroundColor: "#4ade80",
+                            color: "#fff",
+                            cursor: "pointer",
+                          }}
+                        />
+                      ) : (
+                        <div
+                          className="rounded-3"
+                          style={{
+                            width: "17px",
+                            height: "17px",
+                            backgroundColor: "#d4d4d8",
+                            cursor: "pointer",
+                          }}
+                        />
+                      )}
+                      <span>تحلیل</span>
+                    </div>
+                  </div>
                   <select
                     onChange={(e) => SelectFil(e)}
                     className="form-select mb-3"
@@ -200,7 +305,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                     defaultValue={selectFilter}
                     value={selectFilter}
                   >
-                    <option value={"DEFAULT"} disabled="disabled" hidden>
+                    <option value={null}  hidden selected>
                       جریان
                     </option>
                     {optionFlow &&
