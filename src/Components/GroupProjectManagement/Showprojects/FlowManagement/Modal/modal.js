@@ -27,7 +27,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [optionFlow, setOptionFlow] = useState("");
   const [selectFilter, setSelectFilter] = useState("");
   const [whight, setWhight] = useState("");
-  const [data, setData] = useState({Typecheck:"implementation"});
+  const [data, setData] = useState([]);
+  const [typecheck,setTypecheck] = useState("implementation")
 
   const { catType } = useParams();
   const { projectId } = useParams();
@@ -38,7 +39,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     var config = {
       method: "get",
       url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${
-        data?.Typecheck === "analysis"
+        typecheck === "analysis"
           ? 3
           : catType === "3"
           ? 4
@@ -52,13 +53,13 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
     };
     axios(config)
       .then(function (res) {
-        setOptionFlow(res.data.data);
+        setOptionFlow(res?.data?.data);
       })
       .catch(function (error) {
         console.log(error);
         toast.error(error.response?.data?.message);
       });
-  }, [catType, data?.Typecheck]);
+  }, [catType, typecheck]);
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
@@ -138,9 +139,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
       });
   };
 
-  const handleSelect = (method) => {
-    setData({ ...data, Typecheck: method });
-  };
 
   return (
     <>
@@ -217,7 +215,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                   >
                     {/* دکمه پیاده‌سازی */}
                     <div
-                      onClick={() => handleSelect("implementation")}
+                      onClick={() => setTypecheck("implementation")}
                       style={{
                         cursor: "pointer",
                         border: "2px solid #e2dddd",
@@ -233,7 +231,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                         color: "#000",
                       }}
                     >
-                      {data?.Typecheck === "implementation" ? (
+                      {typecheck === "implementation" ? (
                         <CgCheck
                           className="rounded-3"
                           style={{
@@ -259,7 +257,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                     </div>
                     {/* دکمه تحلیل */}
                     <div
-                      onClick={() => handleSelect("analysis")}
+                      onClick={() => setTypecheck("analysis")}
                       style={{
                         cursor: "pointer",
                         border: "2px solid #e2dddd",
@@ -275,7 +273,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                         color: "#000",
                       }}
                     >
-                      {data?.Typecheck === "analysis" ? (
+                      {typecheck === "analysis" ? (
                         <CgCheck
                           className="rounded-3"
                           style={{
@@ -307,7 +305,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                     defaultValue={selectFilter}
                     value={selectFilter}
                   >
-                    <option value={"DEFAULT"} disabled="disabled" hidden>
+                    <option value={null}  hidden selected>
                       جریان
                     </option>
                     {optionFlow &&
