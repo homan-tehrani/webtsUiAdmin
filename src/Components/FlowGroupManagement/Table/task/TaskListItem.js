@@ -12,20 +12,39 @@ import {
 import EditTaskItem from "../../Modal/Task/EditTaskItem";
 import { useCountState } from "../../../../providers/CountProvider";
 import AddTaskItem from "../../Modal/Task/AddTaskItem";
+import Popover from "../../../common/Popover/Popover";
+import { toast } from "react-toastify";
 const TaskListItem = (props) => {
   const { stateLoad } = useCountState();
   const [load, setLoad] = stateLoad;
-  const token = localStorage.getItem("TOKEN");
-  const [list, setList] = useState("");
+  const token = "Bearer "+localStorage.getItem("TOKEN");
+
   const [flow, setFlow] = useState("");
   const [showFlowModal, setShowFlowModal] = useState(false);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+
   const [addModal, setAddModal] = useState(false);
-  const deletetoggleShow = () => setShowDeleteModal(!showDeleteModal);
+
   const addtoggleShow = () => setAddModal(!addModal);
   const flowToggleShow = () => setShowFlowModal(!showFlowModal);
 
-  console.log('33',props.flow);
+  const deleteModelHandler = (id) => {
+    const config = {
+      method: "delete",
+      url: `https://supervisor.sirafgroup.com/v1/task/taskApi/deleteTaskItem/?id=${id}`,
+      // data: { id: id },
+      headers: { Authorization: token },
+    };
+
+    axios(config)
+      .then(function (res) {
+        setLoad(!load)
+        toast.success(res?.data?.message);
+      })
+      .catch(function (error) {
+        toast.error(error?.response?.data?.message);
+      });
+  };
+
 
   return (
     <>
@@ -49,14 +68,76 @@ const TaskListItem = (props) => {
                       <td>{item.name}</td>
                       <td>{item.weight}</td>
                       <td>
-                        <MDBBtn
-                          onClick={function (e) {
-                            setFlow({ ...item, dayDefault: props.flow.dayDefault });
-                            flowToggleShow();
-                          }}
-                        >
-                          ویرایش
-                        </MDBBtn>
+                        <div style={{display:"flex",alignItems:"center",gap:5,justifyContent:"center"}}>
+                          <MDBBtn
+                            onClick={function (e) {
+                              setFlow({ ...item, dayDefault: props.flow.dayDefault });
+                              flowToggleShow();
+                              
+                            }}
+                          >
+                            ویرایش
+                          </MDBBtn>
+                          <div>
+                            <Popover
+                              key={item?.id}
+                              position="right"
+                              align="center"
+                              color="#fafafa"
+                              shadow
+                              arrow
+                              content={
+                                <div
+                                  style={{
+                                    textAlign: "center",
+                                    fontSize: "12px",
+                                  }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                  }}
+                                >
+                                  <div
+                                    style={{
+                                      width: "250px",
+                                      marginBottom: "10px",
+                                      color: "#5f5f5f",
+                                      direction: "rtl",
+                                    }}
+                                  >
+                                    آیا از حذف تسک{" "}
+                                    {item?.name} مطمئن
+                                    هستید؟
+                                  </div>
+                                  <MDBBtn
+                                    size="md"
+                                    color="danger"
+                                    style={{
+                                      borderRadius: "8px",
+                                      marginLeft: "5px",
+                                      fontSize: "10px",
+                                    }}
+                                    onClick={(e) => {
+                                      deleteModelHandler(
+                                        item?.id
+                                      );
+                                    }}
+                                  >
+                                    بله حذف کن
+                                  </MDBBtn>
+                                </div>
+                              }
+                            >
+                              <MDBBtn
+                                color="danger"
+                                onClick={(e) => {
+                                  // e.stopPropagation();
+                                }}
+                              >
+                                حذف
+                              </MDBBtn>
+                            </Popover>
+                          </div>
+                        </div>
                       </td>
                     </tr>
                   );

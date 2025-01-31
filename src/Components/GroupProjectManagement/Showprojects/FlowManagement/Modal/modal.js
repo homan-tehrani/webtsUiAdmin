@@ -81,7 +81,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           toast.error(error.response?.data?.message);
         });
     }
-  }, [itemLiset]);
+  }, [itemLiset,updateCounter]);
 
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
