@@ -26,6 +26,7 @@ const TaskList = (props) => {
   const deletetoggleShow = () => setShowDeleteModal(!showDeleteModal);
   const addtoggleShow = () => setAddModal(!addModal);
   const flowToggleShow = () => setShowFlowModal(!showFlowModal);
+
   useEffect(() => {
     var config = {
       method: "get",
@@ -38,10 +39,8 @@ const TaskList = (props) => {
       setList(res.data.data);
       setFlow(res.data.data[index]);
     });
-  }, [load]);
-  // useEffect(() => {
-  //   setFlow(list.index)
-  // }, [load]);
+  }, [load,props.number,index,token]);
+
   if (!list) {
     return (
       <MDBBtn disabled className="d-flex mt-4 bg-info text-black">
