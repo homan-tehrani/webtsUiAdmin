@@ -17,7 +17,7 @@ const Table = ({ data, workFlow_id, setUpdateCounter, updateCounter }) => {
     var config = {};
     config = {
       method: "post",
-      url: `https://workflow.sirafgroup.com/v1/teamWorkFlow/teamWorkFlowAdminApi/removeTeamToWorkFlow/`,
+      url: `https://workflow.basynergy.ir/v1/teamWorkFlow/teamWorkFlowAdminApi/removeTeamToWorkFlow/`,
       data: {
         id:id,
       },

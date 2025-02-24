@@ -30,7 +30,7 @@ const TaskListItem = (props) => {
   const deleteModelHandler = (id) => {
     const config = {
       method: "delete",
-      url: `https://supervisor.sirafgroup.com/v1/task/taskApi/deleteTaskItem/?id=${id}`,
+      url: `https://supervisor.basynergy.ir/v1/task/taskApi/deleteTaskItem/?id=${id}`,
       // data: { id: id },
       headers: { Authorization: token },
     };
