@@ -1,23 +1,21 @@
-import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { toast } from "react-toastify";
 import {
   MDBBtn,
+  MDBInput,
   MDBModal,
-  MDBModalDialog,
+  MDBModalBody,
   MDBModalContent,
+  MDBModalDialog,
+  MDBModalFooter,
   MDBModalHeader,
   MDBModalTitle,
-  MDBModalBody,
-  MDBModalFooter,
-  MDBIcon,
-  MDBInput,
-  MDBTextArea,
 } from "mdb-react-ui-kit";
+import React, { useEffect, useState } from "react";
 import { CgCheck } from "react-icons/cg";
+import { useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useCountState } from "../../../../../providers/CountProvider";
 import { ApiWorkFlow } from "../../../../Api/Api";
-import { useParams } from "react-router-dom";
 import Table from "./Table/table";
 
 const Modal = ({ updateCounter, setUpdateCounter }) => {
@@ -28,7 +26,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
   const [selectFilter, setSelectFilter] = useState("");
   const [whight, setWhight] = useState("");
   const [data, setData] = useState([]);
-  const [typecheck,setTypecheck] = useState("implementation")
+  const [typecheck, setTypecheck] = useState("implementation");
 
   const { catType } = useParams();
   const { projectId } = useParams();
@@ -41,6 +39,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
       url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?type=${
         typecheck === "analysis"
           ? 3
+          : typecheck === "scrum"
+          ? 5
           : catType === "3"
           ? 4
           : catType === "4"
@@ -81,7 +81,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           toast.error(error.response?.data?.message);
         });
     }
-  }, [itemLiset,updateCounter]);
+  }, [itemLiset, updateCounter]);
 
   const SelectFil = (e) => {
     setSelectFilter(e.target.value);
@@ -138,7 +138,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
         console.log(error);
       });
   };
-
 
   return (
     <>
@@ -210,7 +209,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       gap: "10px",
                       marginTop: "10px",
                       width: "100%",
-                      marginBottom:"10px"
+                      marginBottom: "10px",
                     }}
                   >
                     {/* دکمه پیاده‌سازی */}
@@ -297,6 +296,48 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       )}
                       <span>تحلیل</span>
                     </div>
+                    {/* دکمه اسکرام */}
+                    <div
+                      onClick={() => setTypecheck("scrum")}
+                      style={{
+                        cursor: "pointer",
+                        border: "2px solid #e2dddd",
+                        borderRadius: "12px",
+                        padding: "5px 10px",
+                        fontSize: "14px",
+                        textAlign: "center",
+                        display: "flex",
+                        alignItems: "center",
+                        width: "100%",
+                        gap: 5,
+                        backgroundColor: "#fff",
+                        color: "#000",
+                      }}
+                    >
+                      {typecheck === "scrum" ? (
+                        <CgCheck
+                          className="rounded-3"
+                          style={{
+                            width: "17px",
+                            height: "17px",
+                            backgroundColor: "#4ade80",
+                            color: "#fff",
+                            cursor: "pointer",
+                          }}
+                        />
+                      ) : (
+                        <div
+                          className="rounded-3"
+                          style={{
+                            width: "17px",
+                            height: "17px",
+                            backgroundColor: "#d4d4d8",
+                            cursor: "pointer",
+                          }}
+                        />
+                      )}
+                      <span>اسکرام</span>
+                    </div>
                   </div>
                   <select
                     onChange={(e) => SelectFil(e)}
@@ -305,7 +346,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                     defaultValue={selectFilter}
                     value={selectFilter}
                   >
-                    <option value={null}  hidden selected>
+                    <option value={null} hidden selected>
                       جریان
                     </option>
                     {optionFlow &&
