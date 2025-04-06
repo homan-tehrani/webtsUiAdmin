@@ -1,19 +1,19 @@
+import axios from "axios";
 import {
   MDBBtn,
+  MDBInput,
   MDBModal,
-  MDBModalDialog,
+  MDBModalBody,
   MDBModalContent,
+  MDBModalDialog,
+  MDBModalFooter,
   MDBModalHeader,
   MDBModalTitle,
-  MDBModalBody,
-  MDBModalFooter,
   MDBTextArea,
-  MDBInput,
 } from "mdb-react-ui-kit";
-import { useState, useEffect } from "react";
-import { ApiWorkFlow } from "../../Api/Api";
-import axios from "axios";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { ApiProject, ApiWorkFlow } from "../../Api/Api";
 
 const AddTeamModal = ({
   toggleShow,
@@ -26,26 +26,30 @@ const AddTeamModal = ({
   const [data, setData] = useState({
     name: "",
     description: "",
-    workFlow_id: "",
+    gropuProject_id: "",
   });
-  const [flowOptions, setFlowOptions] = useState("");
+
 
   const changeHandler = (e) => {
     console.log(e.target.value);
     setData({ ...data, [e.target.name]: e.target.value });
   };
 
+  const [groupProjects, setGroupProjects] = useState("");
+
   useEffect(() => {
+    const token = localStorage.getItem("TOKEN");
+
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?isStart=0`,
+      url: `${ApiProject}v1/projectGroup/projectGroupApi/projectGroups/`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
     axios(config)
       .then(function (res) {
-        setFlowOptions(res.data.data);
+        setGroupProjects(res.data.data);
       })
       .catch(function (error) {
         console.log(error);
@@ -53,14 +57,13 @@ const AddTeamModal = ({
   }, []);
 
   const submitHandler = () => {
-    setData({ name: "", workflow_id: "", description: "" });
     var config = {
       method: "post",
       url: `${ApiWorkFlow}v1/team/teamAdminApi/addTeamAdmin/`,
       data: {
         name: data.name,
         description: data.description,
-        workFlow_id: parseInt(data.workFlow_id),
+        gropuProject_id: parseInt(data.gropuProject_id),
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -69,12 +72,13 @@ const AddTeamModal = ({
 
     axios(config)
       .then((res) => {
-        res.data.code == 200
+        res.data.code === 200
           ? toast.success(res.data.message)
           : toast.error(res.data.message);
       })
       .catch((error) => toast.error(error.response.data));
     setUpdateCounter(updateCounter + 1);
+    setData({ name: "", gropuProject_id: "", description: "" });
     toggleShow();
   };
 
@@ -104,34 +108,17 @@ const AddTeamModal = ({
               <select
                 onChange={changeHandler}
                 className="form-select mb-2"
-                name="workFlow_id"
+                name="gropuProject_id"
               >
                 <option value="" disabled selected hidden>
-                  جریان
+                  گروه پروژه
                 </option>
-                {flowOptions &&
-                  flowOptions?.map((item, index) => (
+                {groupProjects &&
+                  groupProjects?.map((item, index) => (
                     <>
-                      <option
-                        key={index}
-                        value={item.id}
-                        disabled
-                        className="bg-secondary"
-                      >
+                      <option key={index} value={item.id}>
                         {item.name}
                       </option>
-
-                      {item.items.map((innerItem, innerIndex) => (
-                        <>
-                          <option
-                            onClick={changeHandler}
-                            key={innerIndex}
-                            value={innerItem.id}
-                          >
-                            {innerItem.name}
-                          </option>
-                        </>
-                      ))}
                     </>
                   ))}
               </select>

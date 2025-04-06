@@ -2,23 +2,25 @@ import axios from "axios";
 
 import {
   MDBBtn,
+  MDBCheckbox,
+  MDBInput,
   MDBModal,
-  MDBModalDialog,
+  MDBModalBody,
   MDBModalContent,
+  MDBModalDialog,
   MDBModalHeader,
   MDBModalTitle,
-  MDBModalBody,
-  MDBInput,
 } from "mdb-react-ui-kit";
 
 import { useState } from "react";
-import { ApiWorkFlow } from "../../Api/Api";
 import { toast } from "react-toastify";
+import { ApiWorkFlow } from "../../Api/Api";
 import MembersList from "../Table/MembersList";
 
 const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
   const token = localStorage.getItem("TOKEN");
   const [tel, setTel] = useState("");
+  const [isLeader, setIsLeader] = useState(false);
   const [updateCounter, setUpdateCounter] = useState(0);
 
   const submitHandler = () => {
@@ -28,19 +30,18 @@ const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
       data: {
         phone: tel,
         team_id: team.id,
+        isLeader,
       },
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
     axios(config)
-      .then((res) =>
-        res.data.code == 200
-          ? toast.success(res.data.message)
-          : toast.error(res.data.message)
-      )
-      .catch((error) => toast.error("خطا در اتصال"));
-    setUpdateCounter(updateCounter + 1);
+      .then((res) => {
+        toast.success(res.data.message);
+        setUpdateCounter(updateCounter + 1);
+      })
+      .catch((error) => toast.error(error.response.data.message));
   };
   return (
     <MDBModal tabIndex="-1" show={showModal} setShow={setShowModal}>
@@ -55,14 +56,37 @@ const MemberModal = ({ toggleShow, showModal, setShowModal, team }) => {
             ></MDBBtn>
           </MDBModalHeader>
           <MDBModalBody className="col-12">
-            <div className="d-flex">
-              <MDBInput
-                className="me-4"
-                label="شماره تماس"
-                value={tel}
-                type="number"
-                onChange={(e) => setTel(e.target.value)}
-              />
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "start",
+                  alignItems: "center",
+                  gap: 35,
+                }}
+              >
+                <MDBInput
+                  className="me-4"
+                  label="شماره تماس"
+                  value={tel}
+                  type="number"
+                  onChange={(e) => setTel(e.target.value)}
+                />
+                <div>
+                  <MDBCheckbox
+                    name="flexCheck"
+                    value={isLeader}
+                    onChange={() => setIsLeader(!isLeader)}
+                    label="سرتیم"
+                  />
+                </div>
+              </div>
               <MDBBtn className="mx-1" onClick={submitHandler}>
                 افزودن
               </MDBBtn>

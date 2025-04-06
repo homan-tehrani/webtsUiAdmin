@@ -16,11 +16,10 @@ const Table = ({ data, workFlow_id, setUpdateCounter, updateCounter }) => {
     const token = localStorage.getItem("TOKEN");
     var config = {};
     config = {
-      method: "delete",
-      url: `${ApiWorkFlow}v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/deleteUserProjectFlow/`,
+      method: "post",
+      url: `https://workflow.basynergy.ir/v1/teamWorkFlow/teamWorkFlowAdminApi/removeTeamToWorkFlow/`,
       data: {
-        project_workFlow_id: workFlow_id,
-        user_id: id,
+        id:id,
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -41,7 +40,7 @@ const Table = ({ data, workFlow_id, setUpdateCounter, updateCounter }) => {
   const handleCancelDelete = () => {
     setOpenConfirm(!openConfirm);
   };
-
+console.log("data",data)
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -92,7 +91,7 @@ const Table = ({ data, workFlow_id, setUpdateCounter, updateCounter }) => {
                             size="sm"
                             className="bg-danger"
                             onClick={() =>
-                              handleDelete(item.team.members[0].id)
+                              handleDelete(item.id)
                             }
                           >
                             بله

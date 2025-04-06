@@ -44,7 +44,7 @@ const AddUser = ({ toggleShow, showModal, setShowModal , workflow_id}) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `https://auth.sirafgroup.com/user/users/getUsers/`,
+      url: `https://auth.basynergy.ir/user/users/getUsers/`,
       headers: {
         Authorization: `Bearer ${token}`,
       },

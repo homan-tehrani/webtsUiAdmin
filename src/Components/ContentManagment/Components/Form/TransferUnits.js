@@ -92,7 +92,6 @@ const TransferUnits = () => {
         setPortal('DEFAULT')
         setItemID(id)
         setStatusRemove(!statusRemove)
-        console.log(id)
     }
     const CloseAlarm = () => {
         setItemID('')
@@ -248,8 +247,6 @@ const TransferUnits = () => {
     }
     const UpdateCategory = (item) => {
         // if (dataUnit !== '') {
-        //     console.log(editInput)
-        //     console.log(idEditItem)
         //     var dataItem = {
         //         "portalStep_id": idEditItem,
         //         "name": editInput

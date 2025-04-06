@@ -1358,10 +1358,16 @@ input {
   text-align: center;
 }
 
+.wrapper__thead tr {
+  position: sticky !important;
+  top: 0 !important;
+}
+
 .wrapper__thead th {
   background-color: #3b71ca;
   color: #fff;
 }
+
 .upload__file table.table-striped td.item__file {
   max-width: 140px;
   word-wrap: break-word;

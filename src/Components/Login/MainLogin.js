@@ -41,7 +41,7 @@ const Login = () => {
       dataForm.append("password", event.target.pass.value);
       var config = {
         method: "post",
-        url: `${ApiNativeauth}user/auth/login_email/?site=project.sirafgroup.com`,
+        url: `${ApiNativeauth}user/auth/login_email/?site=project.basynergy.ir`,
         data: dataForm,
       };
       setStatusLoaderinPage(["checkLogin", true]);

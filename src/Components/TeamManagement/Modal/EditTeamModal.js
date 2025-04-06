@@ -1,45 +1,52 @@
+import axios from "axios";
 import {
   MDBBtn,
+  MDBInput,
   MDBModal,
-  MDBModalDialog,
+  MDBModalBody,
   MDBModalContent,
+  MDBModalDialog,
+  MDBModalFooter,
   MDBModalHeader,
   MDBModalTitle,
-  MDBModalBody,
-  MDBModalFooter,
-  MDBInput,
   MDBTextArea,
 } from "mdb-react-ui-kit";
-import { useState, useEffect } from "react";
-import { ApiWorkFlow } from "../../Api/Api";
-import axios from "axios";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { ApiProject, ApiWorkFlow } from "../../Api/Api";
 
 const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
   console.log(team);
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
-  const [flowOptions, setFlowOptions] = useState("");
+
   const [data, setData] = useState({
     name: team.name,
     status: team.status,
     description: team.description,
+    gropuProject_id:team?.gropuProject_id
   });
 
-  useEffect(() => {
-    var config = {
-      method: "get",
-      url: `${ApiWorkFlow}v1/WorkFlow/workFlow/WorkFlowApi/WorkFlows/?isStart=0`,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    axios(config)
-      .then(function (res) {
-        setFlowOptions(res.data.data);
-      })
-      .catch((error) => toast.error(error.response.data));
-  }, []);
+  // const [groupProjects, setGroupProjects] = useState("");
+
+  // useEffect(() => {
+  //   const token = localStorage.getItem("TOKEN");
+
+  //   var config = {
+  //     method: "get",
+  //     url: `${ApiProject}v1/projectGroup/projectGroupApi/projectGroups/`,
+  //     headers: {
+  //       Authorization: `Bearer ${token}`,
+  //     },
+  //   };
+  //   axios(config)
+  //     .then(function (res) {
+  //       setGroupProjects(res.data.data);
+  //     })
+  //     .catch(function (error) {
+  //       console.log(error);
+  //     });
+  // }, []);
 
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
@@ -54,7 +61,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
         name: data.name,
         status: parseInt(data.status),
         description: data.description,
-        workFlow_id: parseInt(data.workFlow_id),
+        gropuProject_id: parseInt(data.gropuProject_id),
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -63,11 +70,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
 
     axios(config)
       .then((res) => {
-        {
-          res.data.code == 200
-            ? toast.success(res.data.message)
-            : toast.error(res.data.message);
-        }
+        toast.success(res.data.message);
       })
       .catch((error) => toast.error(error.response.data));
     toggleShow();
@@ -142,41 +145,24 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
                 </MDBBtn>
               </div>
 
-              <select
+              {/* <select
                 onChange={changeHandler}
                 className="form-select mb-2"
-                name="workFlow_id"
+                name="gropuProject_id"
                 disabled={editClicked}
               >
                 <option value="" disabled selected hidden>
-                  جریان
+                  گروه پروژه
                 </option>
-                {flowOptions &&
-                  flowOptions?.map((item, index) => (
+                {groupProjects &&
+                  groupProjects?.map((item, index) => (
                     <>
-                      <option
-                        key={index}
-                        value={item.id}
-                        disabled
-                        className="bg-secondary"
-                      >
+                      <option key={index} value={item.id}>
                         {item.name}
                       </option>
-
-                      {item.items.map((innerItem, innerIndex) => (
-                        <>
-                          <option
-                            onClick={changeHandler}
-                            key={innerIndex}
-                            value={innerItem.id}
-                          >
-                            {innerItem.name}
-                          </option>
-                        </>
-                      ))}
                     </>
                   ))}
-              </select>
+              </select> */}
 
               <MDBTextArea
                 value={data.description}
