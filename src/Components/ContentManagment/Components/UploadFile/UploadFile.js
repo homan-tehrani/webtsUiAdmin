@@ -1,10 +1,4 @@
-import React, { useCallback, useRef, useState, useEffect } from "react";
-import ReactAudioPlayer from "react-audio-player";
-import axios, { CancelToken } from "axios";
-import { toast } from "react-toastify";
-import loader from "../../../../Assets/image/loader.gif";
-import { ApiContentnative } from "../../../Api/Api";
-import { useCountState } from "../../../../providers/CountProvider";
+import axios from "axios";
 import {
   MDBBtn,
   MDBIcon,
@@ -16,6 +10,12 @@ import {
   MDBTableHead,
   MDBTooltip,
 } from "mdb-react-ui-kit";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import ReactAudioPlayer from "react-audio-player";
+import { toast } from "react-toastify";
+import loader from "../../../../Assets/image/loader.gif";
+import { useCountState } from "../../../../providers/CountProvider";
+import { ApiContentnative } from "../../../Api/Api";
 const UploadFile = (props) => {
   const token = localStorage.getItem("TOKEN");
   const [statusLoaderinPage, setStatusLoaderinPage] = useState([]);
@@ -117,7 +117,6 @@ const UploadFile = (props) => {
       },
     };
     setStatusLoaderinPage(["cerateContent", true]);
-    console.log("WWWWWWWW");
     axios(config)
       .then(function (res) {
         setStatusUpload(false);
@@ -127,7 +126,6 @@ const UploadFile = (props) => {
           res.data.data["StatusFile"] = 200;
 
           if (itemLiset[0] === "videos") {
-            console.log(dataUpload);
             if (dataUpload.length !== 0) {
               var itemEdit1 = dataUpload;
               itemEdit1["id"].push(res.data.data.id);
@@ -538,10 +536,8 @@ const UploadFile = (props) => {
     setFile([]);
 
     if (itemLiset[2] === "edit") {
-      console.log(getDataFile);
       if (getDataFile.length === 0) {
         var item = itemLiset[1][0];
-        console.log(item);
         setDataForm((current) => {
           const copy = { ...current };
           delete copy[item];

@@ -1,21 +1,21 @@
-import {
-  MDBTable,
-  MDBTableHead,
-  MDBTableBody,
-  MDBBtn,
-  MDBSpinner,
-} from "mdb-react-ui-kit";
-import RowMemberList from "./RowMemberList";
-import { useEffect } from "react";
-import { ApiWorkFlow } from "../../Api/Api";
 import axios from "axios";
-import { useState } from "react";
+import {
+  MDBSpinner,
+  MDBTable,
+  MDBTableBody,
+  MDBTableHead,
+} from "mdb-react-ui-kit";
+import { useEffect, useState } from "react";
+import { ApiWorkFlow } from "../../Api/Api";
+import RowMemberList from "./RowMemberList";
 
 const MembersList = ({ id, updateCounter, setUpdateCounter }) => {
   const token = localStorage.getItem("TOKEN");
   const [members, setMembers] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
     var config = {
       method: "get",
       url: `${ApiWorkFlow}v1/teamMember/teamMemberAdminApi/getMemberGroupAdmin/?team_id=${id}`,
@@ -23,15 +23,17 @@ const MembersList = ({ id, updateCounter, setUpdateCounter }) => {
         Authorization: `Bearer ${token}`,
       },
     };
-    axios(config).then((res) => setMembers(res.data.data));
-    console.log(updateCounter)
+    axios(config)
+      .then((res) => setMembers(res.data.data))
+      .finally(() => setLoading(false));
+    console.log(updateCounter);
   }, [updateCounter]);
 
-  if (!members || members.length == 0) {
+  if (loading) {
     return <MDBSpinner size="sm" role="status" tag="span" color="primary" />;
   }
 
-  return (
+  return members.length ? (
     <div className="wrapper__table-operation mt-4">
       <div className="d-flex justify-content-center flex-column">
         <MDBTable responsive align="middle">
@@ -39,24 +41,26 @@ const MembersList = ({ id, updateCounter, setUpdateCounter }) => {
             <tr>
               <th scope="col">نام</th>
               <th scope="col">شماره تلفن</th>
+              <th scope="col">سرتیم</th>
               <th scope="col">عملیات</th>
             </tr>
           </MDBTableHead>
           <MDBTableBody className="wrapper__tbody-body">
-            {members &&
-              members.map((item, index) => {
-                return (
-                  <RowMemberList
-                    item={item}
-                    updateCounter={updateCounter}
-                    setUpdateCounter={setUpdateCounter}
-                  />
-                );
-              })}
+            {members.map((item, index) => {
+              return (
+                <RowMemberList
+                  item={item}
+                  updateCounter={updateCounter}
+                  setUpdateCounter={setUpdateCounter}
+                />
+              );
+            })}
           </MDBTableBody>
         </MDBTable>
       </div>
     </div>
+  ) : (
+    <div style={{ marginTop: 40 }}>هنوز کاربری اضافه نشده است</div>
   );
 };
 

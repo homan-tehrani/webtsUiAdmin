@@ -61,11 +61,6 @@ const FirstContent = (props) => {
     }
 
     useEffect(() => {
-        if (statusPage[1] === 'edit') {
-            console.log(dataEdit)
-        }
-    }, [statusPage])
-    useEffect(() => {
         var option = [];
         for (var i = 0; i < props.tag.length; i++) {
             option.push({value: props.tag[i].name, label: props.tag[i].name})

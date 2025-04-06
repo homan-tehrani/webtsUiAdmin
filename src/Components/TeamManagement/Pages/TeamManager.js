@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from "react";
-import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
-import axios from "axios";
-import Sidebar from "../../Sidebar/Sidebar";
-import TeamsList from "../Table/TeamsList";
 import { MDBBtn } from "mdb-react-ui-kit";
-import { ApiWorkFlow } from "../../Api/Api";
+import React, { useState } from "react";
+import Sidebar from "../../Sidebar/Sidebar";
+import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import AddTeamModal from "../Modal/AddTeamModal";
+import TeamsList from "../Table/TeamsList";
 
 const TeamManager = () => {
   document.title = "مدیریت تیم ها";

@@ -1,16 +1,15 @@
-import { useState } from "react";
-import MemberModal from "../Modal/MemberModal";
 import axios from "axios";
-import { useEffect } from "react";
-import { ApiWorkFlow } from "../../Api/Api";
 import {
-  MDBTable,
-  MDBTableHead,
-  MDBTableBody,
   MDBBtn,
   MDBSpinner,
+  MDBTable,
+  MDBTableBody,
+  MDBTableHead,
 } from "mdb-react-ui-kit";
+import { useEffect, useState } from "react";
+import { ApiWorkFlow } from "../../Api/Api";
 import EditTeamModal from "../Modal/EditTeamModal";
+import MemberModal from "../Modal/MemberModal";
 
 const TeamsList = ({ updateCounter, setUpdateCounter }) => {
   const token = localStorage.getItem("TOKEN");
@@ -49,13 +48,14 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
   return (
     <div className="wrapper__table-operation mt-4 ">
       <div className="d-flex justify-content-center flex-column">
-        <MDBTable responsive align="middle">
-          <MDBTableHead className="wrapper__thead">
+        <MDBTable responsive align="middle ">
+          <MDBTableHead className="wrapper__thead" >
             <tr>
               <th>#</th>
               <th scope="col">نام</th>
               <th scope="col">تاریخ ایجاد</th>
               <th scope="col">وضعیت</th>
+              <th scope="col">گروه پروژه</th>
               <th scope="col">توضیحات</th>
               <th scope="col">عملیات</th>
             </tr>
@@ -83,6 +83,7 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
                         </div>
                       )}
                     </td>
+                    <td>{item.groupProject_id}</td>
                     <td>{item.description}</td>
                     <td>
                       <MDBBtn
