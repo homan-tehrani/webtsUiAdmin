@@ -3,10 +3,7 @@ import { MDBBtn, MDBTable, MDBTableBody, MDBTableHead } from "mdb-react-ui-kit";
 import React, { useEffect, useState } from "react";
 import { CgCheck } from "react-icons/cg";
 import { toast } from "react-toastify";
-import { useCountState } from "../../../../../../providers/CountProvider";
 const Table = ({ workFlow_id, setUpdateCounter, updateCounter }) => {
-  const { stateItemLisetTime, stateModalUser } = useCountState();
-  const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
   const [openConfirm, setOpenConfirm] = useState(null);
   const [data, setData] = useState([]);
   const token = localStorage.getItem("TOKEN");
@@ -29,7 +26,7 @@ const Table = ({ workFlow_id, setUpdateCounter, updateCounter }) => {
       .catch(function (error) {
         toast.error(error.response?.data?.message);
       });
-  }, [workFlow_id, token]);
+  }, [workFlow_id, token, updateCounter]);
 
   const handleDeleteClick = (index) => {
     setOpenConfirm(index);

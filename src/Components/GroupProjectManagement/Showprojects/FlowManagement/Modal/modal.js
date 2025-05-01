@@ -177,13 +177,18 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       <option value={null} selected hidden>
                         جریان
                       </option>
+
                       {data &&
-                        data?.map((item, index) => (
-                          <>
-                            <option key={index} value={item?.id}>
-                              {item?.name}
-                            </option>
-                          </>
+                        data?.map((item) => (
+                          <optgroup label={item?.name} key={item?.id}>
+                            {item?.teamMembers?.map((members) => {
+                              return (
+                                <option key={members?.id} value={members?.id}>
+                                  {members?.user_id?.name}
+                                </option>
+                              );
+                            })}
+                          </optgroup>
                         ))}
                     </select>
                     <MDBBtn className=" mx-2 rounded-3 " onClick={sendData}>
@@ -211,7 +216,6 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       marginBottom: "10px",
                     }}
                   >
-                    {/* دکمه پیاده‌سازی */}
                     <div
                       onClick={() => setTypecheck("implementation")}
                       style={{
