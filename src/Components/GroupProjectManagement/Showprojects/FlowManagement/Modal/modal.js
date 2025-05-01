@@ -63,11 +63,10 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
 
   useEffect(() => {
     const token = localStorage.getItem("TOKEN");
-
     if (itemLiset.includes("Team-assignment")) {
       var config2 = {
         method: "get",
-        url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?workFlow_id=${itemLiset[3]}`,
+        url: `${ApiWorkFlow}v1/team/teamAdminApi/getTeamsAdmin/?groupProject_id=${itemLiset?.[4]}`,
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -103,25 +102,25 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
           Authorization: `Bearer ${token}`,
         },
       };
-    } else if (itemLiset[0] === "Team-assignment") {
+    } else if (itemLiset?.[0] === "Team-assignment") {
       config = {
         method: "post",
-        url: `${ApiWorkFlow}v1/teamWorkFlow/teamWorkFlowAdminApi/assignTeamToWorkFlow/`,
+        url: `${ApiWorkFlow}v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/assignTeamMemberToUserProjectFlow/`,
         data: {
-          PworkFlow_id: itemLiset[1],
-          team_id: parseInt(selectFilter),
+          projectWorkFlow_id: itemLiset?.[1],
+          teamMember_id: parseInt(selectFilter),
         },
         headers: {
           Authorization: `Bearer ${token}`,
         },
       };
-    } else if (itemLiset[0] === "delete") {
+    } else if (itemLiset?.[0] === "delete") {
       config = {
         method: "put",
         url: `${ApiWorkFlow}v1/WorkFlow/Project_workFlow/Project_workFlowApi/disableProjectWorkFlow/`,
         data: {
-          project_id: itemLiset[1],
-          workFlow_id: itemLiset[2],
+          project_id: itemLiset?.[1],
+          workFlow_id: itemLiset?.[2],
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -181,8 +180,8 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       {data &&
                         data?.map((item, index) => (
                           <>
-                            <option key={index} value={item.id}>
-                              {item.name}
+                            <option key={index} value={item?.id}>
+                              {item?.name}
                             </option>
                           </>
                         ))}
@@ -191,9 +190,9 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                       افزودن
                     </MDBBtn>
                   </div>
+
                   <Table
-                    data={itemLiset[2]}
-                    workFlow_id={itemLiset[1]}
+                    workFlow_id={itemLiset?.[1]}
                     updateCounter={updateCounter}
                     setUpdateCounter={setUpdateCounter}
                   />
@@ -354,17 +353,17 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
                         <>
                           <option
                             key={index}
-                            value={item.id}
+                            value={item?.id}
                             disabled="disabled"
                             className="bg-secondary text-dark"
                           >
-                            {item.name}
+                            {item?.name}
                           </option>
 
                           {item.items.map((itemm, indexx) => (
                             <>
-                              <option key={indexx} value={itemm.id}>
-                                {itemm.name}
+                              <option key={indexx} value={itemm?.id}>
+                                {itemm?.name}
                               </option>
                             </>
                           ))}

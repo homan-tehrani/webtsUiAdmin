@@ -26,7 +26,7 @@ const AddTeamModal = ({
   const [data, setData] = useState({
     name: "",
     description: "",
-    gropuProject_id: "",
+    groupProject_id: "",
   });
 
 
@@ -63,7 +63,7 @@ const AddTeamModal = ({
       data: {
         name: data.name,
         description: data.description,
-        gropuProject_id: parseInt(data.gropuProject_id),
+        groupProject_id: parseInt(data.groupProject_id),
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -78,7 +78,7 @@ const AddTeamModal = ({
       })
       .catch((error) => toast.error(error.response.data));
     setUpdateCounter(updateCounter + 1);
-    setData({ name: "", gropuProject_id: "", description: "" });
+    setData({ name: "", groupProject_id: "", description: "" });
     toggleShow();
   };
 
@@ -108,7 +108,7 @@ const AddTeamModal = ({
               <select
                 onChange={changeHandler}
                 className="form-select mb-2"
-                name="gropuProject_id"
+                name="groupProject_id"
               >
                 <option value="" disabled selected hidden>
                   گروه پروژه

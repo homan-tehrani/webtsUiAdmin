@@ -24,7 +24,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
     name: team.name,
     status: team.status,
     description: team.description,
-    gropuProject_id:team?.gropuProject_id
+    groupProject_id:team?.groupProject_id
   });
 
   // const [groupProjects, setGroupProjects] = useState("");
@@ -61,7 +61,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
         name: data.name,
         status: parseInt(data.status),
         description: data.description,
-        gropuProject_id: parseInt(data.gropuProject_id),
+        groupProject_id: parseInt(data.groupProject_id),
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -148,7 +148,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
               {/* <select
                 onChange={changeHandler}
                 className="form-select mb-2"
-                name="gropuProject_id"
+                name="groupProject_id"
                 disabled={editClicked}
               >
                 <option value="" disabled selected hidden>
