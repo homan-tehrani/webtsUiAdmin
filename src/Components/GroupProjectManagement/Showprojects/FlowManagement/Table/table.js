@@ -102,7 +102,8 @@ const Table = ({ updateCounter }) => {
                           item?.id,
                           item?.teamProjectWorkFlows,
                           item?.workFlow_id?.id,
-                          item?.project_id?.group_id
+                          item?.project_id?.group_id,
+                          item.workFlow_id.name
                         ]);
                         setToggleModalContent(!toggleModalContent);
                       }}

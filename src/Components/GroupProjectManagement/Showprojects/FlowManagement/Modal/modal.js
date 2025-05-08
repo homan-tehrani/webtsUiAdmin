@@ -153,7 +153,7 @@ const Modal = ({ updateCounter, setUpdateCounter }) => {
             >
               <MDBModalTitle>
                 {itemLiset[0] === "Team-assignment"
-                  ? " مدیریت تیم"
+                  ? ` مدیریت تیم برای جریان ${itemLiset[5]}`
                   : itemLiset[0] === "add-flow"
                   ? " افزودن جریان"
                   : "حذف جریان"}
