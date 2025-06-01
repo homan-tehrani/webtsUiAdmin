@@ -15,6 +15,17 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { ApiProject, ApiWorkFlow } from "../../Api/Api";
 
+
+const sectionLeads = [
+  { name: "backend", id: 1 },
+  { name: "mobile", id: 2 },
+  { name: "analyse", id: 3 },
+  { name: "web", id: 4 },
+  { name: "scrum", id: 5 },
+  { name: "cto", id: 6 },
+  { name: "productOwner", id: 7 },
+];
+
 const AddTeamModal = ({
   toggleShow,
   showModal,
@@ -26,9 +37,8 @@ const AddTeamModal = ({
   const [data, setData] = useState({
     name: "",
     description: "",
-    gropuProject_id: "",
+    groupProject_id: "",
   });
-
 
   const changeHandler = (e) => {
     console.log(e.target.value);
@@ -63,7 +73,8 @@ const AddTeamModal = ({
       data: {
         name: data.name,
         description: data.description,
-        gropuProject_id: parseInt(data.gropuProject_id),
+        groupProject_id: parseInt(data.groupProject_id),
+        sectionLead: data?.sectionLead,
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -78,7 +89,12 @@ const AddTeamModal = ({
       })
       .catch((error) => toast.error(error.response.data));
     setUpdateCounter(updateCounter + 1);
-    setData({ name: "", gropuProject_id: "", description: "" });
+    setData({
+      name: "",
+      groupProject_id: "",
+      description: "",
+      sectionLead: "",
+    });
     toggleShow();
   };
 
@@ -108,7 +124,8 @@ const AddTeamModal = ({
               <select
                 onChange={changeHandler}
                 className="form-select mb-2"
-                name="gropuProject_id"
+                name="groupProject_id"
+                value={data?.groupProject_id}
               >
                 <option value="" disabled selected hidden>
                   گروه پروژه
@@ -123,6 +140,25 @@ const AddTeamModal = ({
                   ))}
               </select>
             </div>
+            <div>
+              <select
+                onChange={changeHandler}
+                className="form-select mb-2"
+                name="sectionLead"
+                value={data?.sectionLead}
+              >
+                <option value="" disabled selected hidden>
+                  section lead
+                </option>
+                {sectionLeads?.map((item, index) => (
+                  <>
+                    <option key={index} value={item.id}>
+                      {item.name}
+                    </option>
+                  </>
+                ))}
+              </select>
+            </div>
             <MDBTextArea
               value={data.description}
               onChange={changeHandler}
@@ -133,7 +169,18 @@ const AddTeamModal = ({
           </MDBModalBody>
           <MDBModalFooter>
             <MDBBtn onClick={submitHandler}>ثبت</MDBBtn>
-            <MDBBtn color="secondary" onClick={toggleShow}>
+            <MDBBtn
+              color="secondary"
+              onClick={() => {
+                setData({
+                  name: "",
+                  groupProject_id: "",
+                  description: "",
+                  sectionLead: "",
+                });
+                toggleShow();
+              }}
+            >
               انصراف
             </MDBBtn>
           </MDBModalFooter>

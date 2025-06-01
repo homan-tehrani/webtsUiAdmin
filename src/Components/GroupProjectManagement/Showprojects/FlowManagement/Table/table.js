@@ -81,7 +81,10 @@ const Table = ({ updateCounter }) => {
                               style={{ cursor: "pointer" }}
                               onClick={function (event) {
                                 setToggleModalTime(!toggleModalTime);
-                                setItemLiset(["Time-management", itemN.userProjectWorkFlow]);
+                                setItemLiset([
+                                  "Time-management",
+                                  itemN.userProjectWorkFlow,
+                                ]);
                               }}
                             >
                               {itemN?.name}
@@ -94,13 +97,15 @@ const Table = ({ updateCounter }) => {
                   <td>
                     <MDBBtn
                       onClick={function (event) {
-                        setToggleModalContent(!toggleModalContent);
                         setItemLiset([
                           "Team-assignment",
-                          item.id,
-                          item.teamProjectWorkFlows,
-                          item.workFlow_id.id,
+                          item?.id,
+                          item?.teamProjectWorkFlows,
+                          item?.workFlow_id?.id,
+                          item?.project_id?.group_id,
+                          item.workFlow_id.name
                         ]);
+                        setToggleModalContent(!toggleModalContent);
                       }}
                     >
                       مدیریت تیم

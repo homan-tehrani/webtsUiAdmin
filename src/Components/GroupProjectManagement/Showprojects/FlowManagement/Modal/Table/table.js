@@ -1,30 +1,49 @@
 import axios from "axios";
 import { MDBBtn, MDBTable, MDBTableBody, MDBTableHead } from "mdb-react-ui-kit";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { CgCheck } from "react-icons/cg";
 import { toast } from "react-toastify";
-import { useCountState } from "../../../../../../providers/CountProvider";
-import { ApiWorkFlow } from "../../../../../Api/Api";
-const Table = ({ data, workFlow_id, setUpdateCounter, updateCounter }) => {
-  const { stateItemLisetTime, stateModalUser } = useCountState();
-  const [itemLisetTime, setItemLisetTime] = stateItemLisetTime;
+const Table = ({ workFlow_id, setUpdateCounter, updateCounter }) => {
   const [openConfirm, setOpenConfirm] = useState(null);
+  const [data, setData] = useState([]);
+  const token = localStorage.getItem("TOKEN");
 
-  const handleDeleteClick = (index) => {
-    setOpenConfirm(index);
-  };
-  const handleDelete = (id) => {
-    const token = localStorage.getItem("TOKEN");
-    var config = {};
-    config = {
-      method: "post",
-      url: `https://workflow.basynergy.ir/v1/teamWorkFlow/teamWorkFlowAdminApi/removeTeamToWorkFlow/`,
-      data: {
-        id:id,
+  useEffect(() => {
+    const config = {
+      method: "get",
+      url: `https://workflow.basynergy.ir/v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/getUserProjectWorkflow/`,
+      params: {
+        projectWorkflow_id: workFlow_id,
       },
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
+    axios(config)
+      .then(function (res) {
+        setData(res.data.data);
+      })
+      .catch(function (error) {
+        toast.error(error.response?.data?.message);
+      });
+  }, [workFlow_id, token, updateCounter]);
+
+  const handleDeleteClick = (index) => {
+    setOpenConfirm(index);
+  };
+
+  const handleDelete = (id) => {
+    const config = {
+      method: "delete",
+      url: `https://workflow.basynergy.ir/v1/WorkFlow/User_Project_WorkFlow/User_Project_WorkFlowApi/deassignTeamMemberToUserProjectFlow/`,
+      params: {
+        id: id,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
     axios(config)
       .then(function (res) {
         toast.success(res.data.message);
@@ -37,10 +56,15 @@ const Table = ({ data, workFlow_id, setUpdateCounter, updateCounter }) => {
         toast.error(error.response?.data?.message);
       });
   };
+
   const handleCancelDelete = () => {
     setOpenConfirm(!openConfirm);
   };
-console.log("data",data)
+
+  if (!data) return null;
+
+  console.log(data, "dabksjdf");
+
   return (
     <div className={"wrapper__table-operation"}>
       <div className={"d-flex justify-content-center  flex-column"}>
@@ -48,8 +72,7 @@ console.log("data",data)
           <MDBTableHead className={"wrapper__thead"}>
             <tr>
               <th scope="col"> نام</th>
-              <th scope="col"> توضیحات </th>
-              <th scope="col">تاریخ ایجاد </th>
+              <th scope="col"> سرتیم </th>
               <th scope="col">عملیات</th>
             </tr>
           </MDBTableHead>
@@ -57,10 +80,21 @@ console.log("data",data)
             {data && data !== "" && data.length !== 0 ? (
               data?.map((item, index) => (
                 <tr className={"wrapper__tbody-body border-bottom"} key={index}>
-                  <td>{item.team.name}</td>
-                  <td>{item.description}</td>
-
-                  <td>{item.team.createAt}</td>
+                  <td>{item?.user?.name}</td>
+                  <td>
+                    {item?.user?.isLeader ? (
+                      <CgCheck
+                        style={{
+                          width: "17px",
+                          height: "17px",
+                          backgroundColor: "#4ade80",
+                          color: "#fff",
+                          cursor: "pointer",
+                          borderRadius: "50%",
+                        }}
+                      />
+                    ) : null}
+                  </td>
                   <td
                     style={{
                       position: "relative",
@@ -90,9 +124,7 @@ console.log("data",data)
                           <MDBBtn
                             size="sm"
                             className="bg-danger"
-                            onClick={() =>
-                              handleDelete(item.id)
-                            }
+                            onClick={() => handleDelete(item?.id)}
                           >
                             بله
                           </MDBBtn>

@@ -7,14 +7,25 @@ import {
   MDBTableHead,
 } from "mdb-react-ui-kit";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ApiWorkFlow } from "../../Api/Api";
 import EditTeamModal from "../Modal/EditTeamModal";
 import MemberModal from "../Modal/MemberModal";
 
+const sectionLeads = {
+  1: "backend",
+  2: "mobile",
+  3: "analyse",
+  4: "web",
+  5: "scrum",
+  6: "cto",
+  7: "productOwner",
+};
 const TeamsList = ({ updateCounter, setUpdateCounter }) => {
   const token = localStorage.getItem("TOKEN");
   const [teamList, setTeamList] = useState("");
   const [team, setTeam] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [showMemberModal, setShowMemberModal] = useState(false);
   const [showEditTeamModal, setShowEditTeamModal] = useState(false);
@@ -27,14 +38,18 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}/v1/team/teamAdminApi/getAllTeamsAdmin`,
+      url: `${ApiWorkFlow}/v1/team/teamAdminApi/getAllTeamsAdmin/`,
+      params: {
+        sectionLead: searchParams.get("sectionLead") || undefined,
+        groupProject_id: searchParams.get("groupProject_id") || undefined,
+      },
       headers: {
         Authorization: `Bearer ${token}`,
       },
     };
 
     axios(config).then((res) => setTeamList(res.data.data));
-  }, [updateCounter]);
+  }, [updateCounter,searchParams,token]);
 
   if (!teamList) {
     return (
@@ -49,13 +64,14 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
     <div className="wrapper__table-operation mt-4 ">
       <div className="d-flex justify-content-center flex-column">
         <MDBTable responsive align="middle ">
-          <MDBTableHead className="wrapper__thead" >
+          <MDBTableHead className="wrapper__thead">
             <tr>
               <th>#</th>
               <th scope="col">نام</th>
               <th scope="col">تاریخ ایجاد</th>
               <th scope="col">وضعیت</th>
               <th scope="col">گروه پروژه</th>
+              <th scope="col">section lead</th>
               <th scope="col">توضیحات</th>
               <th scope="col">عملیات</th>
             </tr>
@@ -83,7 +99,8 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
                         </div>
                       )}
                     </td>
-                    <td>{item.groupProject_id}</td>
+                    <td>{item?.groupProject_id}</td>
+                    <td>{sectionLeads?.[item?.sectionLead]}</td>
                     <td>{item.description}</td>
                     <td>
                       <MDBBtn
