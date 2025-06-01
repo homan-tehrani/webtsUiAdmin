@@ -28,7 +28,7 @@ const navigate = useNavigate()
 
   var config = {
     method: "get",
-    url: `${ApiFinancial}v1/spend/requestMony/requestMonyApi/requestMonys`,
+    url: `${ApiFinancial}v1/spend/requestMony/requestMonyApi/requestMonys/`,
     headers: {
       Authorization: `Bearer ${token}`,
     },

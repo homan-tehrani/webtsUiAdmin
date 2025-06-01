@@ -11,9 +11,19 @@ import {
   MDBModalTitle,
   MDBTextArea,
 } from "mdb-react-ui-kit";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "react-toastify";
-import { ApiProject, ApiWorkFlow } from "../../Api/Api";
+import { ApiWorkFlow } from "../../Api/Api";
+
+const sectionLeads = [
+  { name: "backend", id: 1 },
+  { name: "mobile", id: 2 },
+  { name: "analyse", id: 3 },
+  { name: "web", id: 4 },
+  { name: "scrum", id: 5 },
+  { name: "cto", id: 6 },
+  { name: "productOwner", id: 7 },
+];
 
 const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
   console.log(team);
@@ -24,29 +34,11 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
     name: team.name,
     status: team.status,
     description: team.description,
-    groupProject_id:team?.groupProject_id
+    groupProject_id: team?.groupProject_id,
+    sectionLead:team?.sectionLead
   });
 
-  // const [groupProjects, setGroupProjects] = useState("");
 
-  // useEffect(() => {
-  //   const token = localStorage.getItem("TOKEN");
-
-  //   var config = {
-  //     method: "get",
-  //     url: `${ApiProject}v1/projectGroup/projectGroupApi/projectGroups/`,
-  //     headers: {
-  //       Authorization: `Bearer ${token}`,
-  //     },
-  //   };
-  //   axios(config)
-  //     .then(function (res) {
-  //       setGroupProjects(res.data.data);
-  //     })
-  //     .catch(function (error) {
-  //       console.log(error);
-  //     });
-  // }, []);
 
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
@@ -62,6 +54,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
         status: parseInt(data.status),
         description: data.description,
         groupProject_id: parseInt(data.groupProject_id),
+        sectionLead : data?.sectionLead
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -143,6 +136,26 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
                 >
                   غیر فعال
                 </MDBBtn>
+              </div>
+              <div>
+                <select
+                  onChange={changeHandler}
+                  className="form-select mb-2"
+                  name="sectionLead"
+                  value={data?.sectionLead}
+                  disabled={editClicked}
+                >
+                  <option value="" disabled selected hidden>
+                    section lead
+                  </option>
+                  {sectionLeads?.map((item, index) => (
+                    <>
+                      <option key={index} value={item.id}>
+                        {item.name}
+                      </option>
+                    </>
+                  ))}
+                </select>
               </div>
 
               {/* <select
