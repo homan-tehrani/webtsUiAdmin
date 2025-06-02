@@ -8,7 +8,6 @@ import {
 } from "mdb-react-ui-kit";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ApiWorkFlow } from "../../Api/Api";
 import EditTeamModal from "../Modal/EditTeamModal";
 import MemberModal from "../Modal/MemberModal";
 
@@ -38,7 +37,7 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
   useEffect(() => {
     var config = {
       method: "get",
-      url: `${ApiWorkFlow}/v1/team/teamAdminApi/getAllTeamsAdmin/`,
+      url: `https://workflow.basynergy.ir/v1/team/teamAdminApi/getTeamsAdmin/`,
       params: {
         sectionLead: searchParams.get("sectionLead") || undefined,
         groupProject_id: searchParams.get("groupProject_id") || undefined,
@@ -49,7 +48,7 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
     };
 
     axios(config).then((res) => setTeamList(res.data.data));
-  }, [updateCounter,searchParams,token]);
+  }, [updateCounter, searchParams, token]);
 
   if (!teamList) {
     return (

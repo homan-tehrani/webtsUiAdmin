@@ -1,21 +1,21 @@
-import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { MDBBtn } from "mdb-react-ui-kit";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import { useCountState } from "../../../providers/CountProvider";
+import { ApiProject } from "../../Api/Api.js";
 import Sidebar from "../../Sidebar/Sidebar";
-import Table from "./Table/table";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import Modal from "./Modal/modal.js";
-import { useCountState } from "../../../providers/CountProvider";
-import { MDBBtn } from "mdb-react-ui-kit";
-import { useParams } from "react-router-dom";
-import { ApiProject } from "../../Api/Api.js";
+import Table from "./Table/table";
 const ShowProject = () => {
   const token = localStorage.getItem("TOKEN");
 
   const { stateModalContent, stateItemLiset } = useCountState();
   const [toggleModalContent, setToggleModalContent] = stateModalContent;
   const [itemLiset, setItemLiset] = stateItemLiset;
-  const [data, setData] = useState("");
+  const [data, setData] = useState([]);
   const { id } = useParams();
 
   useEffect(() => {
@@ -58,14 +58,14 @@ const ShowProject = () => {
             <MDBBtn
               className="border border-info border-2 text-info bg-white "
               onClick={function (event) {
-                setToggleModalContent(!toggleModalContent);
+                setToggleModalContent(true);
                 setItemLiset(["add-project", id]);
               }}
             >
               + افزودن پروژه
             </MDBBtn>
             <div className="pt-4">
-              <Table data={data} />
+              <Table data={data || []} />
             </div>
           </div>
         </div>

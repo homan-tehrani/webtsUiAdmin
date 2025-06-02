@@ -45,7 +45,7 @@ const ShowTableUser = (props) => {
                                     <td>{item.type}</td>
                                     <td>{item.section}</td>
                                     <td>{item.section}</td>
-                                    <td>{item.createdAt.split("T")[0]}</td>
+                                    <td>{item.createdAt?.split("T")[0]}</td>
                                     <td scope="col">
                                         <MDBBtn
                                             color='light'

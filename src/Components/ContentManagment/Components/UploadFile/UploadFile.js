@@ -106,7 +106,7 @@ const UploadFile = (props) => {
     json.append("weight", "1");
     json.append("link", linkVideo);
     json.append("path", "");
-    json.append("blockId", itemLiset[1][0].split("_")[1]);
+    json.append("blockId", itemLiset[1][0]?.split("_")[1]);
     json.append("isGallery", "1");
     var config = {
       method: "put",
@@ -189,7 +189,7 @@ const UploadFile = (props) => {
       json.append("title", titleItem.title);
     json.append("weight", "1");
     json.append("link", linkVideo);
-    json.append("blockId", itemLiset[1][0].split("_")[1]);
+    json.append("blockId", itemLiset[1][0]?.split("_")[1]);
     json.append(
       "isGallery",
       itemLiset[0] === "images"
@@ -304,7 +304,7 @@ const UploadFile = (props) => {
   const updateItemTitle = (id, name) => {
     if (ValidationInput()) {
       var dataItem = {
-        block_id: parseInt(itemLiset[1][0].split("_")[1]),
+        block_id: parseInt(itemLiset[1][0]?.split("_")[1]),
         id: id,
         name: nameContent,
       };
@@ -451,7 +451,7 @@ const UploadFile = (props) => {
         idItem: dataForm[itemLiset[1][0]].id,
         type: dataForm[itemLiset[1][0]].type,
         itemWeight: 1,
-        contentBlock_id: dataForm[itemLiset[1][0]].key[0].split("_")[1],
+        contentBlock_id: dataForm[itemLiset[1][0]].key[0]?.split("_")[1],
         creator: 1,
         name: dataForm[itemLiset[1][0]].name,
         link: dataForm[itemLiset[1][0]].link,
@@ -478,7 +478,7 @@ const UploadFile = (props) => {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-      data: { itemId: idItem, blockId: itemLiset[1][0].split("_")[1] },
+      data: { itemId: idItem, blockId: itemLiset[1][0]?.split("_")[1] },
     };
     setStatusLoaderinPage(["cerateContent", true]);
     axios(config)
@@ -744,12 +744,12 @@ const UploadFile = (props) => {
                 icon="times"
               />
             </div>
-            {file.size.toString().slice(0, -3)} بایت
+            {file.size?.toString().slice(0, -3)} بایت
             <div className={"d-flex align-items-center"}>
               <MDBProgress>
                 <MDBProgressBar
                   bgColor={statusUpload ? "success" : "danger"}
-                  width={progress.toString()}
+                  width={progress?.toString()}
                   valuemin={0}
                   valuemax={100}
                 />
@@ -791,8 +791,8 @@ const UploadFile = (props) => {
                       {console.log(getDataFile)}
                       <td className={"item__file"}>
                         {getDataFile.path[item] !== null
-                          ? getDataFile.path[item].split("/")[
-                              getDataFile.path[item].split("/").length - 1
+                          ? getDataFile.path[item]?.split("/")[
+                              getDataFile.path[item]?.split("/").length - 1
                             ]
                           : getDataFile.link[item]}
                       </td>
@@ -939,8 +939,8 @@ const UploadFile = (props) => {
                   >
                     <small className={"info__file_name"}>
                       {
-                        getDataFile.path.split("/")[
-                          getDataFile.path.split("/").length - 1
+                        getDataFile.path?.split("/")[
+                          getDataFile.path?.split("/").length - 1
                         ]
                       }
                     </small>

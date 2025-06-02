@@ -165,11 +165,11 @@ const FirstContent = (props) => {
 
     const sedDateTime = (dateTime, type) => {
         if (type === "dateCreate") {
-            var dateTimeCreate = dateTime.toString().split(" ")
+            var dateTimeCreate = dateTime?.toString()?.split(" ")
             var convertDateTime2 = `${dateTimeCreate[3]}-${moon[dateTimeCreate[1]]}-${dateTimeCreate[2]}`
             setFormData({...formData, 'dateCreate': convertDateTime2});
         } else if (type === 'dateEvent') {
-            var dateTimeEvent = dateTime.toString().split(" ")
+            var dateTimeEvent = dateTime?.toString()?.split(" ")
             var convertDateTime = `${dateTimeEvent[3]}-${moon[dateTimeEvent[1]]}-${dateTimeEvent[2]} `
             setFormData({...formData, 'dateEvent': convertDateTime});
         } else if (type === 'timeEvent') {

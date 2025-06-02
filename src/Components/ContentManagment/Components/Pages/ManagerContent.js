@@ -65,11 +65,11 @@ const ManagerContent = () => {
             dataEdit.items[i].items.title !== ""
           )
             itemContent[
-              dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString()
+              dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString()
             ] = {
               idItem: dataEdit.items[i].items.id,
               key: [
-                dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString(),
+                dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString(),
               ],
               tag: dataEdit.items[i].items.size,
               value: dataEdit.items[i].items.title,
@@ -81,11 +81,11 @@ const ManagerContent = () => {
             dataEdit.items[i].items.description !== ""
           )
             itemContent[
-              dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString()
+              dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString()
             ] = {
               idItem: dataEdit.items[i].items.id,
               key: [
-                dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString(),
+                dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString(),
               ],
               title: null,
               value: dataEdit.items[i].items.description,
@@ -97,7 +97,7 @@ const ManagerContent = () => {
             var itemEdit = {
               id: [],
               title: dataEdit.items[i].title,
-              key: ["images_" + dataEdit.items[i].id.toString()],
+              key: ["images_" + dataEdit.items[i].id?.toString()],
             };
             for (var d = 0; d < dataEdit.items[i].items.length; d++) {
               itemEdit["id"].push(dataEdit.items[i].items[d].id);
@@ -112,20 +112,20 @@ const ManagerContent = () => {
                   dataEdit.items[i].items[d].path,
               };
             }
-            itemContent["images_" + dataEdit.items[i].id.toString()] = itemEdit;
+            itemContent["images_" + dataEdit.items[i].id?.toString()] = itemEdit;
           }
           if (
             dataEdit.items[i].type === "image" &&
             dataEdit.items[i].items.length !== 0
           ) {
             itemContent[
-              dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString()
+              dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString()
             ] = {
               idItem: dataEdit.items[i].items[0].id,
               id: dataEdit.items[i].items[0].id,
               name: dataEdit.items[i].items[0].name,
               key: [
-                dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString(),
+                dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString(),
               ],
               tag: "",
               path: dataEdit.items[i].items[0].path,
@@ -139,7 +139,7 @@ const ManagerContent = () => {
             var itemEdit = {
               id: [],
               title: dataEdit.items[i].title,
-              key: ["videos_" + dataEdit.items[i].id.toString()],
+              key: ["videos_" + dataEdit.items[i].id?.toString()],
             };
             for (var d = 0; d < dataEdit.items[i].items.length; d++) {
               itemEdit["id"].push(dataEdit.items[i].items[d].id);
@@ -165,19 +165,19 @@ const ManagerContent = () => {
                   dataEdit.items[i].items[d].quality,
               };
             }
-            itemContent["videos_" + dataEdit.items[i].id.toString()] = itemEdit;
+            itemContent["videos_" + dataEdit.items[i].id?.toString()] = itemEdit;
           }
           if (
             dataEdit.items[i].type === "audio" &&
             dataEdit.items[i].items.length !== 0
           ) {
             itemContent[
-              dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString()
+              dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString()
             ] = {
               idItem: dataEdit.items[i].items[0].id,
               id: dataEdit.items[i].items[0].id,
               key: [
-                dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString(),
+                dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString(),
               ],
               tag: dataEdit.items[i].items[0].name,
               path: dataEdit.items[i].items[0].path,
@@ -191,7 +191,7 @@ const ManagerContent = () => {
             var itemEdit = {
               id: [],
               title: dataEdit.items[i].title,
-              key: ["audios_" + dataEdit.items[i].id.toString()],
+              key: ["audios_" + dataEdit.items[i].id?.toString()],
             };
             for (var d = 0; d < dataEdit.items[i].items.length; d++) {
               itemEdit["id"].push(dataEdit.items[i].items[d].id);
@@ -206,7 +206,7 @@ const ManagerContent = () => {
                   dataEdit.items[i].items[d].path,
               };
             }
-            itemContent["audios_" + dataEdit.items[i].id.toString()] = itemEdit;
+            itemContent["audios_" + dataEdit.items[i].id?.toString()] = itemEdit;
           }
           if (
             dataEdit.items[i].type === "videos" &&
@@ -215,7 +215,7 @@ const ManagerContent = () => {
             var itemEdit = {
               id: [],
               title: dataEdit.items[i].title,
-              key: ["videos_" + dataEdit.items[i].id.toString()],
+              key: ["videos_" + dataEdit.items[i].id?.toString()],
             };
             for (var d = 0; d < dataEdit.items[i].items.length; d++) {
               itemEdit["id"].push(dataEdit.items[i].items[d].id);
@@ -240,12 +240,12 @@ const ManagerContent = () => {
                   dataEdit.items[i].items[d].quality,
               };
             }
-            itemContent["videos_" + dataEdit.items[i].id.toString()] = itemEdit;
+            itemContent["videos_" + dataEdit.items[i].id?.toString()] = itemEdit;
           }
           contnetType.push(
             dataEdit.items[i].type === "video"
-              ? "videos_" + dataEdit.items[i].id.toString()
-              : dataEdit.items[i].type + "_" + dataEdit.items[i].id.toString()
+              ? "videos_" + dataEdit.items[i].id?.toString()
+              : dataEdit.items[i].type + "_" + dataEdit.items[i].id?.toString()
           );
         }
         setDataForm(itemContent);
@@ -299,8 +299,8 @@ const ManagerContent = () => {
           Authorization: `Bearer ${token}`,
         },
         data: {
-          itemId: dataAlarm[0][1].split("_")[1],
-          blockId: dataAlarm[0][0].split("_")[1],
+          itemId: dataAlarm[0][1]?.split("_")[1],
+          blockId: dataAlarm[0][0]?.split("_")[1],
         },
       };
       axios(config)
@@ -325,7 +325,7 @@ const ManagerContent = () => {
       var config = {
         method: "delete",
         url: `${ApiContentnative}api/v1/content/admin/deleteContentBlock/?blockId=${
-          dataAlarm[0].split("_")[1]
+          dataAlarm[0]?.split("_")[1]
         }`,
         headers: {
           Authorization: `Bearer ${token}`,
@@ -378,7 +378,7 @@ const ManagerContent = () => {
               if (listContentType.length !== 0) {
                 var listItems = [];
                 for (var l = 0; l < listContentType.length; l++) {
-                  var item = listContentType[l][0].split("_");
+                  var item = listContentType[l][0]?.split("_");
                   if (contentType === item) {
                     listItems.push(listContentType[l]);
                   }
@@ -419,7 +419,7 @@ const ManagerContent = () => {
     var d = 1;
     for (const child of myElement.children) {
       listItem.push({
-        blockId: child.id.split("_")[1],
+        blockId: child.id?.split("_")[1],
         weight: d,
         title:
           dataForm[child.id]?.title !== null
@@ -657,7 +657,7 @@ const ManagerContent = () => {
                 >
                   {listContentType.length !== 0 &&
                     listContentType.map((item, index) => {
-                      var itemString = item.split("_");
+                      var itemString = item?.split("_");
                       return (
                         <div
                           key={index}

@@ -56,7 +56,7 @@ const ShowTableUser = (props) => {
                             props.data.map((item, index) => (
                                 <tr className={`wrapper__tbody-body `} key={index}>
                                     <td>{item?.user_id?.name}</td>
-                                    <td>{item?.createdAt.split("T")[0]}</td>
+                                    <td>{item?.createdAt?.split("T")[0]}</td>
                                     <td>
                                         <MDBBtn
                                             color='light'

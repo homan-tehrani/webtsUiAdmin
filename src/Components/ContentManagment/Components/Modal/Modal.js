@@ -83,7 +83,7 @@ const Modal = () => {
       var config = {
         method: "get",
         url: `${ApiContentnative}api/v1/content/admin/blockItem/?blockId=${
-          itemLiset[1][0].split("_")[1]
+          itemLiset[1][0]?.split("_")[1]
         }`,
         headers: {
           Authorization: `Bearer ${token}`,
@@ -123,7 +123,7 @@ const Modal = () => {
   };
   const SendData = (dataItem, type, id) => {
     if (itemLiset[2] === "add") {
-      const idType = id[0].split("_");
+      const idType = id[0]?.split("_");
       var dataJson = new FormData();
       var jsonData;
       if (type === "title") {
@@ -291,7 +291,7 @@ const Modal = () => {
         },
         data: {
           itemId: itemLiset[1][1],
-          blockId: itemLiset[1][0].split("_")[1],
+          blockId: itemLiset[1][0]?.split("_")[1],
         },
       };
       axios(config)
@@ -316,7 +316,7 @@ const Modal = () => {
       var config = {
         method: "delete",
         url: `${ApiContentnative}api/v1/content/admin/deleteContentBlock/?blockId=${
-          itemLiset[1][0].split("_")[1]
+          itemLiset[1][0]?.split("_")[1]
         }`,
         headers: {
           Authorization: `Bearer ${token}`,

@@ -59,22 +59,22 @@ const ShowTableUser = (props) => {
                                                     <div className={"FromExect"}>
                                                         <div className={'dateExect'}>
                                                             <MDBIcon far icon="calendar-alt"/>
-                                                            {item.fromDate.split(' ')[0]}
+                                                            {item.fromDate?.split(' ')[0]}
                                                         </div>
                                                         <div className={'timeExect'}>
                                                             <MDBIcon far icon="clock"/>
-                                                            {item.fromDate.split(' ')[1]}
+                                                            {item.fromDate?.split(' ')[1]}
                                                         </div>
                                                     </div>
                                                     <span className={'m-2'}>تا</span>
                                                     <div className={"FromExect"}>
                                                         <div className={'dateExect'}>
                                                             <MDBIcon far icon="calendar-alt"/>
-                                                            {item.toDate.split(' ')[0]}
+                                                            {item.toDate?.split(' ')[0]}
                                                         </div>
                                                         <div className={'timeExect'}>
                                                             <MDBIcon far icon="clock"/>
-                                                            {item.toDate.split(' ')[1]}
+                                                            {item.toDate?.split(' ')[1]}
                                                         </div>
                                                     </div>
                                                 </div>
