@@ -190,7 +190,7 @@ const Survay = () => {
 
     const sedDateTime = (dateTime, type) => {
         if (type === 'timeDuration') {
-            var dateTimeEvent = dateTime.toString().split(" ")
+            var dateTimeEvent = dateTime?.toString()?.split(" ")
             var convertDateTime = `${dateTimeEvent[3]}-${moon[dateTimeEvent[1]]}-${dateTimeEvent[2]} `
             setFormData({...formData, 'timeDuration': convertDateTime});
         }

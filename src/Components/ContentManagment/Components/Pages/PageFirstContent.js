@@ -100,19 +100,19 @@ const FirstContent = () => {
             };
             const publishAt =
               res.data.data?.publishAt !== null
-                ? res.data.data?.publishAt?.split("T")[0].split("-")
+                ? res.data.data?.publishAt??.split("T")[0]?.split("-")
                 : ["2023", "02", "02"];
             const createdAt =
               res.data.data?.occurrenceAt !== null
-                ? res.data.data?.occurrenceAt?.split("T")[0].split("-")
+                ? res.data.data?.occurrenceAt??.split("T")[0]?.split("-")
                 : ["2023", "02", "02"];
             const timeEvent =
               res.data.data?.publishAt !== null
-                ? res.data.data?.publishAt?.split("T")[1].split(":")
+                ? res.data.data?.publishAt??.split("T")[1]?.split(":")
                 : "";
             const timeCreate =
               res.data.data?.occurrenceAt !== null
-                ? res.data.data?.occurrenceAt?.split("T")[1].split(":")
+                ? res.data.data?.occurrenceAt??.split("T")[1]?.split(":")
                 : "";
             itemList["dateEvent"] = new Date(
               parseInt(publishAt[0]),
@@ -307,13 +307,13 @@ const FirstContent = () => {
 
   const sedDateTime = (dateTime, type) => {
     if (type === "dateCreate") {
-      var dateTimeCreate = dateTime.toString().split(" ");
+      var dateTimeCreate = dateTime?.toString()?.split(" ");
       var convertDateTime2 = `${dateTimeCreate[3]}-${moon[dateTimeCreate[1]]}-${
         dateTimeCreate[2]
       }`;
       setFormData({ ...formData, dateCreate: convertDateTime2 });
     } else if (type === "dateEvent") {
-      var dateTimeEvent = dateTime.toString().split(" ");
+      var dateTimeEvent = dateTime?.toString()?.split(" ");
       var convertDateTime = `${dateTimeEvent[3]}-${moon[dateTimeEvent[1]]}-${
         dateTimeEvent[2]
       } `;

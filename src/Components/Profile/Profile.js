@@ -74,7 +74,7 @@ const Profile = () => {
     }
 
     const sendDateTime = (dateTime) => {
-        var dateTimeCreate = dateTime.toString().split(" ")
+        var dateTimeCreate = dateTime?.toString()?.split(" ")
         var convertDateTime = `${dateTimeCreate[3]}-${moon[dateTimeCreate[1]]}-${dateTimeCreate[2]}`
         var contver = ConvertDate('miladi', convertDateTime)
         setFormData({...formData, 'birthday': contver});
@@ -100,7 +100,7 @@ const Profile = () => {
                 var itemData = res.data.data
                 itemData['avatarUrl'] = itemData.avatarUrl === '' ? proImg : itemData.avatarUrl
                 itemData['nationality'] = itemData.nationality?.code
-                var birds = ConvertDate('jalali', res.data.data.birthday).split('/')
+                var birds = ConvertDate('jalali', res.data.data.birthday)?.split('/')
                 itemData['birthday'] = new Date(parseInt(birds[0]), parseInt(birds[1]), parseInt(birds[2]), 12, 0, 0, 0)
                 setDataProfile(itemData)
                 setFormData(itemData)
@@ -137,7 +137,7 @@ const Profile = () => {
                 if (typeof formData.avatarUrl !== 'string')
                     dataForm.append('avatarUrl', formData.avatarUrl);
                 if (typeof formData.birthday === 'object') {
-                    var dateTimeCreate = formData.birthday.toString().split(" ")
+                    var dateTimeCreate = formData.birthday?.toString()?.split(" ")
                     var convertDateTime = `${dateTimeCreate[3]}-${moon[dateTimeCreate[1]]}-${dateTimeCreate[2]}`
                     var contver = ConvertDate('miladi', convertDateTime)
                     dataForm.append('birthday', contver);
@@ -165,7 +165,7 @@ const Profile = () => {
                     if (res.data.code === 200) {
                         toast.success(res.data.message)
                         if (type === 'profile') {
-                            var birds = ConvertDate('jalali',formData.birthday).split('/')
+                            var birds = ConvertDate('jalali',formData.birthday)?.split('/')
                             formData['birthday'] = new Date(parseInt(birds[0]), parseInt(birds[1]), parseInt(birds[2]), 12, 0, 0, 0)
                             setDataProfile(formData)
                         }

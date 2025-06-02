@@ -65,7 +65,7 @@ class UploadPreview extends Component {
       dataJSON
     } = this.props;
     const formData = new FormData();
-    var splitType = src.type.split('/')
+    var splitType = src.type?.split('/')
     formData.append("path", src);
     formData.append('type', splitType[0]);
     formData.append('weight', '1');
@@ -98,8 +98,8 @@ class UploadPreview extends Component {
   }
 
   preview(src, previewOnly) {
-    var filename = previewOnly ? new URL(src.src).pathname.split('/').pop() : src.name;
-    filename = filename.split('.').pop();
+    var filename = previewOnly ? new URL(src.src).pathname?.split('/').pop() : src.name;
+    filename = filename?.split('.').pop();
     filename = filename.toLowerCase();
     var extentions = ['png', 'jpg', 'jpeg', 'webp'];
 
@@ -142,7 +142,7 @@ class UploadPreview extends Component {
       className: "meta"
     }, /*#__PURE__*/React.createElement("span", {
       className: "line-clamp"
-    }, previewOnly ? new URL(src.src).pathname.split('/').pop() : src.name), startupload && /*#__PURE__*/React.createElement("div", {
+    }, previewOnly ? new URL(src.src).pathname?.split('/').pop() : src.name), startupload && /*#__PURE__*/React.createElement("div", {
       className: "rui-progress"
     }, /*#__PURE__*/React.createElement("div", {
       className: "determinate",

@@ -166,8 +166,8 @@ const ContentCategory = () => {
   //     }
   //
   //     if (dataEdit?.length !== 0) {
-  //         itemList["category"] = dataEdit.category[0].id.toString()
-  //         itemList["portal"] = dataEdit.portal[0].id.toString()
+  //         itemList["category"] = dataEdit.category[0].id?.toString()
+  //         itemList["portal"] = dataEdit.portal[0].id?.toString()
   //         itemList["title"] = dataEdit.title
   //         itemList["contentType"] = dataEdit.contentType
   //         itemList["priority"] = dataEdit.priority

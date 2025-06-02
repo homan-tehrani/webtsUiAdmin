@@ -86,7 +86,7 @@ const TeamManager = () => {
                   }
                   setSearchParams(updatedSearchParams);
                   navigate({
-                    search: updatedSearchParams.toString(),
+                    search: updatedSearchParams?.toString(),
                   });
                 }}
                 className="form-select"
@@ -116,7 +116,7 @@ const TeamManager = () => {
                   }
                   setSearchParams(updatedSearchParams);
                   navigate({
-                    search: updatedSearchParams.toString(),
+                    search: updatedSearchParams?.toString(),
                   });
                 }}
                 className="form-select"

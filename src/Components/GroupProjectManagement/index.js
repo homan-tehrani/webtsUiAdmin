@@ -1,23 +1,12 @@
-import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { toast } from "react-toastify";
+import { MDBBtn } from "mdb-react-ui-kit";
+import { useEffect, useState } from "react";
+import { useCountState } from "../../providers/CountProvider";
+import { ApiProject } from "../Api/Api.js";
 import Sidebar from "../Sidebar/Sidebar";
-import Table from "./Table/table";
 import Breadcrumbs from "../Temp/Breadcrump/Breadcrump";
 import Modal from "./Modal/modal.js";
-import { useCountState } from "../../providers/CountProvider";
-import {
-  MDBBtn,
-  MDBModal,
-  MDBModalDialog,
-  MDBModalContent,
-  MDBModalHeader,
-  MDBModalTitle,
-  MDBModalBody,
-  MDBIcon,
-  MDBInput,
-} from "mdb-react-ui-kit";
-import { ApiProject } from "../Api/Api.js";
+import Table from "./Table/table";
 
 const Groupprojectmanagement = () => {
   document.title = "مدیریت گروه پروژه ها";

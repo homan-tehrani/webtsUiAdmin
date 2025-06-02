@@ -171,22 +171,22 @@ const Invitation = () => {
                                                         <div className={"FromExect"}>
                                                             <div className={'dateExect'}>
                                                                 <MDBIcon far icon="calendar-alt"/>
-                                                                {showInvitation.fromDate.split(' ')[0]}
+                                                                {showInvitation.fromDate?.split(' ')[0]}
                                                             </div>
                                                             <div className={'timeExect'}>
                                                                 <MDBIcon far icon="clock"/>
-                                                                {showInvitation.fromDate.split(' ')[1]}
+                                                                {showInvitation.fromDate?.split(' ')[1]}
                                                             </div>
                                                         </div>
                                                         <span className={'m-2'}>تا</span>
                                                         <div className={"FromExect"}>
                                                             <div className={'dateExect'}>
                                                                 <MDBIcon far icon="calendar-alt"/>
-                                                                {showInvitation.toDate.split(' ')[0]}
+                                                                {showInvitation.toDate?.split(' ')[0]}
                                                             </div>
                                                             <div className={'timeExect'}>
                                                                 <MDBIcon far icon="clock"/>
-                                                                {showInvitation.toDate.split(' ')[1]}
+                                                                {showInvitation.toDate?.split(' ')[1]}
                                                             </div>
                                                         </div>
                                                     </div>

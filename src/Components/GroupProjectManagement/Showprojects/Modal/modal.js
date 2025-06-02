@@ -47,7 +47,6 @@ const Modal = () => {
   const [updata, setUpdata] = useState({});
   const [properties, setProperties] = useState([]);
   const [projectProperties, setPrpjectProperties] = useState([]);
-  console.log(itemLiset, "itemLiset");
 
   useEffect(() => {
     if (updata?.categoryType) {
@@ -67,7 +66,7 @@ const Modal = () => {
         })
         .catch(function (error) {
           console.log(error);
-          toast.error(error.response.data.message);
+          toast.error(error?.response?.data?.message);
         });
     }
   }, [updata?.categoryType, token]);
@@ -76,9 +75,9 @@ const Modal = () => {
     if (itemLiset[0] === "edit-project" || itemLiset[0] === "show") {
       const config = {
         method: "get",
-        url: `https://projectts.basynergy.ir/v1/project/propertyAdminApi/getProjectPropertiesAdmin/`,
+        url: `https://projectts.basynergy.ir/v1/project/propertyAdminApi/getProjectPropertiesAdmin`,
         params: {
-          project_id: itemLiset[1]?.group?.id,
+          project_id: itemLiset[1]?.id,
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -86,7 +85,11 @@ const Modal = () => {
       };
       axios(config)
         .then(function (res) {
-          setPrpjectProperties(res?.data?.data);
+          const temp = res?.data?.data?.map((item) => ({
+            value: item?.value,
+            property_id: item?.property?.id,
+          }));
+          setPrpjectProperties(temp);
         })
         .catch(function (error) {
           console.log(error);
@@ -97,7 +100,7 @@ const Modal = () => {
 
   useEffect(() => {
     if (itemLiset[0] === "show") {
-      setUpdata(itemLiset[1]);
+      setUpdata({ ...itemLiset[1], properties: projectProperties });
     } else if (itemLiset[0] === "add-project") {
       setUpdata({
         name: "",
@@ -128,10 +131,10 @@ const Modal = () => {
         type: itemLiset?.[1]?.type,
         gitHubAddress: itemLiset?.[1]?.gitHubAddress,
         description: itemLiset?.[1]?.description,
-        properties: itemLiset?.[1]?.properties || [],
+        properties: projectProperties,
       });
     }
-  }, [itemLiset]);
+  }, [itemLiset, projectProperties]);
 
   const handleChange = (e) => {
     setUpdata({
@@ -150,7 +153,7 @@ const Modal = () => {
     }
     if (updata?.properties)
       form_data.append("properties", stringify(updata?.properties));
-    form_data.append("id", itemLiset[1].id);
+    if (itemLiset[1].id) form_data.append("id", itemLiset[1].id);
 
     const config = {
       method: "put",
@@ -175,13 +178,12 @@ const Modal = () => {
     for (var key in updata) {
       if (key !== "properties") form_data.append(key, updata[key]);
     }
-
-    form_data.append("group_id", itemLiset[1]);
+    if (itemLiset[1]) form_data.append("group_id", itemLiset[1]);
     if (updata?.properties)
       form_data.append("properties", stringify(updata?.properties));
     const config = {
       method: "post",
-      url: `${ApiProject}v1/project/projectApi/addProject/`,
+      url: `https://projectts.basynergy.ir/v1/project/projectApi/addProject/`,
       data: form_data,
       headers: {
         Authorization: `Bearer ${token}`,
@@ -236,7 +238,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.name}
+                        value={updata?.name}
                         label="نام"
                         name="name"
                         type="text"
@@ -245,7 +247,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.persianName}
+                        value={updata?.persianName}
                         label="نام فارسی پروژه"
                         name="persianName"
                         type="text"
@@ -254,7 +256,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.manageUser_number}
+                        value={updata?.manageUser_number}
                         label="شماره  مدیر"
                         name="manageUser_number"
                         type="tel"
@@ -265,7 +267,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.gitToken}
+                        value={updata?.gitToken}
                         label="توکن گیت"
                         name="gitToken"
                         type="text"
@@ -274,7 +276,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.devUrl}
+                        value={updata?.devUrl}
                         label="آدرس دیباگ"
                         name="devUrl"
                         type="text"
@@ -285,7 +287,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.logUrl}
+                        value={updata?.logUrl}
                         label="آدرس لاگ"
                         name="logUrl"
                         type="text"
@@ -294,7 +296,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.proUrl}
+                        value={updata?.proUrl}
                         label="آدرس محصول"
                         name="proUrl"
                         type="text"
@@ -361,7 +363,7 @@ const Modal = () => {
                   <MDBInput
                     className="mb-3"
                     onChange={(e) => handleChange(e)}
-                    value={updata.gitHubAddress}
+                    value={updata?.gitHubAddress}
                     label="آدرس گیت "
                     name="gitHubAddress"
                     type="text"
@@ -376,7 +378,7 @@ const Modal = () => {
                   </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}
-                    value={updata.description}
+                    value={updata?.description}
                     label="توضیحات"
                     name="description"
                     rows={3}
@@ -425,7 +427,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.name ? updata.name : ""}
+                        value={updata?.name ? updata?.name : ""}
                         label="نام"
                         name="name"
                         type="text"
@@ -435,7 +437,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.persianName ? updata.persianName : ""}
+                        value={updata?.persianName ? updata?.persianName : ""}
                         label="نام فارسی پروژه"
                         name="persianName"
                         type="text"
@@ -446,8 +448,8 @@ const Modal = () => {
                       <MDBInput
                         onChange={(e) => handleChange(e)}
                         value={
-                          updata.manageUser_number
-                            ? updata.manageUser_number
+                          updata?.manageUser_number
+                            ? updata?.manageUser_number
                             : ""
                         }
                         label="شماره مدیر"
@@ -461,7 +463,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.gitToken ? updata.gitToken : ""}
+                        value={updata?.gitToken ? updata?.gitToken : ""}
                         label="توکن گیت"
                         name="gitToken"
                         type="text"
@@ -471,7 +473,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.devUrl ? updata.devUrl : ""}
+                        value={updata?.devUrl ? updata?.devUrl : ""}
                         label="آدرس دیباگ"
                         name="devUrl"
                         type="text"
@@ -483,7 +485,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.logUrl ? updata.logUrl : ""}
+                        value={updata?.logUrl ? updata?.logUrl : ""}
                         label="آدرس لاگ"
                         name="logUrl"
                         type="text"
@@ -493,7 +495,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.proUrl ? updata.proUrl : ""}
+                        value={updata?.proUrl ? updata?.proUrl : ""}
                         label="آدرس محصول"
                         name="proUrl"
                         type="text"
@@ -588,7 +590,7 @@ const Modal = () => {
                   <MDBInput
                     className="mb-3"
                     onChange={(e) => handleChange(e)}
-                    value={updata.gitHubAddress ? updata.gitHubAddress : ""}
+                    value={updata?.gitHubAddress ? updata?.gitHubAddress : ""}
                     label="آدرس گیت "
                     name="gitHubAddress"
                     type="text"
@@ -600,7 +602,7 @@ const Modal = () => {
                   </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}
-                    value={updata.description ? updata.description : ""}
+                    value={updata?.description ? updata?.description : ""}
                     label="توضیحات"
                     name="description"
                     rows={3}
@@ -652,7 +654,7 @@ const Modal = () => {
                       {console.log(updata)}
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.name ? updata.name : ""}
+                        value={updata?.name ? updata?.name : ""}
                         label="نام"
                         name="name"
                         type="text"
@@ -661,7 +663,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.persianName ? updata.persianName : ""}
+                        value={updata?.persianName ? updata?.persianName : ""}
                         label="نام فارسی پروژه"
                         name="persianName"
                         type="text"
@@ -671,8 +673,8 @@ const Modal = () => {
                       <MDBInput
                         onChange={(e) => handleChange(e)}
                         value={
-                          updata.manageUser_number
-                            ? updata.manageUser_number
+                          updata?.manageUser_number
+                            ? updata?.manageUser_number
                             : ""
                         }
                         label="شماره مدیر"
@@ -685,7 +687,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.gitToken ? updata.gitToken : ""}
+                        value={updata?.gitToken ? updata?.gitToken : ""}
                         label="توکن گیت"
                         name="gitToken"
                         type="text"
@@ -694,7 +696,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.devUrl ? updata.devUrl : ""}
+                        value={updata?.devUrl ? updata?.devUrl : ""}
                         label="آدرس دیباگ"
                         name="devUrl"
                         type="text"
@@ -705,7 +707,7 @@ const Modal = () => {
                     <div className="w-100 me-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.logUrl ? updata.logUrl : ""}
+                        value={updata?.logUrl ? updata?.logUrl : ""}
                         label="آدرس لاگ"
                         name="logUrl"
                         type="text"
@@ -714,7 +716,7 @@ const Modal = () => {
                     <div className="w-100 ms-1">
                       <MDBInput
                         onChange={(e) => handleChange(e)}
-                        value={updata.proUrl ? updata.proUrl : ""}
+                        value={updata?.proUrl ? updata?.proUrl : ""}
                         label="آدرس محصول"
                         name="proUrl"
                         type="text"
@@ -805,7 +807,7 @@ const Modal = () => {
                   <MDBInput
                     className="mb-3"
                     onChange={(e) => handleChange(e)}
-                    value={updata.gitHubAddress ? updata.gitHubAddress : ""}
+                    value={updata?.gitHubAddress ? updata?.gitHubAddress : ""}
                     label="آدرس گیت "
                     name="gitHubAddress"
                     type="text"
@@ -820,7 +822,7 @@ const Modal = () => {
                   </div>
                   <MDBTextArea
                     onChange={(e) => handleChange(e)}
-                    value={updata.description ? updata.description : ""}
+                    value={updata?.description ? updata?.description : ""}
                     label="توضیحات"
                     name="description"
                     rows={3}

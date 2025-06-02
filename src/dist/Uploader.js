@@ -30,7 +30,7 @@ class Uploader extends Component {
         for (var l = 0;
              l < e.target.files.length;
              l++) {
-            var i = e.target.files[l], r = i.name.split(".").pop();
+            var i = e.target.files[l], r = i.name?.split(".").pop();
             if (r = r.toLowerCase(), !this.filetypes.includes(r)) return s.push(1), this.setState({errors: s}), !1;
             t.push(i), this.setState({files: t, fterror: !1})
         }

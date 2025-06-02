@@ -42,7 +42,7 @@ const Table = (props) => {
                                 <tr className={`wrapper__tbody-body ${item?.status ? '' : 'disabled'}`} key={index}>
                                     <td>{item?.title}</td>
                                     <td>{item?.questions}</td>
-                                    <td>{item?.createdAt !== null && item?.createdAt.split("T")[0]}</td>
+                                    <td>{item?.createdAt !== null && item?.createdAt?.split("T")[0]}</td>
                                     <td>
                                         <MDBBtn
                                             color='light'
