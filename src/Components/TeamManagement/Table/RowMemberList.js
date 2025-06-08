@@ -61,7 +61,7 @@ const RowMemberList = ({ item, updateCounter, setUpdateCounter }) => {
           />
         </div>
       </td>
-      <td className="col-3">
+      <td >
         <MDBBtn
           className="bg-warning"
           size="sm"

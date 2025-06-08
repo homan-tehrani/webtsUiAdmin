@@ -148,8 +148,7 @@ const TeamManager = () => {
         showModal={showAddTeamModal}
         setShowModal={setShowAddTeamModal}
         toggleShow={addTeamToggleShow}
-        updateCounter={updateCounter}
-        setUpdateCounter={setUpdateCounter}
+        refresher={()=>setUpdateCounter(updateCounter + 1)}
       />
     </div>
   );
