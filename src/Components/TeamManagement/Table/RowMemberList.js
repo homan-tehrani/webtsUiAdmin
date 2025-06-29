@@ -32,7 +32,7 @@ const RowMemberList = ({ item, updateCounter, setUpdateCounter }) => {
     <tr key={item.id} className="border-bottom">
       <td className="col-3">{item.user_id.name}</td>
       <td className="col-3">{item.user_id.phone}</td>
-      <td className="col-3">{item.isLeader && <CgCheck />}</td>
+      <td className="col-3">{item.isLeader && <CgCheck fontSize={"22px"}/>}</td>
       <td className="col-3">
         {/* <MDBBtn size="sm" onClick={() => setEditClicked(true)}>
           ویرایش
@@ -54,14 +54,13 @@ const RowMemberList = ({ item, updateCounter, setUpdateCounter }) => {
         <div>
           <MDBCheckbox
             name="flexCheck"
-
             // value={isLeader}
             // onChange={() => setIsLeader(!isLeader)}
             label="سرتیم"
           />
         </div>
       </td>
-      <td >
+      <td>
         <MDBBtn
           className="bg-warning"
           size="sm"
