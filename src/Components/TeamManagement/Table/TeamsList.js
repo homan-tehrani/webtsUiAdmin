@@ -29,8 +29,8 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
   const [showMemberModal, setShowMemberModal] = useState(false);
   const [showEditTeamModal, setShowEditTeamModal] = useState(false);
   const memberToggleShow = () => setShowMemberModal(!showMemberModal);
+
   const editTeamToggleShow = () => {
-    setUpdateCounter(updateCounter + 1);
     setShowEditTeamModal(!showEditTeamModal);
   };
 
@@ -66,13 +66,13 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
           <MDBTableHead className="wrapper__thead">
             <tr>
               <th>#</th>
-              <th scope="col">نام</th>
-              <th scope="col">تاریخ ایجاد</th>
-              <th scope="col">وضعیت</th>
-              <th scope="col">گروه پروژه</th>
-              <th scope="col">section lead</th>
-              <th scope="col">توضیحات</th>
-              <th scope="col">عملیات</th>
+              <th>نام</th>
+              <th>تاریخ ایجاد</th>
+              <th>وضعیت</th>
+              <th>گروه پروژه</th>
+              <th>section lead</th>
+              <th>توضیحات</th>
+              <th>عملیات</th>
             </tr>
           </MDBTableHead>
           <MDBTableBody className="wrapper__tbody-body">
@@ -98,26 +98,36 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
                         </div>
                       )}
                     </td>
-                    <td>{item?.groupProject_id}</td>
+                    <td>{item?.groupProject?.name}</td>
                     <td>{sectionLeads?.[item?.sectionLead]}</td>
                     <td>{item.description}</td>
                     <td>
-                      <MDBBtn
-                        onClick={function (e) {
-                          setTeam(item);
-                          memberToggleShow();
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 5,
                         }}
                       >
-                        اعضای تیم
-                      </MDBBtn>
-                      <MDBBtn
-                        onClick={function (e) {
-                          setTeam(item);
-                          editTeamToggleShow();
-                        }}
-                      >
-                        مشاهده
-                      </MDBBtn>
+                        <MDBBtn
+                          onClick={function (e) {
+                            setTeam(item);
+                            memberToggleShow();
+                          }}
+                          size="sm"
+                        >
+                          اعضا
+                        </MDBBtn>
+                        <MDBBtn
+                          onClick={function (e) {
+                            setTeam(item);
+                            editTeamToggleShow();
+                          }}
+                          size="sm"
+                        >
+                          مشاهده
+                        </MDBBtn>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -145,6 +155,7 @@ const TeamsList = ({ updateCounter, setUpdateCounter }) => {
           setShowModal={setShowEditTeamModal}
           toggleShow={editTeamToggleShow}
           team={team}
+          refresher={()=>setUpdateCounter(updateCounter + 1)}
         />
       )}
     </div>

@@ -9,11 +9,12 @@ import {
   MDBModalFooter,
   MDBModalHeader,
   MDBModalTitle,
+  MDBSpinner,
   MDBTextArea,
 } from "mdb-react-ui-kit";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { ApiWorkFlow } from "../../Api/Api";
+import { ApiProject, ApiWorkFlow } from "../../Api/Api";
 
 const sectionLeads = [
   { name: "backend", id: 1 },
@@ -25,20 +26,41 @@ const sectionLeads = [
   { name: "productOwner", id: 7 },
 ];
 
-const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
-  console.log(team);
+const EditTeamModal = ({ toggleShow, showModal, setShowModal, team ,refresher}) => {
+  console.log(team, "Fdsfdsf");
   const token = localStorage.getItem("TOKEN");
   const [editClicked, setEditClicked] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const [data, setData] = useState({
     name: team.name,
     status: team.status,
     description: team.description,
-    groupProject_id: team?.groupProject_id,
-    sectionLead:team?.sectionLead
+    groupProject: team?.groupProject?.id,
+    sectionLead: team?.sectionLead,
   });
 
+  const [groupProjects, setGroupProjects] = useState("");
 
+  useEffect(() => {
+    setLoading(true);
+    const config = {
+      method: "get",
+      url: `${ApiProject}v1/projectGroup/projectGroupApi/projectGroups/`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    axios(config)
+      .then(function (res) {
+        setGroupProjects(res.data.data);
+        setLoading(false);
+      })
+      .catch(function (error) {
+        console.log(error);
+        setLoading(false);
+      });
+  }, [token]);
 
   const changeHandler = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
@@ -53,8 +75,8 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
         name: data.name,
         status: parseInt(data.status),
         description: data.description,
-        groupProject_id: parseInt(data.groupProject_id),
-        sectionLead : data?.sectionLead
+        groupProject: parseInt(data.groupProject),
+        sectionLead: data?.sectionLead,
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -64,6 +86,7 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
     axios(config)
       .then((res) => {
         toast.success(res.data.message);
+        refresher()
       })
       .catch((error) => toast.error(error.response.data));
     toggleShow();
@@ -158,24 +181,29 @@ const EditTeamModal = ({ toggleShow, showModal, setShowModal, team }) => {
                 </select>
               </div>
 
-              {/* <select
-                onChange={changeHandler}
-                className="form-select mb-2"
-                name="groupProject_id"
-                disabled={editClicked}
-              >
-                <option value="" disabled selected hidden>
-                  گروه پروژه
-                </option>
-                {groupProjects &&
-                  groupProjects?.map((item, index) => (
-                    <>
-                      <option key={index} value={item.id}>
-                        {item.name}
-                      </option>
-                    </>
-                  ))}
-              </select> */}
+              {loading ? (
+                <MDBSpinner size="sm" />
+              ) : (
+                <select
+                  onChange={changeHandler}
+                  className="form-select mb-2"
+                  name="groupProject"
+                  disabled={editClicked}
+                  value={data?.groupProject}
+                >
+                  <option value="" disabled selected hidden>
+                    گروه پروژه
+                  </option>
+                  {groupProjects &&
+                    groupProjects?.map((item, index) => (
+                      <>
+                        <option key={index} value={item.id}>
+                          {item.name}
+                        </option>
+                      </>
+                    ))}
+                </select>
+              )}
 
               <MDBTextArea
                 value={data.description}

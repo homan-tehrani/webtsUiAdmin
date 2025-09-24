@@ -15,7 +15,6 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { ApiProject, ApiWorkFlow } from "../../Api/Api";
 
-
 const sectionLeads = [
   { name: "backend", id: 1 },
   { name: "mobile", id: 2 },
@@ -26,18 +25,12 @@ const sectionLeads = [
   { name: "productOwner", id: 7 },
 ];
 
-const AddTeamModal = ({
-  toggleShow,
-  showModal,
-  setShowModal,
-  updateCounter,
-  setUpdateCounter,
-}) => {
+const AddTeamModal = ({ toggleShow, showModal, setShowModal, refresher }) => {
   const token = localStorage.getItem("TOKEN");
   const [data, setData] = useState({
     name: "",
     description: "",
-    groupProject_id: "",
+    groupProject: "",
   });
 
   const changeHandler = (e) => {
@@ -73,7 +66,7 @@ const AddTeamModal = ({
       data: {
         name: data.name,
         description: data.description,
-        groupProject_id: parseInt(data.groupProject_id),
+        groupProject: parseInt(data.groupProject),
         sectionLead: data?.sectionLead,
       },
       headers: {
@@ -86,12 +79,13 @@ const AddTeamModal = ({
         res.data.code === 200
           ? toast.success(res.data.message)
           : toast.error(res.data.message);
+        refresher();
       })
       .catch((error) => toast.error(error.response.data));
-    setUpdateCounter(updateCounter + 1);
+
     setData({
       name: "",
-      groupProject_id: "",
+      groupProject: "",
       description: "",
       sectionLead: "",
     });
@@ -124,8 +118,8 @@ const AddTeamModal = ({
               <select
                 onChange={changeHandler}
                 className="form-select mb-2"
-                name="groupProject_id"
-                value={data?.groupProject_id}
+                name="groupProject"
+                value={data?.groupProject}
               >
                 <option value="" disabled selected hidden>
                   گروه پروژه
@@ -174,7 +168,7 @@ const AddTeamModal = ({
               onClick={() => {
                 setData({
                   name: "",
-                  groupProject_id: "",
+                  groupProject: "",
                   description: "",
                   sectionLead: "",
                 });
