@@ -4,14 +4,10 @@ import logo from "../../Assets/image/LogoSid.png";
 import { useCountState } from "../../providers/CountProvider";
 import {
   TbCoins,
-  TbColumns3,
-  TbUsersGroup,
-  TbUserCode,
   TbUserCircle,
   TbArrowBarRight,
   TbHome,
 } from "react-icons/tb";
-import { BsUiChecksGrid } from "react-icons/bs";
 
 
 const Sidebar = () => {
@@ -55,30 +51,6 @@ const Sidebar = () => {
           <div className="d-flex align-items-center px-2 text-white">
             <TbCoins />
             <span>مدیریت مالی</span>
-          </div>
-        </Link>
-        <Link to={"/admin/group-project-management"} className="rounded">
-          <div className="d-flex align-items-center px-2 text-white">
-            <TbColumns3 />
-            <span>مدیریت گروه پروژه ها</span>
-          </div>
-        </Link>
-        <Link to={"/admin/team-management"} className="rounded">
-          <div className="d-flex align-items-center px-2 text-white">
-            <TbUsersGroup />
-            <span>مدیریت تیم ها</span>
-          </div>
-        </Link>
-        <Link to={"/admin/flow-group-management"} className="rounded">
-          <div className="d-flex align-items-center px-2 text-white">
-            <TbUserCode />
-            <span>مدیریت گروه جریانی</span>
-          </div>
-        </Link>
-        <Link to={"/admin/manage-skills"} className="rounded">
-          <div className="d-flex align-items-center px-2 text-white">
-            <BsUiChecksGrid />
-            <span>مدیریت مهارت ها</span>
           </div>
         </Link>
       </ul>
