@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MDBBtn, MDBInput } from "mdb-react-ui-kit";
+import { MDBBtn } from "mdb-react-ui-kit";
 import LoginBack from "../../Assets/image/Login.png";
 import logo from "../../Assets/image/logoLogin_1.png";
 import { ApiNativeauth } from "../Api/Api";
@@ -16,59 +16,48 @@ const Login = () => {
     pass: "",
   });
   const [errorMessages, setErrorMessages] = useState();
-  var dataError = { user: "", pass: "", message: "" };
-  const handleSubmit = (event) => {
-    setErrorMessages("");
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    var dataJson = { username: "", password: "" };
-
-    if (event.target.name.value !== "") {
-      dataJson.username = event.target.name.value;
-      dataError.user = "";
-    } else {
-      dataError.user = "نام کاربری را وارد کنید";
-    }
-    if (event.target.pass.value !== "") {
-      dataJson.password = event.target.pass.value;
-      dataError.pass = "";
-    } else {
-      dataError.pass = "پسورد را وارد کنید";
-    }
-
-    if (event.target.pass.value !== "" && event.target.name.value !== "") {
-      var dataForm = new FormData();
-      dataForm.append("email", event.target.name.value); 
-      dataForm.append("password", event.target.pass.value);
-      var config = {
-        method: "post",
-        url: `${ApiNativeauth}user/auth/login_email/?site=project.basynergy.ir`,
-        data: dataForm,
-      };
-      setStatusLoaderinPage(["checkLogin", true]);
-      axios(config)
-        .then(function (res) {
-          if (res.data.code == 200) {
-            localStorage.setItem("TOKEN", res.data.data.data.access);
-            localStorage.setItem("refreshToken", res.data.data.data.refresh);
-            navigate("/admin/financial-management");
-            toast.success("با موفقیت وارد شدید");
-            setStatusLoaderinPage(["checkLogin", false]);
-          } else {
-            setErrorMessages(res.message);
-            toast.error(res.data.message);
-            setStatusLoaderinPage(["checkLogin", false]);
-          }
-        })
-        .catch(function (error) {
-          setStatusLoaderinPage(["checkLogin", false]);
-          toast.error(error.response.data.message);
-          console.log(error)
-
-        });
-    } else {
-      toast.warning("موارد الزامی را وارد کنید.");
-    }
+    setErrorMessages("");
+    const index = event.currentTarget.elements.name.value.trim();
+    const password = event.currentTarget.elements.pass.value;
+    const dataError = {
+      user: index ? "" : "نام کاربری را وارد کنید",
+      pass: password ? "" : "رمز عبور را وارد کنید",
+    };
     setErrorMessagesUser(dataError);
+
+    if (!index || !password) {
+      toast.warning("موارد الزامی را وارد کنید.");
+      return;
+    }
+
+    setStatusLoaderinPage(["checkLogin", true]);
+    try {
+      const { data: response } = await axios.post(
+        `${ApiNativeauth}v1/user/userApi/loginPassword/`,
+        { index, password },
+        { headers: { "Content-Type": "application/json" } }
+      );
+      const { token, refreshToken } = response?.data || {};
+
+      if (response?.code === 200 && token && refreshToken) {
+        localStorage.setItem("TOKEN", token);
+        localStorage.setItem("refreshToken", refreshToken);
+        navigate("/admin/financial-management");
+        toast.success("با موفقیت وارد شدید");
+      } else {
+        const message = response?.message || "ورود ناموفق بود";
+        setErrorMessages(message);
+        toast.error(message);
+      }
+    } catch (error) {
+      const message = error.response?.data?.message || "ارتباط با سرویس ورود برقرار نشد";
+      setErrorMessages(message);
+      toast.error(message);
+    } finally {
+      setStatusLoaderinPage(["checkLogin", false]);
+    }
   };
   return (
     <div
@@ -90,20 +79,15 @@ const Login = () => {
           </small>
           <form onSubmit={handleSubmit}>
             <div className="input-container">
-              <label htmlFor="name">نام کاربری:</label>
-              <input type="text" id="name" name="name" />
-              {/*<MDBInput label='نام کاربری' id='name' type='text' size='lg' autoFocus*/}
-              {/*          name={"name"}*/}
-              {/*/>*/}
+              <label htmlFor="name">نام کاربری یا ایمیل:</label>
+              <input type="text" id="name" name="name" autoComplete="username" />
               <small className={"error_message"}>
                 {errorMessagesUser.user && errorMessagesUser.user}
               </small>
             </div>
             <div className="input-container">
               <label htmlFor="pass">رمز عبور:</label>
-              <input type="password" id="pass" name="pass" />
-              {/*<MDBInput label='رمز عبور' id='pass' type='password' size='lg' autoFocus*/}
-              {/*          name={"pass"}/>*/}
+              <input type="password" id="pass" name="pass" autoComplete="current-password" />
               <small className={"error_message"}>
                 {errorMessagesUser.pass && errorMessagesUser.pass}
               </small>
@@ -112,8 +96,7 @@ const Login = () => {
               <MDBBtn
                 disabled={
                   statusLoaderinPage[0] === "checkLogin" &&
-                  statusLoaderinPage[1] === true &&
-                  "disabled"
+                  statusLoaderinPage[1] === true
                 }
                 className="flex-fill mt-2 btn-success btn__login"
               >
