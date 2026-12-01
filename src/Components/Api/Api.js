@@ -1,4 +1,4 @@
-export const ApiNativeauth = "https://auth.basynergy.ir/";
+export const ApiNativeauth = "https://api.basynergy.ir/";
 // export const ApiContentnative = 'https://getwaynative.basynergy.ir/'
 export const ApiContentnative = ""; //'https://content.masafiranian.ir/'
 export const ApiPortalnativ = "https://portal.masafiranian.ir/";
