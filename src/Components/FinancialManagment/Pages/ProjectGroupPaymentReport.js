@@ -14,7 +14,7 @@ const format = (value) => Number(value).toLocaleString("fa-IR");
 const groupName = (group) => group.projectGroupName || (group.projectGroupId == null ? "بدون گروه پروژه" : "گروه پروژه " + format(group.projectGroupId));
 const userName = (user) => user.name || "کاربر " + format(user.userId);
 const normalizeDigits = (value) => value.trim().replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))).replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
-const validTotals = (item) => item && ["totalCoin", "totalPrice", "paymentCount"].every((key) => Number.isSafeInteger(item[key]));
+const validTotals = (item) => item && ["totalPrice", "paymentCount"].every((key) => Number.isSafeInteger(item[key]));
 const validReport = (data) => Array.isArray(data) && data.every((group) =>
   validTotals(group) && Array.isArray(group.months) && group.months.every((month) =>
     validTotals(month) && Array.isArray(month.users) && month.users.every(validTotals)
@@ -61,6 +61,15 @@ const ProjectGroupPaymentReport = () => {
         throw new Error("Invalid report response");
       }
       setGroups(data.data);
+      if (data.data.length === 1) {
+        const group = data.data[0];
+        const key = String(group.projectGroupId ?? "ungrouped");
+        setExpanded({ [key]: true });
+        if (group.months.length === 1) {
+          const month = group.months[0];
+          setOpenMonths({ [key + ":" + month.year + ":" + month.month]: true });
+        }
+      }
       setOptions((previous) => {
         const groupMap = new Map(previous.groups.map((group) => [group.projectGroupId, group]));
         const userMap = new Map(previous.users.map((user) => [user.userId, user]));
@@ -74,7 +83,7 @@ const ProjectGroupPaymentReport = () => {
       if (controller.signal.aborted) return;
       const status = err.response?.status;
       if (status === 401) navigate("/Login");
-      else if (status === 403) setError("حساب شما مجوز مشاهده گزارش مالی را ندارد.");
+      else if (status === 403 || err.response?.data?.status_code === 403) setError("حساب شما مجوز مشاهده گزارش مالی را ندارد.");
       else if (status === 404) setError("سرویس گزارش مالی در سرور در دسترس نیست. نسخه Backend را بررسی کنید.");
       else if (status === 400) setError("فیلترهای ارسالی معتبر نیستند.");
       else setError("دریافت گزارش ناموفق بود. اتصال به سرویس مالی را بررسی کنید.");
@@ -86,7 +95,6 @@ const ProjectGroupPaymentReport = () => {
 
   const summary = useMemo(() => ({
     price: sum(groups, "totalPrice"),
-    coins: sum(groups, "totalCoin"),
     payments: sum(groups, "paymentCount"),
     users: new Set(groups.flatMap((group) => group.months.flatMap((month) => month.users.map((user) => user.userId)))).size,
   }), [groups]);
@@ -124,7 +132,7 @@ const ProjectGroupPaymentReport = () => {
     <div className="row wrapper_page">
       <div className="col-xl-2 col-lg-3 col-md-12 col-sm-12 pr-0 pl-0"><Sidebar /></div>
       <div className="col-xl-10 col-lg-9 col-md-12 col-sm-12 py-2">
-        <main className="bg-white rounded p-3" style={{ minHeight: "100%" }}>
+        <main className="rounded p-3" style={{ minHeight: "100%", background: "#f5f7fb" }}>
           <Breadcrumbs Breadcrumb={[["گزارش مالی گروه پروژه‌ها", route]]} />
           <section dir="rtl" className="mt-3 pb-3">
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -134,7 +142,8 @@ const ProjectGroupPaymentReport = () => {
               </div>
               <MDBBtn outline size="sm" disabled={loading} onClick={() => setQuery({ ...query })}><MDBIcon icon="sync" className="ms-2" />بروزرسانی</MDBBtn>
             </div>
-            <form className="border rounded p-3 mb-3" onSubmit={applyFilters}>
+            <form className="bg-white border rounded-3 p-3 mb-3" onSubmit={applyFilters}>
+              <div className="d-flex align-items-center gap-2 mb-3"><MDBIcon icon="filter" className="text-primary" /><strong>فیلترهای گزارش</strong></div>
               <div className="row g-2">
                 <div className="col-6 col-lg-3">
                   <label htmlFor="report-group" className="form-label">گروه پروژه (شناسه)</label>
@@ -164,17 +173,17 @@ const ProjectGroupPaymentReport = () => {
                 <MDBBtn type="button" outline size="sm" disabled={loading} onClick={() => { setDraft(emptyFilters); setSearch(""); setFilterError(""); setQuery({}); }}>پاک کردن فیلترها</MDBBtn>
               </div>
             </form>
-            <div className="alert alert-light border small mb-3" role="note">مبلغ‌ها بر اساس نرخ فعلی سکه و گروه فعلی پروژه محاسبه شده‌اند؛ این گزارش جایگزین تطبیق تراکنش بانکی نیست.</div>
+            <div className="alert alert-light border small mb-3" role="note">مبالغ بر اساس نرخ تبدیل و گروه پروژه در زمان تهیه گزارش محاسبه شده‌اند؛ این گزارش جایگزین تطبیق تراکنش بانکی نیست.</div>
             {loading ? <div className="text-center p-4" role="status"><MDBSpinner size="sm" /> در حال دریافت گزارش</div> : error ? (
               <div className="alert alert-danger" role="alert">{error}</div>
             ) : (
               <>
                 <div className="row g-2 mb-3">
-                  {[["مجموع مبلغ محاسباتی", summary.price, "wallet"], ["مجموع سکه", summary.coins, "coins"], ["تعداد پرداخت‌ها", summary.payments, "list"], ["دریافت‌کنندگان یکتا", summary.users, "users"]].map(([label, value, icon]) => (
-                    <div className="col-6 col-lg-3" key={label}>
-                      <div className="border rounded bg-light p-3 h-100">
-                        <div className="text-muted small mb-2"><MDBIcon icon={icon} className="ms-2" />{label}</div>
-                        <strong className="fs-5">{format(value)}</strong>
+                  {[["مجموع مبلغ پرداختی", summary.price, "wallet"], ["تعداد پرداخت‌ها", summary.payments, "list"], ["دریافت‌کنندگان یکتا", summary.users, "users"], ["گروه‌های دارای پرداخت", groups.length, "folder"]].map(([label, value, icon], index) => (
+                    <div className={index === 0 ? "col-12 col-xl-5" : "col-4 col-xl"} key={label}>
+                      <div className={"rounded-3 p-3 h-100 border " + (index === 0 ? "text-white" : "bg-white")} style={index === 0 ? { background: "#173b55" } : undefined}>
+                        <div className={index === 0 ? "small mb-2 text-white" : "small mb-2 text-muted"}><MDBIcon icon={icon} className="ms-2" />{label}</div>
+                        <strong className={index === 0 ? "fs-3" : "fs-5"} style={{ fontVariantNumeric: "tabular-nums", overflowWrap: "anywhere" }}>{format(value)}</strong>
                       </div>
                     </div>
                   ))}
@@ -182,41 +191,47 @@ const ProjectGroupPaymentReport = () => {
                 <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
                   <input className="form-control" style={{ maxWidth: 360 }} type="search" value={search} onChange={(event) => setSearch(event.target.value)} aria-label="جستجوی گروه پروژه در گزارش" placeholder="جستجو در گروه‌های گزارش" />
                   <span className="small text-muted">{format(visible.length)} از {format(groups.length)} گروه · جمع بالا مربوط به کل نتیجه فیلترهاست</span>
+                  <div className="d-flex gap-2 me-auto">
+                    <MDBBtn type="button" outline size="sm" disabled={!visible.length} onClick={() => {
+                      setExpanded(Object.fromEntries(visible.map((group) => [String(group.projectGroupId ?? "ungrouped"), true])));
+                      setOpenMonths(Object.fromEntries(visible.flatMap((group) => group.months.map((month) => [String(group.projectGroupId ?? "ungrouped") + ":" + month.year + ":" + month.month, true]))));
+                    }}>باز کردن همه</MDBBtn>
+                    <MDBBtn type="button" outline size="sm" disabled={!visible.length} onClick={() => { setExpanded({}); setOpenMonths({}); }}>بستن همه</MDBBtn>
+                  </div>
                 </div>
                 {!visible.length && <div className="border rounded p-4 text-center text-muted">{search ? "گروهی مطابق جستجو یافت نشد." : "در بازه و فیلتر انتخابی پرداختی ثبت نشده است."}</div>}
                 {visible.map((group) => {
                   const key = String(group.projectGroupId ?? "ungrouped");
                   const open = Boolean(expanded[key]);
                   return (
-                    <article key={key} className="border rounded mb-3 overflow-hidden">
-                      <button type="button" className="btn btn-light shadow-0 w-100 text-end p-3" aria-expanded={open} onClick={() => toggle(setExpanded, key)}>
+                    <article key={key} className="bg-white border rounded-3 mb-3 overflow-hidden">
+                      <button type="button" className="btn bg-white shadow-0 w-100 text-end p-3" aria-expanded={open} onClick={() => toggle(setExpanded, key)}>
                         <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
                           <div><strong><MDBIcon icon="folder" className="ms-2" />{groupName(group)}</strong><div className="text-muted small">شناسه: {group.projectGroupId == null ? "—" : format(group.projectGroupId)} · {format(group.months.length)} ماه</div></div>
                           <div className="d-flex flex-wrap align-items-center gap-3">
-                            <div><small className="text-muted d-block">سکه</small><strong>{format(group.totalCoin)}</strong></div>
-                            <div><small className="text-muted d-block">مبلغ</small><strong>{format(group.totalPrice)}</strong></div>
-                            <div><small className="text-muted d-block">پرداخت</small><strong>{format(group.paymentCount)}</strong></div>
+                            <div><small className="text-muted d-block">تعداد پرداخت</small><strong>{format(group.paymentCount)}</strong></div>
+                            <div><small className="text-muted d-block">مجموع مبلغ</small><strong className="fs-5" style={{ color: "#173b55" }}>{format(group.totalPrice)}</strong></div>
                             <MDBIcon icon={open ? "chevron-up" : "chevron-down"} />
                           </div>
                         </div>
                       </button>
-                      {open && <div className="p-3">
+                      {open && <div className="p-3 border-top" style={{ background: "#f8fafc" }}>
                         {group.months.map((month) => {
                           const monthKey = key + ":" + month.year + ":" + month.month;
                           const monthOpen = Boolean(openMonths[monthKey]);
                           return (
-                            <section key={monthKey} className="border rounded mb-2 overflow-hidden">
+                            <section key={monthKey} className="bg-white border rounded-3 mb-2 overflow-hidden">
                               <button type="button" className="btn btn-light shadow-0 w-100 text-end p-3" aria-expanded={monthOpen} onClick={() => toggle(setOpenMonths, monthKey)}>
                                 <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
                                   <div><strong><MDBIcon icon="calendar-alt" className="ms-2" />{month.monthName} {format(month.year)}</strong><div className="text-muted small">{format(month.users.length)} کاربر · {format(month.paymentCount)} پرداخت</div></div>
-                                  <div className="d-flex align-items-center gap-3"><span>{format(month.totalCoin)} سکه</span><strong>{format(month.totalPrice)}</strong><MDBIcon icon={monthOpen ? "chevron-up" : "chevron-down"} /></div>
+                                  <div className="d-flex align-items-center gap-3"><strong style={{ color: "#173b55" }}>{format(month.totalPrice)}</strong><MDBIcon icon={monthOpen ? "chevron-up" : "chevron-down"} /></div>
                                 </div>
                               </button>
                               {monthOpen && <div className="table-responsive">
-                                <table className="table table-hover align-middle mb-0">
-                                  <thead className="table-light"><tr><th>کاربر</th><th>شناسه</th><th>تعداد پرداخت</th><th>سکه</th><th>مبلغ محاسباتی</th></tr></thead>
-                                  <tbody>{month.users.map((user) => <tr key={user.userId}><td>{userName(user)}</td><td>{format(user.userId)}</td><td>{format(user.paymentCount)}</td><td>{format(user.totalCoin)}</td><td className="fw-bold">{format(user.totalPrice)}</td></tr>)}</tbody>
-                                  <tfoot className="table-light fw-bold"><tr><td colSpan={2}>جمع ماه</td><td>{format(month.paymentCount)}</td><td>{format(month.totalCoin)}</td><td>{format(month.totalPrice)}</td></tr></tfoot>
+                                <table className="table table-hover align-middle mb-0" style={{ fontVariantNumeric: "tabular-nums" }}>
+                                  <thead className="table-light"><tr><th scope="col">کاربر</th><th scope="col" className="text-center">تعداد پرداخت</th><th scope="col" className="text-start">مبلغ محاسباتی</th></tr></thead>
+                                  <tbody>{month.users.map((user) => <tr key={user.userId}><td><div className="fw-semibold">{userName(user)}</div><div className="small text-muted">شناسه: {format(user.userId)}</div></td><td className="text-center">{format(user.paymentCount)}</td><td className="fw-bold text-start" style={{ color: "#173b55", whiteSpace: "nowrap" }}>{format(user.totalPrice)}</td></tr>)}</tbody>
+                                  <tfoot className="table-light fw-bold"><tr><td>جمع ماه</td><td className="text-center">{format(month.paymentCount)}</td><td className="text-start">{format(month.totalPrice)}</td></tr></tfoot>
                                 </table>
                               </div>}
                             </section>
