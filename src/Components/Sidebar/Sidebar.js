@@ -60,6 +60,12 @@ const Sidebar = () => {
             <span>گزارش مالی گروه پروژه‌ها</span>
           </div>
         </Link>
+        <Link to="/admin/project-statements" className={`rounded ${location.pathname === "/admin/project-statements" ? "action" : ""}`}>
+          <div className="d-flex align-items-center px-2 text-white">
+            <TbReportAnalytics />
+            <span>صورت‌وضعیت‌ها و دریافتی‌ها</span>
+          </div>
+        </Link>
       </ul>
       <ul
         className={"d-flex flex-column warpper__link_side mt-auto w-100 pr-0"}
