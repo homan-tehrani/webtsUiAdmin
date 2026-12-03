@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { MDBBtn, MDBIcon, MDBSpinner } from "mdb-react-ui-kit";
 import Sidebar from "../../Sidebar/Sidebar";
+import ProjectGroupPaymentDetailsModal from "../Modal/ProjectGroupPaymentDetailsModal";
 import Breadcrumbs from "../../Temp/Breadcrump/Breadcrump";
 import { ApiFinancial } from "../../Api/Api";
 
@@ -35,6 +36,7 @@ const ProjectGroupPaymentReport = () => {
   const [expanded, setExpanded] = useState({});
   const [openMonths, setOpenMonths] = useState({});
   const [search, setSearch] = useState("");
+  const [details, setDetails] = useState(null);
 
   useEffect(() => {
     document.title = "گزارش مالی گروه پروژه‌ها";
@@ -49,6 +51,7 @@ const ProjectGroupPaymentReport = () => {
     setLoading(true);
     setError("");
     setGroups([]);
+    setDetails(null);
     setExpanded({});
     setOpenMonths({});
     axios.get(endpoint, {
@@ -229,9 +232,9 @@ const ProjectGroupPaymentReport = () => {
                               </button>
                               {monthOpen && <div className="table-responsive">
                                 <table className="table table-hover align-middle mb-0" style={{ fontVariantNumeric: "tabular-nums" }}>
-                                  <thead className="table-light"><tr><th scope="col">کاربر</th><th scope="col" className="text-center">تعداد پرداخت</th><th scope="col" className="text-start">مبلغ محاسباتی</th></tr></thead>
-                                  <tbody>{month.users.map((user) => <tr key={user.userId}><td><div className="fw-semibold">{userName(user)}</div><div className="small text-muted">شناسه: {format(user.userId)}</div></td><td className="text-center">{format(user.paymentCount)}</td><td className="fw-bold text-start" style={{ color: "#173b55", whiteSpace: "nowrap" }}>{format(user.totalPrice)}</td></tr>)}</tbody>
-                                  <tfoot className="table-light fw-bold"><tr><td>جمع ماه</td><td className="text-center">{format(month.paymentCount)}</td><td className="text-start">{format(month.totalPrice)}</td></tr></tfoot>
+                                  <thead className="table-light"><tr><th scope="col">کاربر</th><th scope="col" className="text-center">تعداد پرداخت</th><th scope="col" className="text-start">مبلغ محاسباتی</th><th scope="col" className="text-center">عملیات</th></tr></thead>
+                                  <tbody>{month.users.map((user) => <tr key={user.userId}><td><div className="fw-semibold">{userName(user)}</div><div className="small text-muted">شناسه: {format(user.userId)}</div></td><td className="text-center">{format(user.paymentCount)}</td><td className="fw-bold text-start" style={{ color: "#173b55", whiteSpace: "nowrap" }}>{format(user.totalPrice)}</td><td className="text-center"><MDBBtn type="button" outline size="sm" onClick={() => setDetails({ projectGroupId: group.projectGroupId, projectGroupName: groupName(group), userId: user.userId, userName: userName(user), year: month.year, month: month.month, monthName: month.monthName, totalPrice: user.totalPrice, paymentCount: user.paymentCount })}><MDBIcon icon="list" className="ms-1" />جزئیات</MDBBtn></td></tr>)}</tbody>
+                                  <tfoot className="table-light fw-bold"><tr><td>جمع ماه</td><td className="text-center">{format(month.paymentCount)}</td><td className="text-start">{format(month.totalPrice)}</td><td /></tr></tfoot>
                                 </table>
                               </div>}
                             </section>
@@ -244,6 +247,7 @@ const ProjectGroupPaymentReport = () => {
               </>
             )}
           </section>
+          {details && <ProjectGroupPaymentDetailsModal selection={details} token={token} onClose={() => setDetails(null)} onUnauthorized={() => navigate("/Login")} />}
         </main>
       </div>
     </div>
