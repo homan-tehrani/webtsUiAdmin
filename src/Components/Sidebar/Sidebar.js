@@ -4,6 +4,7 @@ import logo from "../../Assets/image/LogoSid.png";
 import { useCountState } from "../../providers/CountProvider";
 import {
   TbCoins,
+  TbReportAnalytics,
   TbUserCircle,
   TbArrowBarRight,
   TbHome,
@@ -51,6 +52,12 @@ const Sidebar = () => {
           <div className="d-flex align-items-center px-2 text-white">
             <TbCoins />
             <span>مدیریت مالی</span>
+          </div>
+        </Link>
+        <Link to={"/admin/project-group-payment-report"} className={`rounded ${location.pathname === "/admin/project-group-payment-report" ? "action" : ""}`}>
+          <div className="d-flex align-items-center px-2 text-white">
+            <TbReportAnalytics />
+            <span>گزارش مالی گروه پروژه‌ها</span>
           </div>
         </Link>
       </ul>

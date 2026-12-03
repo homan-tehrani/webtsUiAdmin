@@ -5,6 +5,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CountProvider from "../providers/CountProvider";
 import FinancialManagment from "./FinancialManagment/Pages/ManagerFinancial";
+import ProjectGroupPaymentReport from "./FinancialManagment/Pages/ProjectGroupPaymentReport";
 import Login from "./Login/MainLogin";
 import Profile from "./Profile/Profile.js";
 import Modale from "./Temp/Modal/Modal";
@@ -23,6 +24,7 @@ const Main = () => {
                 path="/admin/financial-management"
                 element={<FinancialManagment />}
               />
+              <Route path="/admin/project-group-payment-report" element={<ProjectGroupPaymentReport />} />
               <Route path="/user/profile" element={<Profile />} />
               <Route path="/Login" element={<Login />} />
             </Routes>
